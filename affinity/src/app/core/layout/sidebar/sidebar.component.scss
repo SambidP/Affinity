@@ -1,0 +1,67 @@
+.app__sidenav-container {
+    height: 100vh;
+}
+
+.app__sidenav {
+    background-color: white;
+    border-right: 1px solid #e0e0e0;
+    width: 250px;
+}
+
+.app__sidenav-header {
+    background-color: #e94057;
+    color: white;
+    font-weight: bold;
+}
+
+.app__nav-list {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2rem;
+    padding: 6px;
+}
+
+.app__nav-item:hover {
+    background-color: #fdedf0;
+}
+
+.app__nav-icon {
+    color: #e94057;
+    font-size: 20px;
+    margin-right: 12px;
+    vertical-align: middle;
+}
+
+.app__nav-label {
+    color: black;
+    font-size: 16px;
+}
+
+.app__toolbar {
+    align-items: center;
+    background-color: white;
+    color: black;
+    display: flex;
+}
+
+.app__toolbar-title {
+    font-size: 20px;
+    font-weight: 500;
+    margin-left: 8px;
+}
+
+.app__settings-button {
+    margin-left: auto;
+}
+
+
+.app__content {
+    padding: 16px;
+    height: 100%;
+    box-sizing: border-box;
+    background-color: white;
+    color: black;
+}

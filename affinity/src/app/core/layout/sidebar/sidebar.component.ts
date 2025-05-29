@@ -6,9 +6,9 @@ import { Component } from '@angular/core';
   styleUrl: './sidebar.component.scss',
 })
 export class SidebarComponent {
-  isSidebarOpen = true;
+  isSidebarOpen: boolean = true;
 
-  toggleSidebar() {
+  public toggleSidebar(): void {
     this.isSidebarOpen = !this.isSidebarOpen;
   }
 }
