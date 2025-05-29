@@ -1,0 +1,52 @@
+<mat-sidenav-container class="app__sidenav-container">
+  <mat-sidenav
+    #drawer
+    class="app__sidenav"
+    [mode]="'side'"
+    [opened]="isSidebarOpen"
+  >
+    <mat-toolbar class="app__sidenav-header">Menu</mat-toolbar>
+    <mat-nav-list class="app__nav-list">
+      <a mat-list-item routerLink="/home" class="app__nav-item">
+        <mat-icon class="app__nav-icon">home</mat-icon>
+        <span class="app__nav-label">Home</span>
+      </a>
+      <a mat-list-item routerLink="/matches" class="app__nav-item">
+        <mat-icon class="app__nav-icon">favorite</mat-icon>
+        <span class="app__nav-label">Matches</span>
+      </a>
+      <a mat-list-item routerLink="/suggestions" class="app__nav-item">
+        <mat-icon class="app__nav-icon">recommend</mat-icon>
+        <span class="app__nav-label">Suggestions</span>
+      </a>
+      <a mat-list-item routerLink="/chat" class="app__nav-item">
+        <mat-icon class="app__nav-icon">chat</mat-icon>
+        <span class="app__nav-label">Chat</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="app__sidenav-content">
+    <mat-toolbar class="app__toolbar">
+      <button
+        mat-icon-button
+        (click)="toggleSidebar()"
+        class="app__menu-button"
+      >
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="app__toolbar-title">Affinity</span>
+      <button
+        mat-icon-button
+        class="app__settings-button"
+        aria-label="Settings"
+      >
+        <mat-icon>settings</mat-icon>
+      </button>
+    </mat-toolbar>
+
+    <div class="app__content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
