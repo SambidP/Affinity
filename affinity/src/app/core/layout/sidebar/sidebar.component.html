@@ -7,19 +7,19 @@
   >
     <mat-toolbar class="app__sidenav-header">Menu</mat-toolbar>
     <mat-nav-list class="app__nav-list">
-      <a mat-list-item routerLink="/home" class="app__nav-item">
+      <a mat-list-item routerLink="home" class="app__nav-item">
         <mat-icon class="app__nav-icon">home</mat-icon>
         <span class="app__nav-label">Home</span>
       </a>
-      <a mat-list-item routerLink="/matches" class="app__nav-item">
+      <a mat-list-item routerLink="dashboard/matches" class="app__nav-item">
         <mat-icon class="app__nav-icon">favorite</mat-icon>
         <span class="app__nav-label">Matches</span>
       </a>
-      <a mat-list-item routerLink="/suggestions" class="app__nav-item">
+      <a mat-list-item routerLink="dashboard/suggestions" class="app__nav-item">
         <mat-icon class="app__nav-icon">recommend</mat-icon>
         <span class="app__nav-label">Suggestions</span>
       </a>
-      <a mat-list-item routerLink="/chat" class="app__nav-item">
+      <a mat-list-item routerLink="dashboard/chat" class="app__nav-item">
         <mat-icon class="app__nav-icon">chat</mat-icon>
         <span class="app__nav-label">Chat</span>
       </a>
@@ -36,13 +36,33 @@
         <mat-icon>menu</mat-icon>
       </button>
       <span class="app__toolbar-title">Affinity</span>
-      <button
-        mat-icon-button
-        class="app__settings-button"
-        aria-label="Settings"
-      >
-        <mat-icon>settings</mat-icon>
-      </button>
+
+      <div class="app__toolbar-actions">
+        <button
+          mat-icon-button
+          class="app__signup-button"
+          aria-label="Signup"
+          routerLink="auth/register"
+        >
+          <mat-icon>person_add</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          class="app__login-button"
+          aria-label="Login"
+          routerLink="auth/login"
+        >
+          <mat-icon>login</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          class="app__settings-button"
+          aria-label="Settings"
+          routerLink="dashboard/settings"
+        >
+          <mat-icon>settings</mat-icon>
+        </button>
+      </div>
     </mat-toolbar>
 
     <div class="app__content">
