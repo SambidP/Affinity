@@ -1,0 +1,109 @@
+// Use this updated SCSS with improved dating-app color tones.
+
+@use "../../../../styles/colors" as *;
+
+.app__sidenav-container {
+  height: 100vh;
+}
+
+.app__sidenav {
+  background-color: $app-background;
+  padding: 10px;
+  width: 250px;
+}
+
+.app__sidenav-header {
+  background-color: $app-secondary;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  color: $app-primary;
+  display: flex;
+  font-weight: bold;
+  justify-content: center;
+  height: 60px;
+}
+
+.app__menu-button {
+  color: $app-primary;
+}
+
+.app__nav-list {
+  align-items: center;
+  color: $app-dark;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 2rem;
+  padding: 6px;
+}
+
+.app__nav-item {
+  transition: background-color 0.3s ease-in-out;
+  opacity: 1 !important;
+}
+
+.app__nav-item--active {
+  background-color: $app-highlight !important;;
+  
+}
+
+.app__nav-icon {
+  color: $app-primary;
+  font-size: 22px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+.app__nav-label {
+  color: $app-dark;
+  font-size: 16px;
+}
+
+.app__navbar-content {
+  align-items: center;
+  background-color: $app-secondary;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.app__toolbar {
+  background: $app-light;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  color: $app-dark;
+  width: 95%;
+  position: sticky;
+  top: 10px;
+}
+
+.app__toolbar-title {
+  font-weight: 500;
+  font-size: 20px;
+  margin-left: 8px;
+}
+
+.app__toolbar-actions {
+  margin-left: auto;
+}
+
+.app__toolbar-button {
+  color: $app-primary;
+  transition: background-color 0.3s ease;
+}
+
+.app__toolbar-button:hover {
+  background-color: $app-secondary;
+}
+
+.app__content {
+  background-color: $app-background;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  color: $app-dark;
+  height: 100%;
+  margin-bottom: 20px;
+  width: 95%;
+  margin-top: 2rem;
+}
