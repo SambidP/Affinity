@@ -172,3 +172,94 @@
         }
     }
 }
+
+// Media Queries 
+@media (min-width: 768px) {
+    .navbar__links {
+        display: flex;
+    }
+
+    .hero {
+        background-position: 50% 80%;
+    }
+
+    .hero__card {
+        left: 10vw;
+    }
+
+    .hero__preview-card {
+        bottom: 10vw;
+    }
+
+    .hero__emoji {
+        width: 10vw;
+        right: 2vw;
+    }
+}
+
+@media (min-width: 1024px) {
+
+    .hero {
+        background-position: 50% 90%;
+    }
+
+    .hero__content {
+        padding: 2.2rem 4rem 0 4rem;
+    }
+
+    .hero__elements {
+        position: relative;
+    }
+
+    .hero__card {
+        position: absolute;
+        width: calc(120px + 2vw);
+        height: 200px;
+        left: 10vw;
+    }
+
+    .hero__preview-card {
+        position: absolute;
+        width: 20vw;
+        bottom: 10vh;
+        right: -2vw;
+    }
+
+    .hero__emoji {
+        position: absolute;
+        top: 0;
+        right: 2vw;
+        width: 10vw;
+    }
+
+    .hero__girl {
+        img {
+            width: 600px;
+        }
+    }
+}
+
+@media (min-width: 1440px) {
+
+    .hero {
+        background-image: url(../../../assets/images/background-mobile.png);
+        background-position: 50% 20%;
+        background-size: 80vw;
+        background-repeat: no-repeat;
+    }
+
+    .hero__girl {
+        img {
+            width: 700px;
+        }
+    }
+
+}
+
+@media (min-width: 2000px) {
+    .hero__girl {
+        img {
+            width: 1000px;
+        }
+    }
+}
