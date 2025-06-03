@@ -6,12 +6,12 @@ import { HomeComponent } from './core/home/home.component';
 const routes: Routes = [
   {
     path: '',
+    component: HomeComponent,
+  },
+  {
+    path: 'user',
     component: SidebarComponent,
     children: [
-      {
-        path: 'home',
-        component: HomeComponent,
-      },
       {
         path: 'auth',
         loadChildren: () =>
