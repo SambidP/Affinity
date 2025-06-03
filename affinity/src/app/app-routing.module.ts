@@ -5,21 +5,20 @@ import { HomeComponent } from './core/home/home.component';
 import { NavbarComponent } from './core/layout/navbar/navbar.component';
 
 const routes: Routes = [
+  // {
+  //   path: '',
+  //   component: NavbarComponent,
+  //   children: [
+  //     {
+  //       path: '',
+  //       component: HomeComponent,
+  //     },
   {
-    path: '',
-    component: NavbarComponent,
-    children: [
-      {
-        path: '',
-        component: HomeComponent,
-      },
-      {
-        path: 'auth',
-        loadChildren: () =>
-          import('./auth/auth.module').then((m) => m.AuthModule),
-      },
-    ],
+    path: 'auth',
+    loadChildren: () => import('./auth/auth.module').then((m) => m.AuthModule),
   },
+  // ],
+  // },
   {
     path: 'user',
     component: SidebarComponent,
