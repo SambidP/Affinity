@@ -1,0 +1,93 @@
+@use "../../../../styles/variables" as *;
+
+.login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-image: url("../../../../assets/images/background.png");
+  background-size: cover;
+  background-position: center;
+
+  &__logo {
+    img {
+      width: 150px;
+      height: 150px;
+      top: 0;
+    }
+  }
+  &__contents {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 70vw;
+  }
+
+  &__form {
+    flex: 1;
+    background: $app-yellow;
+    &-input {
+        width: min(80%, 400px);
+        display: flex;
+        // align-items: center;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        
+        label {
+            font-weight: 600;
+            color: $app-light;
+            text-shadow: 2px 2px 4px rgb(59, 11, 148);
+        }
+        
+        input {
+            width: 100%;
+            padding: 0.6rem;
+            border-radius: 26px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            // background: linear-gradient(135deg, $app-light, #FFD234);
+        color: white;
+
+        &:focus {
+            border-color: $app-accent;
+            outline: none;
+        }
+    }
+    
+    small {
+        color: $app-yellow;
+        font-size: 0.85rem;
+    }
+    
+    button {
+        margin: 1rem;
+        background-color: $app-primary;
+        color: $app-light;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        
+        &:hover {
+            background-color: darken($app-primary, 5%);
+        }
+    }
+}
+}
+}
+
+.login__image {
+    img {
+        height: 100%;
+    }
+}
