@@ -13,9 +13,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
 import { HomeComponent } from './core/home/home.component';
+import { NavbarComponent } from './core/layout/navbar/navbar.component';
 
 @NgModule({
-  declarations: [AppComponent, SidebarComponent, HomeComponent],
+  declarations: [AppComponent, SidebarComponent, HomeComponent, NavbarComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,

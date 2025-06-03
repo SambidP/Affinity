@@ -1,0 +1,28 @@
+<mat-toolbar class="navbar">
+  <div class="navbar__logo">
+    <img src="../../../assets/images/logo.png" alt="Affinity Logo" />
+  </div>
+  <span class="navbar__spacer"></span>
+  <nav class="navbar__links">
+    <button
+      mat-icon-button
+      class="navbar__links-button"
+      aria-label="Signup"
+      routerLink="auth/register"
+    >
+      <mat-icon>person_add</mat-icon>
+    </button>
+    <button
+      mat-icon-button
+      class="navbar__links-button"
+      aria-label="Login"
+      routerLink="auth/login"
+    >
+      <mat-icon>login</mat-icon>
+    </button>
+  </nav>
+</mat-toolbar>
+
+<div class="app__content">
+  <router-outlet></router-outlet>
+</div>

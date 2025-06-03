@@ -1,0 +1,37 @@
+@use "../../../../styles/variables"as *;
+
+.navbar {
+    align-items: center;
+    background-color: $app-primary;
+    display: flex;
+    height: 64px;
+
+    &__logo {
+        height: 100%;
+
+        img {
+            display: block;
+            height: 100%;
+            width: auto;
+        }
+    }
+
+    &__spacer {
+        flex: 1 1 auto;
+    }
+
+    &__links {
+        display: flex;
+        gap: calc(10px + 1rem);
+
+        a {
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s;
+
+            &:hover {
+                color: $app-dark;
+            }
+        }
+    }
+}
