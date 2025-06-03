@@ -1,6 +1,6 @@
 // Use this updated SCSS with improved dating-app color tones.
 
-@use "../../../../styles/colors" as *;
+@use "../../../../styles/variables"as *;
 
 .app__sidenav-container {
   height: 100vh;
@@ -13,9 +13,9 @@
 }
 
 .app__sidenav-header {
-  background-color: $app-secondary;
+  background-color: $app-light;
   border-radius: 16px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 8px $app-shadow-light;
   color: $app-primary;
   display: flex;
   font-weight: bold;
@@ -23,9 +23,6 @@
   height: 60px;
 }
 
-.app__menu-button {
-  color: $app-primary;
-}
 
 .app__nav-list {
   align-items: center;
@@ -44,8 +41,9 @@
 }
 
 .app__nav-item--active {
-  background-color: $app-highlight !important;;
-  
+  background-color: $app-highlight !important;
+  ;
+
 }
 
 .app__nav-icon {
@@ -62,7 +60,7 @@
 
 .app__navbar-content {
   align-items: center;
-  background-color: $app-secondary;
+  background-color: $app-background;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -71,11 +69,12 @@
 .app__toolbar {
   background: $app-light;
   border-radius: 16px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 10px $app-shadow-dark;
   color: $app-dark;
   width: 95%;
   position: sticky;
   top: 10px;
+  height: 60px;
 }
 
 .app__toolbar-title {
@@ -98,9 +97,9 @@
 }
 
 .app__content {
-  background-color: $app-background;
+  background-color: $app-light;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 8px $app-shadow-light;
   color: $app-dark;
   height: 100%;
   margin-bottom: 20px;
