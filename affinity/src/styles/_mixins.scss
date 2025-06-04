@@ -1,0 +1,55 @@
+@use "./variables"as *;
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin form-label {
+    font-weight: 600;
+    color: $app-light;
+    text-shadow: 2px 4px 4px $app-purple-dark;
+}
+
+@mixin input-style {
+    padding: 0.6rem;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    color: $app-light;
+
+    &:focus {
+        border-color: $app-accent;
+        outline: none;
+    }
+}
+
+@mixin button-style {
+    background-color: $app-primary;
+    color: $app-light;
+    width: max(20vw, 90%);
+    padding: 0.75rem;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+        background-color: darken($app-primary, 5%);
+    }
+}
+
+@mixin link-hover {
+    color: $app-primary;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+        color: darken($app-primary, 5%);
+    }
+}
+
+@mixin box-shadow($color) {
+    box-shadow: 5px 5px 15px $color;
+}

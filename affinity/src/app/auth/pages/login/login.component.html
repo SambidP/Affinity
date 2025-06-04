@@ -3,8 +3,9 @@
   <div class="login__contents">
     <div class="login__form">
       <div class="login__logo">
-        <img src="../../../../assets/images/logo.png" alt="" />
+        <img src="../../../../assets/images/logosmal.png" alt="" />
       </div>
+      <h2 class="login__title">Login</h2>
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
         <div class="login__form-input">
           <label for="email">Email</label>
@@ -40,8 +41,14 @@
             </small>
           </div>
         </div>
+        <div class="login__footer">
+          <p>
+            Already have an account? <a routerLink="/auth/register">Sign up</a>
+          </p>
+        </div>
+        <button type="submit" routerLink="/user">Login</button>
 
-        <button type="submit" [disabled]="loginForm.invalid">Login</button>
+        <!-- [disabled]="loginForm.invalid" -->
       </form>
     </div>
     <div class="login__image">

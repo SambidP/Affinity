@@ -2,17 +2,19 @@
 
 .navbar {
     align-items: center;
-    background-color: $app-primary;
+    background-color: $app-purple;
     display: flex;
     height: 64px;
 
     &__logo {
+        display: flex;
+        align-items: center;
         height: 100%;
 
         img {
             display: block;
-            height: 100%;
-            width: auto;
+            height: auto;
+            width: 100px;
         }
     }
 

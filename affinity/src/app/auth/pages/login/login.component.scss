@@ -1,19 +1,41 @@
 @use "../../../../styles/variables"as *;
+@use "../../../../styles/mixins"as *;
 
 .login {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    @include flex-center;
     min-height: 100vh;
     background-image: url("../../../../assets/images/background.png");
     background-size: cover;
-    background-position: center;
+    background-position: center 10%;
+
+    &__title {
+        color: $app-light;
+        text-align: center;
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        text-shadow: 2px 4px 4px $app-purple-dark;
+    }
+
+    &__footer {
+        text-align: center;
+        margin-top: 1rem;
+        color: $app-light;
+
+        p {
+            margin-bottom: 0.5rem;
+        }
+
+        a {
+            @include link-hover;
+        }
+    }
 
     &__logo {
+        height: min(15vw, 4rem);
+
         img {
-            width: 150px;
-            height: 150px;
-            top: 0;
+            width: auto;
+            height: 100%;
         }
     }
 
@@ -21,19 +43,26 @@
         display: flex;
         flex-direction: row;
         justify-content: center;
-        width: 70vw;
+        border-radius: 16px;
+        overflow: hidden;
+        @include box-shadow($app-purple-light);
     }
 
     &__form {
-        flex: 1;
-        background: $app-yellow;
+        padding: min(2em, 8%);
+        gap: 1rem;
+        background: $app-purple-light;
+        @include box-shadow($app-purple-dark);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
 
         &-input {
-            width: min(80%, 400px);
             display: flex;
-            // align-items: center;
             flex-direction: column;
             gap: 0.5rem;
+            width: max(20vw, 90%);
         }
 
         form {
@@ -43,25 +72,11 @@
             gap: 1.5rem;
 
             label {
-                font-weight: 600;
-                color: $app-light;
-                text-shadow: 2px 2px 4px rgb(59, 11, 148);
+                @include form-label;
             }
 
             input {
-                width: 100%;
-                padding: 0.6rem;
-                border-radius: 26px;
-                border: 1px solid #ccc;
-                font-size: 1rem;
-                transition: border-color 0.3s;
-                // background: linear-gradient(135deg, $app-light, #FFD234);
-                color: white;
-
-                &:focus {
-                    border-color: $app-accent;
-                    outline: none;
-                }
+                @include input-style;
             }
 
             small {
@@ -70,26 +85,46 @@
             }
 
             button {
-                margin: 1rem;
-                background-color: $app-primary;
-                color: $app-light;
-                padding: 0.75rem;
-                border: none;
-                border-radius: 8px;
-                font-size: 1rem;
-                cursor: pointer;
-                transition: background-color 0.3s ease;
-
-                &:hover {
-                    background-color: darken($app-primary, 5%);
-                }
+                @include button-style;
             }
+        }
+    }
+
+    &__image {
+        img {
+            height: 100%;
+            width: auto;
+            display: none;
         }
     }
 }
 
-.login__image {
-    img {
-        height: 100%;
+@media (min-width: 768px) {
+    .login__contents {
+        width: 400px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .login__contents {
+        width: max(900px, 65vw);
+        display: flex;
+        flex-direction: row;
+        overflow: hidden;
+    }
+
+    .login__form {
+        width: 50%;
+    }
+
+    .login__image {
+        background-color: $app-purple-dark;
+        width: 80%;
+
+        img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
     }
 }

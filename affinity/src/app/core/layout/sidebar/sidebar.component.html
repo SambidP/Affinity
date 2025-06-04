@@ -1,21 +1,14 @@
 <mat-sidenav-container class="app__sidenav-container">
   <mat-sidenav
-    #drawer
     class="app__sidenav"
-    [mode]="'side'"
-    [opened]="isSidebarOpen"
+    [mode]="isMobile ? 'over' : 'side'"
+    [opened]="!isMobile"
   >
-    <mat-toolbar class="app__sidenav-header">Menu</mat-toolbar>
+    <mat-toolbar class="app__sidenav-header">
+      <img src="../../../../assets/images/logo.png" alt="" />
+    </mat-toolbar>
+
     <mat-nav-list class="app__nav-list">
-      <a
-        mat-list-item
-        routerLink="home"
-        routerLinkActive="app__nav-item--active"
-        class="app__nav-item"
-      >
-        <mat-icon class="app__nav-icon">home</mat-icon>
-        <span class="app__nav-label">Home</span>
-      </a>
       <a
         mat-list-item
         routerLink="dashboard/matches"
@@ -25,12 +18,7 @@
         <mat-icon class="app__nav-icon">favorite</mat-icon>
         <span class="app__nav-label">Matches</span>
       </a>
-      <a
-        mat-list-item
-        routerLink="dashboard/suggestions"
-        routerLinkActive="app__nav-item--active"
-        class="app__nav-item"
-      >
+      <a mat-list-item routerLink="dashboard/suggestions" class="app__nav-item">
         <mat-icon class="app__nav-icon">recommend</mat-icon>
         <span class="app__nav-label">Suggestions</span>
       </a>
@@ -43,7 +31,7 @@
         <mat-icon class="app__nav-icon">chat</mat-icon>
         <span class="app__nav-label">Chat</span>
       </a>
-      <a mat-list-item routerLink="dashboard/chat" class="app__nav-item">
+      <a mat-list-item routerLink="dashboard/logout" class="app__nav-item">
         <mat-icon class="app__nav-icon">logout</mat-icon>
         <span class="app__nav-label">Logout</span>
       </a>
@@ -51,46 +39,26 @@
   </mat-sidenav>
 
   <mat-sidenav-content class="app__navbar-content">
-    <mat-toolbar class="app__toolbar">
-      <button
-        mat-icon-button
-        (click)="toggleSidebar()"
-        class="app__menu-button"
-      >
-        <mat-icon>menu</mat-icon>
-      </button>
-      <span class="app__toolbar-title">Affinity</span>
-
-      <div class="app__toolbar-actions">
-        <button
-          mat-icon-button
-          class="app__toolbar-button"
-          aria-label="Signup"
-          routerLink="auth/register"
-        >
-          <mat-icon>person_add</mat-icon>
-        </button>
-        <button
-          mat-icon-button
-          class="app__toolbar-button"
-          aria-label="Login"
-          routerLink="auth/login"
-        >
-          <mat-icon>login</mat-icon>
-        </button>
-        <button
-          mat-icon-button
-          class="app__toolbar-button"
-          aria-label="Settings"
-          routerLink="dashboard/settings"
-        >
-          <mat-icon>settings</mat-icon>
-        </button>
-      </div>
-    </mat-toolbar>
-
     <div class="app__content">
       <router-outlet></router-outlet>
     </div>
+
+    <!-- Bottom Navigation (mobile only) -->
+    <nav class="app__bottom-nav" *ngIf="isMobile">
+      <a
+        routerLink="dashboard/matches"
+        routerLinkActive="app__bottom-nav--active"
+        ><mat-icon>favorite</mat-icon></a
+      >
+      <a
+        routerLink="dashboard/suggestions"
+        routerLinkActive="app__bottom-nav--active"
+        ><mat-icon>recommend</mat-icon></a
+      >
+      <a routerLink="dashboard/chat" routerLinkActive="app__bottom-nav--active"
+        ><mat-icon>chat</mat-icon></a
+      >
+      <a routerLink="dashboard/logout"><mat-icon>logout</mat-icon></a>
+    </nav>
   </mat-sidenav-content>
 </mat-sidenav-container>

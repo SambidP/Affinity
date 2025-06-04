@@ -5,14 +5,6 @@ import { HomeComponent } from './core/home/home.component';
 import { NavbarComponent } from './core/layout/navbar/navbar.component';
 
 const routes: Routes = [
-  // {
-  //   path: '',
-  //   component: NavbarComponent,
-  //   children: [
-  //     {
-  //       path: '',
-  //       component: HomeComponent,
-  //     },
   {
     path: '',
     component: NavbarComponent,
@@ -23,8 +15,6 @@ const routes: Routes = [
       },
     ],
   },
-  // ],
-  // },
   {
     path: 'auth',
     loadChildren: () => import('./auth/auth.module').then((m) => m.AuthModule),
