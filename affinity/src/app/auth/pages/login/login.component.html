@@ -1,10 +1,10 @@
 <!-- login.component.html -->
 <div class="login">
-  <div class="login__logo">
-    <img src="../../../../assets/images/logo.png" alt="" />
-  </div>
   <div class="login__contents">
     <div class="login__form">
+      <div class="login__logo">
+        <img src="../../../../assets/images/logo.png" alt="" />
+      </div>
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
         <div class="login__form-input">
           <label for="email">Email</label>

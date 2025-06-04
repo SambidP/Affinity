@@ -11,7 +11,6 @@
     background-size: cover;
     box-shadow: 0 8px 28px $app-shadow-light;
     height: 100vh;
-    overflow: hidden;
     position: relative;
 
     &__content {
@@ -174,7 +173,9 @@
 @media (min-width: 1024px) {
 
     .hero {
-        background-position: 50% 90%;
+        background-position: 50% 20%;
+        background-image: url(../../../assets/images/background-large.png);
+        width: 100%;
     }
 
     .hero__content {
@@ -213,27 +214,26 @@
     }
 }
 
-@media (min-width: 1440px) {
+// @media (min-width: 1440px) {
 
-    .hero {
-        background-image: url(../../../assets/images/background-large.png);
-        background-position: 50% 20%;
-        background-repeat: no-repeat;
-        background-size: 80vw;
-    }
+//     .hero {
+//         background-image: url(../../../assets/images/background-large.png);
+//         background-position: 50% 20%;
+//         background-repeat: no-repeat;
+//     }
 
-    .hero__girl {
-        img {
-            width: 700px;
-        }
-    }
+//     .hero__girl {
+//         img {
+//             width: 700px;
+//         }
+//     }
 
-}
+// }
 
-@media (min-width: 2000px) {
-    .hero__girl {
-        img {
-            width: 1000px;
-        }
-    }
-}
+// @media (min-width: 2000px) {
+//     .hero__girl {
+//         img {
+//             width: 1000px;
+//         }
+//     }
+// }
