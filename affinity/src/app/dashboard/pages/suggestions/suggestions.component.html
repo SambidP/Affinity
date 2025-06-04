@@ -1,1 +1,21 @@
-<p>suggestions works!</p>
+<!-- suggestions.component.html -->
+<div
+  class="card"
+  [@cardAnimator]="animationState"
+  (animationend)="resetAnimationState()"
+  (swipeleft)="startAnimation('slideOutLeft')"
+>
+  <p>Swipe Me Left Like Tinder!</p>
+</div>
+
+<button
+  mat-raised-button
+  color="primary"
+  (click)="startAnimation('slideOutLeft')"
+>
+  Swipe Left
+</button>
+
+<button mat-raised-button color="primary" (click)="resetAnimationState()">
+  Reset
+</button>
