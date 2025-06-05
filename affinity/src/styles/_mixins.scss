@@ -1,55 +1,83 @@
-@use "./variables"as *;
+@use "./variables" as *;
+
+//mixins for authentication
 
 @mixin flex-center {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @mixin form-label {
-    font-weight: 600;
-    color: $app-light;
-    text-shadow: 2px 4px 4px $app-purple-dark;
+  font-weight: 600;
+  color: $app-light;
+  text-shadow: 2px 4px 4px $app-purple-dark;
 }
 
 @mixin input-style {
-    padding: 0.6rem;
-    font-size: 1rem;
-    transition: border-color 0.3s;
-    color: $app-light;
+  padding: 0.6rem;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+  color: $app-dark;
 
-    &:focus {
-        border-color: $app-accent;
-        outline: none;
-    }
+  &:focus {
+    border-color: $app-accent;
+    outline: none;
+  }
 }
 
 @mixin button-style {
-    background-color: $app-primary;
-    color: $app-light;
-    width: max(20vw, 90%);
-    padding: 0.75rem;
-    border: none;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+  background-color: $app-primary;
+  color: $app-light;
+  width: max(20vw, 90%);
+  padding: 0.75rem;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
 
-    &:hover {
-        background-color: darken($app-primary, 5%);
-    }
+  &:hover {
+    background-color: darken($app-primary, 5%);
+  }
 }
 
 @mixin link-hover {
-    color: $app-primary;
-    text-decoration: none;
-    transition: color 0.3s ease;
-    cursor: pointer;
+  color: $app-primary;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  cursor: pointer;
 
-    &:hover {
-        color: darken($app-primary, 5%);
-    }
+  &:hover {
+    color: darken($app-primary, 5%);
+  }
 }
 
 @mixin box-shadow($color) {
-    box-shadow: 5px 5px 15px $color;
+  box-shadow: 5px 5px 15px $color;
+}
+
+//suggestion page
+
+@mixin icon-normal($color, $background) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  background-color: $background;
+  color: $color;
+  box-shadow: 0px 5px 15px $app-shadow-light;
+
+  mat-icon {
+    height: 40px;
+    width: 40px;
+    font-size: 40px;
+  }
+}
+
+@mixin icon-top {
+  border-radius: 16px;
+  width: 60px;
+  height: 60px;
 }

@@ -6,16 +6,17 @@ import { SuggestionsComponent } from './pages/suggestions/suggestions.component'
 import { MatchesComponent } from './pages/matches/matches.component';
 import { SettingsComponent } from './pages/settings/settings.component';
 import { ChatComponent } from './pages/chat/chat.component';
-
+import { MatIconModule } from '@angular/material/icon';
 
 @NgModule({
   declarations: [
     SuggestionsComponent,
     MatchesComponent,
     SettingsComponent,
-    ChatComponent
+    ChatComponent,
   ],
   imports: [
+    MatIconModule,
     CommonModule,
     DashboardRoutingModule
   ]
