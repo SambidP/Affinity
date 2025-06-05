@@ -3,6 +3,7 @@
     class="app__sidenav"
     [mode]="isMobile ? 'over' : 'side'"
     [opened]="!isMobile"
+    [disableClose]="!isMobile"
   >
     <mat-toolbar class="app__sidenav-header">
       <img src="../../../../assets/images/logo.png" alt="" />
@@ -15,11 +16,11 @@
         routerLinkActive="app__nav-item--active"
         class="app__nav-item"
       >
-        <mat-icon class="app__nav-icon">favorite</mat-icon>
+        <mat-icon class="app__nav-icon">whatshot</mat-icon>
         <span class="app__nav-label">Matches</span>
       </a>
       <a mat-list-item routerLink="dashboard/suggestions" class="app__nav-item">
-        <mat-icon class="app__nav-icon">recommend</mat-icon>
+        <mat-icon class="app__nav-icon">favorite</mat-icon>
         <span class="app__nav-label">Suggestions</span>
       </a>
       <a
@@ -48,12 +49,12 @@
       <a
         routerLink="dashboard/matches"
         routerLinkActive="app__bottom-nav--active"
-        ><mat-icon>favorite</mat-icon></a
+        ><mat-icon>whatshot</mat-icon></a
       >
       <a
         routerLink="dashboard/suggestions"
         routerLinkActive="app__bottom-nav--active"
-        ><mat-icon>recommend</mat-icon></a
+        ><mat-icon>favorite</mat-icon></a
       >
       <a routerLink="dashboard/chat" routerLinkActive="app__bottom-nav--active"
         ><mat-icon>chat</mat-icon></a
