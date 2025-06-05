@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
+import { BrowserModule, HammerModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -15,6 +15,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { HomeComponent } from './core/home/home.component';
 import { NavbarComponent } from './core/layout/navbar/navbar.component';
 
+import { HAMMER_GESTURE_CONFIG } from '@angular/platform-browser';
+import { MyHammerConfig } from './hammer-config';
+
 @NgModule({
   declarations: [AppComponent, SidebarComponent, HomeComponent, NavbarComponent],
   imports: [
@@ -25,8 +28,12 @@ import { NavbarComponent } from './core/layout/navbar/navbar.component';
     MatToolbarModule,
     MatIconModule,
     MatListModule,
+    HammerModule
   ],
-  providers: [provideAnimationsAsync()],
+  providers: [provideAnimationsAsync(),
+    { provide: HAMMER_GESTURE_CONFIG, useClass: MyHammerConfig },
+  ],
   bootstrap: [AppComponent],
 })
 export class AppModule {}
+
