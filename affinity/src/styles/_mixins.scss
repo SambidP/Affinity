@@ -67,7 +67,7 @@
   background-color: $background;
   color: $color;
   box-shadow: 0px 5px 15px $app-shadow-light;
-
+  cursor: pointer;
   transition: transform ease 0.3s;
 
   &:hover {

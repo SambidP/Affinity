@@ -1,0 +1,136 @@
+@use "../../../../styles/mixins"as *;
+@use "../../../../styles/variables"as *;
+
+.container {
+    display: flex;
+    width: 100%;
+
+}
+
+.chatbox {
+    flex: 1;
+}
+
+.chat {
+    flex: 1;
+    padding: 1rem;
+
+    &__header {
+        @include flex-center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+
+        h2 {
+            font-size: 1.5rem;
+            color: $app-dark;
+        }
+
+        .filter-button {
+            @include icon-normal($app-accent, $app-light);
+            border-radius: 16px;
+            width: 60px;
+            height: 60px;
+            border: none;
+        }
+    }
+
+    &__search {
+        input {
+            width: 90%;
+            border: 1px solid $app-muted;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            @include input-style;
+        }
+    }
+
+    &__activities {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+
+
+        .activity {
+            text-align: center;
+            transition: transform ease 0.3s;
+
+            &:hover {
+                transform: translateY(-5px);
+            }
+
+            img {
+                @include icon-top;
+                border-radius: 50%;
+                border: 2px solid $app-primary;
+                object-fit: cover;
+            }
+
+            p {
+                font-size: 0.75rem;
+                margin-top: 0.3rem;
+                color: $app-dark;
+            }
+        }
+    }
+
+    &__messages {
+        background: $app-card-bg;
+        border-radius: 1rem;
+        padding: 1rem;
+        @include box-shadow($app-shadow-light);
+
+        .message {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid $app-muted;
+            position: relative;
+            width: 100%;
+            transition: transform ease 0.3s;
+
+            &:hover {
+                transform: translate(5px);
+            }
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            img {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                object-fit: cover;
+                margin-right: 1rem;
+            }
+
+            .details {
+                flex: 1;
+
+                .top-row {
+                    display: flex;
+                    justify-content: space-between;
+
+                    .name {
+                        font-weight: bold;
+                        color: $app-dark;
+                    }
+
+                    .time {
+                        font-size: 0.75rem;
+                        color: $app-muted;
+                    }
+                }
+
+                .preview {
+                    font-size: 0.9rem;
+                    color: $app-muted;
+                    margin: 0.2rem;
+                }
+            }
+
+        }
+    }
+}

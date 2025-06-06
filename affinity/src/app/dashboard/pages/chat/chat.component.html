@@ -1,1 +1,35 @@
-<p>chat works!</p>
+<div class="container">
+  <div class="chat">
+    <div class="chat__header">
+      <h2>Messages</h2>
+      <button class="filter-button">
+        <mat-icon>tune</mat-icon>
+      </button>
+    </div>
+
+    <div class="chat__search">
+      <input type="text" placeholder="Search" />
+    </div>
+
+    <div class="chat__activities">
+      <div class="activity" *ngFor="let user of activities">
+        <img [src]="user.image" alt="profile" />
+        <p>{{ user.name }}</p>
+      </div>
+    </div>
+
+    <div class="chat__messages">
+      <div class="message" *ngFor="let msg of messages">
+        <img [src]="msg.image" alt="profile" />
+        <div class="details">
+          <div class="top-row">
+            <span class="name">{{ msg.name }}</span>
+            <span class="time">{{ msg.time }}</span>
+          </div>
+          <p class="preview">{{ msg.preview }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chatbox">HELLO</div>
+</div>
