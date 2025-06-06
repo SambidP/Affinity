@@ -19,6 +19,7 @@ import * as kf from './keyframes';
   ],
 })
 export class SuggestionsComponent {
+  //stack implementation for now
   previousCards: any[] = [];
 
   cards = [
@@ -30,13 +31,52 @@ export class SuggestionsComponent {
     },
     {
       id: 2,
-      name: 'Bob',
+      name: 'Lia',
       location: 'LA',
-      image: 'assets/images/card-img3.png',
+      image: 'assets/images/leilani.png',
     },
-    { id: 3, name: 'Cara', location: 'Chicago', image: 'url-to-img-3' },
+    {
+      id: 3,
+      name: 'Cara',
+      location: 'Chicago',
+      image: 'assets/images/hadley.png',
+    },
+    {
+      id: 4,
+      name: 'Sara',
+      location: 'Chicago',
+      image: 'assets/images/card-img1.png',
+    },
   ];
   animationState: string = '';
+
+  //mocking filters
+
+  showFilter = false;
+
+  filters = {
+    location: '',
+    minAge: null,
+    maxAge: null,
+    interests: '',
+  };
+
+  toggleFilter() {
+    this.showFilter = !this.showFilter;
+  }
+
+  applyFilters() {
+    this.showFilter = false;
+  }
+
+  clearFilters() {
+    this.filters = {
+      location: '',
+      minAge: null,
+      maxAge: null,
+      interests: '',
+    };
+  }
 
   startAnimation(state: string): void {
     if (!this.animationState && this.cards.length > 0) {
@@ -50,14 +90,13 @@ export class SuggestionsComponent {
   }
 
   goBack(): void {
-  if (!this.animationState && this.previousCards.length > 0) {
-    const lastCard = this.previousCards.pop();
-    this.animationState = 'slideInDown';
-    this.cards = [lastCard, ...this.cards];
-    setTimeout(() => {
-      this.animationState = '';
-    }, 600);
+    if (!this.animationState && this.previousCards.length > 0) {
+      const lastCard = this.previousCards.pop();
+      this.animationState = 'slideInDown';
+      this.cards = [lastCard, ...this.cards];
+      setTimeout(() => {
+        this.animationState = '';
+      }, 600);
+    }
   }
-}
-
 }

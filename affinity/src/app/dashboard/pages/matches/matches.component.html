@@ -1,1 +1,28 @@
-<p>matches works!</p>
+<div class="matches">
+  <div class="matches__header">
+    <h2>Matches</h2>
+  </div>
+
+  <p class="matches__info">
+    This is a list of people who have liked you and your matches.
+  </p>
+
+  <div class="matches__section" *ngFor="let group of groupedMatches">
+    <p class="matches__date">{{ group.date }}</p>
+    <div class="matches__grid">
+      <div class="match-card" *ngFor="let match of group.matches">
+        <img [src]="match.image" alt="{{ match.name }}" />
+        <div class="match-card__footer">
+          <div class="match-card__info">
+            <h4>{{ match.name }}, {{ match.age }}</h4>
+          </div>
+          <div class="match-card__actions">
+            <mat-icon>close</mat-icon>
+            <mat-icon>favorite</mat-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </div>
+</div>

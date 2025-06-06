@@ -1,5 +1,5 @@
-@use "../../../../styles/mixins" as *;
-@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins"as *;
+@use "../../../../styles/variables"as *;
 
 .suggestions {
   display: flex;
@@ -18,13 +18,14 @@
 
 .suggestions__header-text {
   text-align: center;
-    strong {
-    color: $app-purple-dark;
+
+  strong {
+    color: $app-primary;
     font-size: max(3vw, 25px);
   }
 
   small {
-    color: $app-purple-light;
+    color: $app-yellow;
     font-size: max(1.5vw, 15px);
   }
 }
@@ -89,12 +90,14 @@ button {
   box-shadow: 2px 5px 10px $app-shadow-dark;
   height: 100px;
   width: 100px;
+
   mat-icon {
     height: 60px;
     width: 60px;
     font-size: 60px;
   }
 }
+
 .card__icon-bottom {
   @include icon-normal($app-purple-light, $app-light);
 }

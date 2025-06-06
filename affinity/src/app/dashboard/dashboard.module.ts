@@ -7,6 +7,7 @@ import { MatchesComponent } from './pages/matches/matches.component';
 import { SettingsComponent } from './pages/settings/settings.component';
 import { ChatComponent } from './pages/chat/chat.component';
 import { MatIconModule } from '@angular/material/icon';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -15,10 +16,6 @@ import { MatIconModule } from '@angular/material/icon';
     SettingsComponent,
     ChatComponent,
   ],
-  imports: [
-    MatIconModule,
-    CommonModule,
-    DashboardRoutingModule
-  ]
+  imports: [MatIconModule, CommonModule, DashboardRoutingModule, FormsModule],
 })
-export class DashboardModule { }
+export class DashboardModule {}

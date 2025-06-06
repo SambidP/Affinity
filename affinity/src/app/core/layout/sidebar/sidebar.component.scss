@@ -1,4 +1,3 @@
-
 @use "../../../../styles/variables"as *;
 
 .app__sidenav-container {
@@ -44,7 +43,7 @@
 
 .app__navbar-content {
   align-items: center;
-  background-color: $app-purple-light;
+  background-color: $app-light;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -54,7 +53,6 @@
   background-color: $app-light;
   display: flex;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba($color: #000000, $alpha: 1.0);
   color: $app-dark;
   height: 100%;
   width: 100%;
