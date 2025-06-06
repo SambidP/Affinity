@@ -1,1 +1,91 @@
-<p>Register works</p>
+<!-- register.component.html -->
+<div class="register">
+  <div class="register__contents">
+    <div class="register__form">
+      <div class="register__logo">
+        <img src="../../../../assets/images/logosmal.png" alt="logo" />
+      </div>
+      <h2 class="register__title">Register</h2>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <!-- Step 1 -->
+        <div *ngIf="step === 1">
+          <div class="register__form-input">
+            <label for="name">Name</label>
+            <input type="text" id="name" formControlName="name" />
+          </div>
+
+          <div class="register__form-input">
+            <label for="email">Email</label>
+            <input type="email" id="email" formControlName="email" />
+          </div>
+
+          <div class="register__form-input">
+            <label for="password">Password</label>
+            <input type="password" id="password" formControlName="password" />
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div *ngIf="step === 2">
+          <div class="register__form-input">
+            <label for="age">Age</label>
+            <input type="number" id="age" formControlName="age" />
+          </div>
+
+          <div class="register__form-input">
+            <label>Gender</label>
+            <select formControlName="gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="prefer_not">Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div *ngIf="step === 3">
+          <div class="register__form-input">
+            <label>Dating Preference</label>
+            <select formControlName="preference">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="both">Both</option>
+            </select>
+          </div>
+
+          <div class="register__form-input">
+            <label>Hobbies</label>
+            <div class="hobby-checkboxes">
+              <label *ngFor="let hobby of hobbies">
+                <input type="checkbox" [value]="hobby" />
+                {{ hobby }}
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="register__footer">
+          <p>Already registered? <a routerLink="/auth/login">Login</a></p>
+        </div>
+
+        <div class="register__buttons">
+          <button type="button" (click)="prevStep()" *ngIf="step > 1">
+            Back
+          </button>
+          <button type="button" (click)="nextStep()" *ngIf="step < 3">
+            Next
+          </button>
+          <button type="submit" *ngIf="step === 3">Register</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="register__image">
+      <img
+        src="../../../../assets/images/login-image.webp"
+        alt="couple image"
+      />
+    </div>
+  </div>
+</div>

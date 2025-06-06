@@ -1,0 +1,137 @@
+@use "../../../../styles/variables"as *;
+@use "../../../../styles/mixins"as *;
+
+.register {
+    @include flex-center;
+    min-height: 100vh;
+    background-image: url("../../../../assets/images/background.png");
+    background-size: cover;
+    background-position: center 10%;
+
+    &__title {
+        color: $app-light;
+        text-align: center;
+        font-size: 1.5rem;
+        text-shadow: 2px 4px 4px $app-purple-dark;
+    }
+
+    &__footer {
+        text-align: center;
+        margin-top: 1rem;
+        color: $app-light;
+
+        a {
+            @include link-hover;
+        }
+    }
+
+    &__logo {
+        height: min(15vw, 4rem);
+
+        img {
+            width: auto;
+            height: 100%;
+        }
+    }
+
+    &__contents {
+        border-radius: 16px;
+        @include box-shadow($app-purple-light);
+    }
+
+    &__form {
+        padding: min(2em, 8%);
+        gap: 1rem;
+        background: $app-purple-light;
+        @include box-shadow($app-purple-dark);
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+
+        &-input {
+            display: flex;
+            flex-direction: column;
+            padding: 0.5rem 0 0 0;
+            gap: 0.5rem;
+            width: 100%;
+            // width: max(20vw, 90%);
+        }
+
+        form {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+
+            label {
+                @include form-label;
+            }
+
+
+            input,
+            select {
+                @include input-style;
+            }
+
+            .hobby-checkboxes {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+
+                label {
+                    font-size: 0.9rem;
+                    color: $app-light;
+
+                    input {
+                        margin-right: 0.25rem;
+                    }
+                }
+            }
+
+            .register__buttons {
+
+                button {
+                    width: 100%;
+                    @include button-style;
+                }
+            }
+        }
+    }
+
+    &__image {
+        img {
+            height: 100%;
+            width: auto;
+            display: none;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .register__contents {
+        width: 400px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .register__contents {
+        width: max(900px, 65vw);
+        display: flex;
+        flex-direction: row;
+        overflow: hidden;
+    }
+
+    .register__form {
+        width: 60%;
+    }
+
+    .register__image {
+        background-color: $app-purple-dark;
+        width: 70%;
+
+        img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+    }
+}
