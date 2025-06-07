@@ -26,13 +26,14 @@
         display: flex;
         gap: calc(10px + 1rem);
 
-        a {
-            color: white;
-            font-weight: 500;
-            transition: color 0.3s;
-
-            &:hover {
-                color: $app-dark;
+        &-button{
+            transition: 0.3s ease;
+        }
+        &-button:hover{
+            background-color: $app-highlight;
+            transform: translateY(-3px);
+            mat-icon{
+                color: $app-purple;
             }
         }
     }

@@ -17,5 +17,8 @@ import { FormsModule } from '@angular/forms';
     ChatComponent,
   ],
   imports: [MatIconModule, CommonModule, DashboardRoutingModule, FormsModule],
+  exports: [
+    ChatComponent
+  ]
 })
 export class DashboardModule {}

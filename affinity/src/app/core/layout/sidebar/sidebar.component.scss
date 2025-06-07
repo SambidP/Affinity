@@ -27,6 +27,13 @@
   justify-content: center;
   margin-top: 1.5rem;
   padding: 6px;
+
+}
+
+.app__nav-item--active{
+  mat-icon{
+    color: $app-yellow;
+  }
 }
 
 .app__nav-icon {

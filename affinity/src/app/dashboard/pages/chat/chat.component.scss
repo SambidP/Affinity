@@ -15,6 +15,7 @@
 .chat {
     flex: 1;
     padding: 1rem;
+        background: $app-card-bg;
 
     &__header {
         @include flex-center;
@@ -44,6 +45,11 @@
             margin-bottom: 1rem;
             font-size: 1rem;
             @include input-style;
+
+            &:focus{
+                transform: scale(1.04);
+                transition: transform 0.3s ease;
+            }
         }
     }
 
@@ -77,10 +83,9 @@
     }
 
     &__messages {
-        background: $app-card-bg;
-        border-radius: 1rem;
+        // border-radius: 1rem;
         padding: 1rem;
-        @include box-shadow($app-shadow-light);
+        // @include box-shadow($app-shadow-light);
 
         .message {
             display: flex;

@@ -147,7 +147,7 @@
 
           <!-- Location dropdown -->
           <div class="register__form-input">
-            <label for="location">Which is the nearest location for you?</label>
+            <label for="location">Where do you live?</label>
             <select id="location" formControlName="location">
               <option value="" disabled selected>Select a location</option>
               <option *ngFor="let location of locations" [value]="location">
@@ -185,14 +185,14 @@
           </div>
 
           <button type="submit" routerLink="/auth/login">
-            Finish Registration
+            Complete Profile
           </button>
         </div>
       </form>
     </div>
     <div class="register__image">
       <img
-        src="../../../../assets/images/register-image.webp"
+        src="../../../../assets/images/login-image.webp"
         alt="couple image"
       />
     </div>

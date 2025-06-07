@@ -1,45 +1,53 @@
-<div class="suggestions">
-  <div class="suggestions__header">
-    <a class="card__icon-top" (click)="goBack()">
-      <mat-icon>chevron_left</mat-icon>
-    </a>
-    <div class="suggestions__header-text">
-      <p>
-        <strong> Discover </strong>
-        <br />
-        <small> Location </small>
-      </p>
+<div class="container">
+
+  <div class="suggestions__container">
+  <div class="suggestions">
+    <div class="suggestions__header">
+      <a class="card__icon-top" (click)="goBack()">
+        <mat-icon>chevron_left</mat-icon>
+      </a>
+      <div class="suggestions__header-text">
+        <p>
+          <strong> Discover </strong>
+          <br />
+          <small> Location </small>
+        </p>
+      </div>
+      <a class="card__icon-top">
+        <mat-icon>tune</mat-icon>
+      </a>
     </div>
-    <a class="card__icon-top">
-      <mat-icon>tune</mat-icon>
-    </a>
-  </div>
-  <div class="card-stack">
-    <div
-      class="card"
-      *ngFor="let card of cards; let i = index"
-      [@cardAnimator]="i === 0 ? animationState : ''"
-      (swipeleft)="i === 0 && startAnimation('slideOutLeft')"
-      (swiperight)="i === 0 && startAnimation('slideOutRight')"
-      (swipeup)="i === 0 && startAnimation('slideOutUp')"
-      [style.zIndex]="cards.length - i"
-    >
-      <img [src]="card.image" alt="card image" />
-      <div class="card__text">
-        <h3>{{ card.name }}</h3>
-        <p>{{ card.location }}</p>
+    <div class="card-stack">
+      <div
+        class="card"
+        *ngFor="let card of cards; let i = index"
+        [@cardAnimator]="i === 0 ? animationState : ''"
+        (swipeleft)="i === 0 && startAnimation('slideOutLeft')"
+        (swiperight)="i === 0 && startAnimation('slideOutRight')"
+        (swipeup)="i === 0 && startAnimation('slideOutUp')"
+        [style.zIndex]="cards.length - i"
+      >
+        <img [src]="card.image" alt="card image" />
+        <div class="card__text">
+          <h3>{{ card.name }}</h3>
+          <p>{{ card.location }}</p>
+        </div>
       </div>
     </div>
+    <div class="card__icons">
+      <a class="card__icon-bottom" (click)="startAnimation('slideOutLeft')">
+        <mat-icon>close</mat-icon>
+      </a>
+      <a class="card__icon-mid">
+        <mat-icon>favorite</mat-icon>
+      </a>
+      <a class="card__icon-bottom" (click)="startAnimation('slideOutRight')">
+        <mat-icon>star</mat-icon>
+      </a>
+    </div>
   </div>
-  <div class="card__icons">
-    <a class="card__icon-bottom" (click)="startAnimation('slideOutLeft')">
-      <mat-icon>close</mat-icon>
-    </a>
-    <a class="card__icon-mid">
-      <mat-icon>favorite</mat-icon>
-    </a>
-    <a class="card__icon-bottom" (click)="startAnimation('slideOutRight')">
-      <mat-icon>star</mat-icon>
-    </a>
+</div>
+  <div class="chat__container">
+    <app-chat></app-chat>
   </div>
 </div>
