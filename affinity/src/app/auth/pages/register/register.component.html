@@ -1,89 +1,198 @@
-<!-- register.component.html -->
 <div class="register">
   <div class="register__contents">
     <div class="register__form">
       <div class="register__logo">
-        <img src="../../../../assets/images/logosmal.png" alt="logo" />
+        <img src="../../../../assets/images/logosmal.png" alt="" />
       </div>
-      <h2 class="register__title">Register</h2>
 
       <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-        <!-- Step 1 -->
-        <div *ngIf="step === 1">
+        <!-- REGISTER - STEP 1 -->
+        <div class="form__step" *ngIf="step === 1">
+          <h2 class="register__title">Sign Up</h2>
           <div class="register__form-input">
-            <label for="name">Name</label>
+            <label for="email">Name</label>
             <input type="text" id="name" formControlName="name" />
+            <div
+              *ngIf="
+                registerForm.get('name')?.invalid &&
+                registerForm.get('name')?.touched
+              "
+            >
+              <small *ngIf="registerForm.get('name')?.errors?.['required']"
+                >Name is required</small
+              >
+            </div>
           </div>
-
           <div class="register__form-input">
             <label for="email">Email</label>
             <input type="email" id="email" formControlName="email" />
+            <div
+              *ngIf="
+                registerForm.get('email')?.invalid &&
+                registerForm.get('email')?.touched
+              "
+            >
+              <small *ngIf="registerForm.get('email')?.errors?.['required']"
+                >Email is required</small
+              >
+              <small *ngIf="registerForm.get('email')?.errors?.['email']"
+                >Please enter a valid email</small
+              >
+            </div>
           </div>
 
           <div class="register__form-input">
             <label for="password">Password</label>
             <input type="password" id="password" formControlName="password" />
-          </div>
-        </div>
-
-        <!-- Step 2 -->
-        <div *ngIf="step === 2">
-          <div class="register__form-input">
-            <label for="age">Age</label>
-            <input type="number" id="age" formControlName="age" />
-          </div>
-
-          <div class="register__form-input">
-            <label>Gender</label>
-            <select formControlName="gender">
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-              <option value="prefer_not">Prefer not to say</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div *ngIf="step === 3">
-          <div class="register__form-input">
-            <label>Dating Preference</label>
-            <select formControlName="preference">
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-              <option value="both">Both</option>
-            </select>
-          </div>
-
-          <div class="register__form-input">
-            <label>Hobbies</label>
-            <div class="hobby-checkboxes">
-              <label *ngFor="let hobby of hobbies">
-                <input type="checkbox" [value]="hobby" />
-                {{ hobby }}
-              </label>
+            <div
+              *ngIf="
+                registerForm.get('password')?.invalid &&
+                registerForm.get('password')?.touched
+              "
+            >
+              <small *ngIf="registerForm.get('password')?.errors?.['required']"
+                >Password is required</small
+              >
+              <small
+                *ngIf="registerForm.get('password')?.errors?.['minlength']"
+              >
+                Password must be at least 6 characters
+              </small>
             </div>
           </div>
+          <div class="register__footer">
+            <p>
+              Already have an account? <a routerLink="/auth/login">Log in</a>
+            </p>
+          </div>
+          <button (click)="nextStep()">Sign up</button>
         </div>
 
-        <div class="register__footer">
-          <p>Already registered? <a routerLink="/auth/login">Login</a></p>
+        <!-- GENDER - STEP 2 -->
+        <div class="form__step" *ngIf="step === 2">
+          <h2 class="register__title">I am a</h2>
+
+          <div class="select-options">
+            <div
+              class="select-option"
+              [class.selected]="selectedGender === 'woman'"
+              (click)="selectedGender = 'woman'"
+            >
+              Woman
+              <span *ngIf="selectedGender === 'woman'">&#10003;</span>
+            </div>
+            <div
+              class="select-option"
+              [class.selected]="selectedGender === 'man'"
+              (click)="selectedGender = 'man'"
+            >
+              Man
+              <span *ngIf="selectedGender === 'man'">&#10003;</span>
+            </div>
+            <div
+              class="select-option"
+              [class.selected]="selectedGender === 'other'"
+              (click)="selectedGender = 'other'"
+            >
+              Prefer not to say
+              <span *ngIf="selectedGender === 'other'">&#10003;</span>
+            </div>
+
+            <button type="button" class="continue" (click)="nextStep()">
+              Continue
+            </button>
+          </div>
         </div>
 
-        <div class="register__buttons">
-          <button type="button" (click)="prevStep()" *ngIf="step > 1">
-            Back
+        <!-- HOBBIES - STEP 3 -->
+        <div class="form__step" *ngIf="step === 3">
+          <div class="step-header">
+            <button type="button" class="back-button" (click)="prevStep()">
+              <mat-icon>chevron_left</mat-icon>
+            </button>
+            <h2 class="register__title">Your interests</h2>
+          </div>
+
+          <p class="subtext">
+            Select a few of your interests and let everyone know what you're
+            passionate about.
+          </p>
+
+          <div class="interests-grid">
+            <div
+              class="interest-item"
+              *ngFor="let interest of interests"
+              [class.selected]="selectedInterests.includes(interest)"
+              (click)="toggleInterest(interest)"
+            >
+              {{ interest }}
+            </div>
+          </div>
+
+          <button type="button" (click)="nextStep()">Continue</button>
+        </div>
+
+        <!-- PHOTOS - STEP 4 -->
+        <div class="form__step" *ngIf="step === 4">
+          <div class="step-header">
+            <button type="button" class="back-button" (click)="prevStep()">
+              <mat-icon>chevron_left</mat-icon>
+            </button>
+            <h2 class="register__title">Upload Photos</h2>
+          </div>
+
+          <p class="subtext">
+            Add at least 5 photos to help others get to know you.
+          </p>
+
+          <!-- Location dropdown -->
+          <div class="register__form-input">
+            <label for="location">Which is the nearest location for you?</label>
+            <select id="location" formControlName="location">
+              <option value="" disabled selected>Select a location</option>
+              <option *ngFor="let location of locations" [value]="location">
+                {{ location }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Photo Upload -->
+          <div class="photo-grid">
+            <label
+              class="photo-slot"
+              *ngFor="let photo of uploadedPhotos; let i = index"
+            >
+              <input
+                type="file"
+                accept="image/*"
+                (change)="onPhotoSelected($event, i)"
+                hidden
+              />
+
+              <!-- show preview -->
+              <ng-container *ngIf="photo; else placeholder">
+                <img [src]="photo" alt="Uploaded photo {{ i + 1 }}" />
+              </ng-container>
+
+              <!-- Placeholder card -->
+              <ng-template #placeholder>
+                <div class="photo-placeholder">
+                  <span>+</span>
+                  <p>Photo {{ i + 1 }}</p>
+                </div>
+              </ng-template>
+            </label>
+          </div>
+
+          <button type="submit" routerLink="/auth/login">
+            Finish Registration
           </button>
-          <button type="button" (click)="nextStep()" *ngIf="step < 3">
-            Next
-          </button>
-          <button type="submit" *ngIf="step === 3">Register</button>
         </div>
       </form>
     </div>
-
     <div class="register__image">
       <img
-        src="../../../../assets/images/login-image.webp"
+        src="../../../../assets/images/register-image.webp"
         alt="couple image"
       />
     </div>

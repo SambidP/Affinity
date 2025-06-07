@@ -9,6 +9,7 @@
 
 .chatbox {
     flex: 1;
+    display: none;
 }
 
 .chat {
@@ -132,5 +133,12 @@
             }
 
         }
+    }
+}
+
+@media (min-width: 1024px){
+    .chat{
+        height: 100vh;
+        padding: 4rem;
     }
 }
