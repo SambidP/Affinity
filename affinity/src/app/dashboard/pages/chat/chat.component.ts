@@ -1,70 +1,41 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ChatDialogComponent } from './dialog/chatdialog/chatdialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import { UserService } from '../../../shared/services/user/user.service';
+import { User } from '../../../shared/models/user.model';
+import { AuthService } from '../../../shared/services/auth/auth.service';
 
 @Component({
   selector: 'app-chat',
   templateUrl: './chat.component.html',
-  styleUrl: './chat.component.scss',
+  styleUrls: ['./chat.component.scss'],
 })
 export class ChatComponent {
-  activities = [
-    { name: 'You', image: 'assets/images/giselle.png' },
-    { name: 'Emma', image: 'assets/images/giselle.png' },
-    { name: 'Ava', image: 'assets/images/giselle.png' },
-    { name: 'Sophia', image: 'assets/images/giselle.png' },
-  ];
+  messages: any[] = [];
+  currentUserId: number | null = null;
+  private hostUrl = 'http://localhost:3000';
 
-  messages = [
-    {
-      name: 'Emelie',
-      image: 'assets/images/giselle.png',
-      preview: 'Sticker 😍',
-      time: '23 min',
-      unread: 1,
-    },
-    {
-      name: 'Abigail',
-      image: 'assets/images/giselle.png',
-      preview: 'Typing..',
-      time: '27 min',
-      unread: 2,
-    },
-    {
-      name: 'Elizabeth',
-      image: 'assets/images/giselle.png',
-      preview: 'Ok, see you then.',
-      time: '33 min',
-      unread: null,
-    },
-    {
-      name: 'Penelope',
-      image: 'assets/images/giselle.png',
-      preview: 'You: Hey! What’s up, long time..',
-      time: '50 min',
-      unread: null,
-    },
-    {
-      name: 'Chloe',
-      image: 'assets/images/giselle.png',
-      preview: 'You: Hello how are you?',
-      time: '55 min',
-      unread: null,
-    },
-    {
-      name: 'Grace',
-      image: 'assets/images/giselle.png',
-      preview: 'You: Great! I will write later..',
-      time: '1 hour',
-      unread: null,
-    },
-  ];
+  constructor(private dialog: MatDialog, private userService: UserService, private auth: AuthService) {}
 
-  constructor(private dialog: MatDialog) {}
+  ngOnInit(): void {
+this.currentUserId = this.auth.getUserId();
+
+    this.userService.getUsers().subscribe((users: User[]) => {
+      this.messages = users
+      .filter((user) => user.id !== this.currentUserId)
+      .map((user) => ({
+        name: user.name,
+        image: user.photos.length > 0 ? `${this.hostUrl}${user.photos[0]}` : 'assets/images/default-profile.png',
+        preview: 'Hello! 👋',
+        time: 'Just now',
+        userData: user,
+      }));
+    });
+  }
 
   openChat(msg: any) {
     this.dialog.open(ChatDialogComponent, {
-      data: msg,
+      data: msg.userData,
       panelClass: 'chat-popup-dialog',
     });
   }

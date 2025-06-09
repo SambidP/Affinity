@@ -25,6 +25,17 @@ db.prepare(
 `
 ).run();
 
+db.prepare(`
+  CREATE TABLE IF NOT EXISTS likes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    liker_id INTEGER NOT NULL,
+    liked_id INTEGER NOT NULL,
+    UNIQUE(liker_id, liked_id),
+    FOREIGN KEY (liker_id) REFERENCES users(id),
+    FOREIGN KEY (liked_id) REFERENCES users(id)
+  )
+`).run();
+
 console.log("✅ Users table ensured in", dbPath);
 
 export default db;

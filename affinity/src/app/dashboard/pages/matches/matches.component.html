@@ -17,7 +17,7 @@
             <h4>{{ match.name }}, {{ match.age }}</h4>
           </div>
           <div class="match-card__actions">
-            <mat-icon>close</mat-icon>
+            <mat-icon (click)="removeLikeFromMatches(match.id)">close</mat-icon>
             <mat-icon>favorite</mat-icon>
           </div>
         </div>

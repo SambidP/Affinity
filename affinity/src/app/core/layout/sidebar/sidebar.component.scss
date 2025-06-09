@@ -31,7 +31,8 @@
 }
 
 .app__nav-item--active{
-  mat-icon{
+  
+  mat-icon, span{
     color: $app-yellow;
   }
 }

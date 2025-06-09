@@ -16,7 +16,7 @@ export class SidebarComponent {
     private router: Router
   ) {
     this.breakpointObserver
-      .observe(['(max-width: 768px)'])
+      .observe(['(max-width: 1024px)'])
       .subscribe((result: any) => {
         this.isMobile = result.matches;
       });

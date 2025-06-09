@@ -1,0 +1,23 @@
+@use "../../../../../../styles/mixins" as *;
+@use "../../../../../../styles/variables" as *;
+      .chat-dialog {
+        width: 900px;
+        background-color: $app-light;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+      }
+      .chat-dialog__body {
+        flex: 1;
+        overflow-y: auto;
+        margin: 1rem 0;
+      }
+      .chat-dialog__footer {
+        display: flex;
+        gap: 0.5rem;
+      }
+      textarea {
+        flex: 1;
+        resize: none;
+        padding: 0.5rem;
+      }

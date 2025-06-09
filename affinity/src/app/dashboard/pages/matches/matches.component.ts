@@ -1,125 +1,59 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { forkJoin } from 'rxjs';
+import { LikedService } from '../../../shared/services/user/liked.service';
+import { UserService } from '../../../shared/services/user/user.service';
+import { AuthService } from '../../../shared/services/auth/auth.service';
 
 @Component({
   selector: 'app-matches',
   templateUrl: './matches.component.html',
   styleUrl: './matches.component.scss',
 })
-export class MatchesComponent {
-  todayMatches = [
-    {
-      name: 'Leilani',
-      age: 19,
-      image: 'assets/images/leilani.png',
-    },
-    {
-      name: 'Annabelle',
-      age: 20,
-      image: 'assets/images/annabelle.png',
-    },
-    {
-      name: 'Roselyn',
-      age: 18,
-      image: 'assets/images/hadley.png',
-    },
-    {
-      name: 'Giselle',
-      age: 21,
-      image: 'assets/images/giselle.png',
-    },
-    {
-      name: 'Leilani',
-      age: 19,
-      image: 'assets/images/leilani.png',
-    },
-    {
-      name: 'Annabelle',
-      age: 20,
-      image: 'assets/images/annabelle.png',
-    },
-    {
-      name: 'Roselyn',
-      age: 18,
-      image: 'assets/images/hadley.png',
-    },
-    {
-      name: 'Giselle',
-      age: 21,
-      image: 'assets/images/giselle.png',
-    },
-    {
-      name: 'Kiara',
-      age: 22,
-      image: 'assets/images/annabelle.png',
-    },
-    {
-      name: 'Melody',
-      age: 20,
-      image: 'assets/images/leilani.png',
-    },
-    {
-      name: 'Aria',
-      age: 19,
-      image: 'assets/images/giselle.png',
-    },
-    {
-      name: 'Vivian',
-      age: 23,
-      image: 'assets/images/annabelle.png',
-    },
-  ];
+export class MatchesComponent implements OnInit {
+  groupedMatches: { date: string; matches: any[] }[] = [];
 
-  yesterdayMatches = [
-    {
-      name: 'Kiara',
-      age: 22,
-      image: 'assets/images/annabelle.png',
-    },
-    {
-      name: 'Melody',
-      age: 20,
-      image: 'assets/images/leilani.png',
-    },
-    {
-      name: 'Aria',
-      age: 19,
-      image: 'assets/images/giselle.png',
-    },
-    {
-      name: 'Vivian',
-      age: 23,
-      image: 'assets/images/annabelle.png',
-    },
-    {
-      name: 'Leilani',
-      age: 19,
-      image: 'assets/images/leilani.png',
-    },
-    {
-      name: 'Annabelle',
-      age: 20,
-      image: 'assets/images/annabelle.png',
-    },
-    {
-      name: 'Roselyn',
-      age: 18,
-      image: 'assets/images/hadley.png',
-    },
-    {
-      name: 'Giselle',
-      age: 21,
-      image: 'assets/images/giselle.png',
-    },
-  ];
+  constructor(
+    private likedService: LikedService,
+    private userService: UserService,
+    private authService: AuthService
+  ) {}
 
-  groupedMatches = [
-    {
-      date: 'Today',
-      matches: this.todayMatches,
-    },
-    {
-      date: 'Yesterday',
-      matches: this.yesterdayMatches,
-    },
-  ];
+  ngOnInit() {
+    const userId = this.authService.getUserId();
+    if (!userId) return;
+
+    this.likedService.getLikedUsers(userId).subscribe((likedUserIds) => {
+      if (!likedUserIds.length) {
+        this.groupedMatches = [];
+        return;
+      }
+
+      const userRequests = likedUserIds.map((id) =>
+        this.userService.getUserById(id)
+      );
+
+      forkJoin(userRequests).subscribe((users) => {
+        const matches = users.map((user) => ({
+          ...user,
+          image: user.photos?.[0] || 'assets/images/default.png',
+        }));
+
+        this.groupedMatches = [
+          {
+            date: 'Matches',
+            matches,
+          },
+        ];
+      });
+    });
+  }
+
+  removeLikeFromMatches(userId: number) {
+    this.likedService.removeLike(userId).subscribe(() => {
+      this.groupedMatches = this.groupedMatches.map((group) => ({
+        ...group,
+        matches: group.matches.filter((m) => m.id !== userId),
+      }));
+    });
+  }
 }

@@ -6,6 +6,7 @@ import { tap } from 'rxjs/operators';
 export class AuthService {
   private apiUrl = 'http://localhost:3000/api';
   private tokenKey = 'auth_token';
+  private userIdKey = 'user_id';
 
   constructor(private http: HttpClient) {}
 
@@ -15,20 +16,36 @@ export class AuthService {
       .pipe(
         tap((res) => {
           localStorage.setItem(this.tokenKey, res.token);
+          const decoded = this.decodeJwt(res.token);
+          localStorage.setItem(this.userIdKey, decoded.id);
         })
       );
   }
 
   logout() {
     localStorage.removeItem(this.tokenKey);
+    localStorage.removeItem(this.userIdKey);
   }
 
   getToken(): string | null {
     return localStorage.getItem(this.tokenKey);
   }
 
+  getUserId(): number | null {
+    const id = localStorage.getItem(this.userIdKey);
+    return id ? parseInt(id, 10) : null;
+  }
+
   isLoggedIn(): boolean {
-    // naive: token exists; you can also decode and check expiry
     return !!this.getToken();
+  }
+
+  private decodeJwt(token: string): any {
+    try {
+      const payload = token.split('.')[1];
+      return JSON.parse(atob(payload));
+    } catch (e) {
+      return null;
+    }
   }
 }

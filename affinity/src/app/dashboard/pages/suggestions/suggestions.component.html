@@ -6,12 +6,7 @@
           <mat-icon>chevron_left</mat-icon>
         </a>
         <div class="suggestions__header-text">
-          <p>
-            <strong> Discover </strong>
-            <br />
-            <br />
-            <small> Nepal </small>
-          </p>
+          <h2>Discover</h2>
         </div>
         <a class="card__icon-top">
           <mat-icon>tune</mat-icon>
@@ -42,14 +37,23 @@
         </div>
       </div>
       <div class="card__icons">
-        <a class="card__icon-bottom" (click)="startAnimation('slideOutLeft')">
+        <a
+          class="card__icon-bottom"
+          (click)="startAnimation('slideOutLeft', false)"
+        >
           <mat-icon>close</mat-icon>
         </a>
 
-        <a class="card__icon-bottom" (click)="startAnimation('slideOutRight')">
+        <a
+          class="card__icon-bottom"
+          (click)="startAnimation('slideOutRight', true)"
+        >
           <mat-icon>star</mat-icon>
         </a>
       </div>
     </div>
+  </div>
+  <div class="chat__container">
+    <app-chat></app-chat>
   </div>
 </div>

@@ -24,6 +24,11 @@ import { MyHammerConfig } from './hammer-config';
 import { TokenInterceptor } from './shared/interceptors/token.interceptor';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 
+//firebase
+import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
+import { provideFirestore, getFirestore } from '@angular/fire/firestore';
+import {environment} from '../../src/environments/environment';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -49,6 +54,10 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
     provideAnimationsAsync(),
     { provide: HAMMER_GESTURE_CONFIG, useClass: MyHammerConfig },
     { provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor, multi: true },
+    provideFirebaseApp(() => initializeApp(environment)),
+    provideFirestore(() => getFirestore()),
+
+    
   ],
   bootstrap: [AppComponent],
 })

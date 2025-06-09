@@ -153,6 +153,53 @@ app.get("/api/users/:id", authenticateToken, (req, res) => {
   res.json(user);
 });
 
+// Add a like (liker likes liked)
+app.post("/api/likes", authenticateToken, (req, res) => {
+  const { likedId } = req.body;
+  const likerId = req.user.id;
+
+  if (!likedId) {
+    return res.status(400).json({ message: "likedId is required" });
+  }
+
+  try {
+    const insert = db.prepare(`
+      INSERT OR IGNORE INTO likes (liker_id, liked_id) VALUES (?, ?)
+    `);
+    insert.run(likerId, likedId);
+    res.status(201).json({ message: "User liked successfully" });
+  } catch (err) {
+    res.status(500).json({ message: "Failed to like user", error: err.message });
+  }
+});
+
+// Get all users liked by current user
+app.get("/api/likes/:userId", authenticateToken, (req, res) => {
+  const userId = parseInt(req.params.userId, 10);
+
+  const likedUsers = db
+    .prepare(
+      `SELECT liked_id FROM likes WHERE liker_id = ?`
+    )
+    .all(userId)
+    .map(row => row.liked_id);
+
+  res.json(likedUsers);
+});
+
+app.delete('/api/likes/:likedId', (req, res) => {
+  const likedId = parseInt(req.params.likedId);
+  const userId = req.user.id; // assuming you get current user ID from auth middleware
+
+  if (!userId) {
+    return res.status(401).json({ message: 'Unauthorized' });
+  }
+
+  removeLike(userId, likedId)
+    .then(() => res.status(204).send())
+    .catch((err) => res.status(500).json({ message: 'Failed to remove like', error: err }));
+});
+
 // Start Server
 app.listen(PORT, () => {
   console.log(`🚀 Server running at http://localhost:${PORT}`);

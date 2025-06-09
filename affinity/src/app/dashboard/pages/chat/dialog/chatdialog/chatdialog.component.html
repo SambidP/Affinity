@@ -1,1 +1,14 @@
-<p>chatdialog works!</p>
+    <div class="chat-dialog">
+      <h3>{{ data.name }}</h3>
+      <div class="chat-dialog__body">
+        <p>
+          <strong>{{ data.name }}:</strong> {{ data.preview }}
+        </p>
+      </div>
+      <div class="chat-dialog__footer">
+        <textarea placeholder="Type your reply…"></textarea>
+        <button mat-raised-button color="primary" (click)="close()">
+          Send
+        </button>
+      </div>
+    </div>
