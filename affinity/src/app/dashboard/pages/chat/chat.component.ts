@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { ChatDialogComponent } from './dialog/chatdialog/chatdialog.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-chat',
@@ -57,4 +59,13 @@ export class ChatComponent {
       unread: null,
     },
   ];
+
+  constructor(private dialog: MatDialog) {}
+
+  openChat(msg: any) {
+    this.dialog.open(ChatDialogComponent, {
+      data: msg,
+      panelClass: 'chat-popup-dialog',
+    });
+  }
 }

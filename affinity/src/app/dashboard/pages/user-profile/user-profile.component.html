@@ -1,0 +1,58 @@
+<div class="profile" *ngIf="user">
+  <div class="profile__hero">
+    <button class="profile__back" routerLink="../../suggestions">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <img class="profile__image" [src]="user.photos[0]" alt="{{ user.name }}" />
+  </div>
+
+  <div class="profile__actions">
+    <button class="action action--dislike"><mat-icon>close</mat-icon></button>
+    <button class="action action--chat"><mat-icon>chat</mat-icon></button>
+    <button class="action action--super"><mat-icon>star</mat-icon></button>
+  </div>
+
+  <div class="profile__card">
+    <div class="profile__header">
+      <h2 class="profile__name">{{ user.name }}, {{ user.age }}</h2>
+      <p class="profile__tagline">{{ user.preference | titlecase }} only</p>
+    </div>
+
+    <div class="profile__location">
+      <mat-icon>place</mat-icon>
+      <span>{{ user.location }}</span>
+    </div>
+
+    <div class="profile__section profile__about">
+      <h3>About</h3>
+      <p>
+        Lorem ipsum dolor sit amet let me change this to an about section by
+        adding it into the register form today do this do not forget lorem ipsum
+        ipsum
+      </p>
+    </div>
+
+    <div class="profile__section profile__interests">
+      <h3>Interests</h3>
+      <div class="tags">
+        <span *ngFor="let h of user.hobbies" class="tag">
+          {{ h }}
+        </span>
+      </div>
+    </div>
+
+    <div class="profile__section profile__gallery">
+      <h3>
+        Gallery
+        <a href="#" class="profile__see-all">See all</a>
+      </h3>
+      <div class="gallery-grid">
+        <img
+          *ngFor="let photo of user.photos; let i = index"
+          [src]="photo"
+          alt="Photo {{ i + 1 }}"
+        />
+      </div>
+    </div>
+  </div>
+</div>

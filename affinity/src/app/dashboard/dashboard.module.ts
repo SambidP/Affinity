@@ -8,6 +8,9 @@ import { SettingsComponent } from './pages/settings/settings.component';
 import { ChatComponent } from './pages/chat/chat.component';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
+import { MatDialogModule } from '@angular/material/dialog';
+import { ChatDialogComponent } from './pages/chat/dialog/chatdialog/chatdialog.component';
+import { UserProfileComponent } from './pages/user-profile/user-profile.component';
 
 @NgModule({
   declarations: [
@@ -15,10 +18,16 @@ import { FormsModule } from '@angular/forms';
     MatchesComponent,
     SettingsComponent,
     ChatComponent,
+    ChatDialogComponent,
+    UserProfileComponent,
   ],
-  imports: [MatIconModule, CommonModule, DashboardRoutingModule, FormsModule],
-  exports: [
-    ChatComponent
-  ]
+  imports: [
+    MatIconModule,
+    CommonModule,
+    DashboardRoutingModule,
+    FormsModule,
+    MatDialogModule,
+  ],
+  exports: [ChatComponent, UserProfileComponent],
 })
 export class DashboardModule {}

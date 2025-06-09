@@ -37,7 +37,7 @@
         <mat-icon class="app__nav-icon">chat</mat-icon>
         <span class="app__nav-label">Chat</span>
       </a>
-      <a mat-list-item routerLink="/" class="app__nav-item">
+      <a mat-list-item class="app__nav-item" (click)="logout()">
         <mat-icon class="app__nav-icon">logout</mat-icon>
         <span class="app__nav-label">Logout</span>
       </a>
@@ -64,7 +64,7 @@
       <a routerLink="dashboard/chat" routerLinkActive="app__bottom-nav--active"
         ><mat-icon>chat</mat-icon></a
       >
-      <a routerLink="/"><mat-icon>logout</mat-icon></a>
+      <a (click)="logout()"><mat-icon>logout</mat-icon></a>
     </nav>
   </mat-sidenav-content>
 </mat-sidenav-container>

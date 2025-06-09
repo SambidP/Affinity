@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { SidebarComponent } from './core/layout/sidebar/sidebar.component';
 import { HomeComponent } from './core/home/home.component';
 import { NavbarComponent } from './core/layout/navbar/navbar.component';
+import { AuthGuard } from './shared/guards/auth.guard';
 
 const routes: Routes = [
   {
@@ -22,6 +23,7 @@ const routes: Routes = [
   {
     path: 'user',
     component: SidebarComponent,
+    canActivate: [AuthGuard],
     children: [
       {
         path: 'dashboard',

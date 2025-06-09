@@ -1,10 +1,13 @@
-// initDB.ts
-import Database from 'better-sqlite3';
+import Database from "better-sqlite3";
+import path from "path";
 
-const db = new Database('users.db');
+// Resolve the database file path
+const dbPath = path.resolve(process.cwd(), "users.db");
+const db = new Database(dbPath);
 
-// Create users table if not exists
-db.prepare(`
+// Ensure the users table exists with the full schema
+db.prepare(
+  `
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT,
@@ -15,10 +18,13 @@ db.prepare(`
     preference TEXT,
     hobbies TEXT,
     location TEXT,
-    photos TEXT
+    photos TEXT,
+    role TEXT DEFAULT 'user',
+    isActive INTEGER DEFAULT 1
   )
-`).run();
+`
+).run();
 
-console.log('✅ Users table ensured.');
+console.log("✅ Users table ensured in", dbPath);
 
 export default db;

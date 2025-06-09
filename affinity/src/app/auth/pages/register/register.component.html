@@ -98,14 +98,78 @@
               <span *ngIf="selectedGender === 'other'">&#10003;</span>
             </div>
 
-            <button type="button" class="continue" (click)="nextStep()">
+            <button type="button" class="continue" (click)="onGenderSelected()">
               Continue
             </button>
           </div>
         </div>
-
-        <!-- HOBBIES - STEP 3 -->
+        <!-- PREFERENCE – STEP 3 -->
         <div class="form__step" *ngIf="step === 3">
+          <h2 class="register__title">Who are you looking for?</h2>
+          <div class="select-options">
+            <div
+              class="select-option"
+              [class.selected]="selectedPreference === 'women'"
+              (click)="selectedPreference = 'women'"
+            >
+              Women <span *ngIf="selectedPreference === 'women'">&#10003;</span>
+            </div>
+            <div
+              class="select-option"
+              [class.selected]="selectedPreference === 'men'"
+              (click)="selectedPreference = 'men'"
+            >
+              Men <span *ngIf="selectedPreference === 'men'">&#10003;</span>
+            </div>
+            <div
+              class="select-option"
+              [class.selected]="selectedPreference === 'both'"
+              (click)="selectedPreference = 'both'"
+            >
+              Both <span *ngIf="selectedPreference === 'both'">&#10003;</span>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button type="button" (click)="prevStep()">Back</button>
+            <button
+              type="button"
+              class="continue"
+              (click)="onPreferenceSelected()"
+            >
+              Continue
+            </button>
+          </div>
+        </div>
+        <!-- AGE – STEP 4 -->
+        <div class="form__step" *ngIf="step === 4">
+          <h2 class="register__title">What is your age?</h2>
+
+          <div class="age-slider-container">
+            <!-- native range input bound to your reactive form -->
+            <input
+              type="range"
+              id="ageSlider"
+              formControlName="age"
+              min="18"
+              max="50"
+              step="1"
+            />
+            <div class="age-value">{{ registerForm.get("age")?.value }}</div>
+          </div>
+
+          <button
+            type="button"
+            (click)="nextStep()"
+            [disabled]="registerForm.get('age')?.invalid"
+          >
+            Continue
+          </button>
+
+          <p>Age: {{ registerForm.get("age")?.value }}</p>
+        </div>
+
+        <!-- HOBBIES - STEP 5 -->
+        <div class="form__step" *ngIf="step === 5">
           <div class="step-header">
             <button type="button" class="back-button" (click)="prevStep()">
               <mat-icon>chevron_left</mat-icon>
@@ -132,8 +196,8 @@
           <button type="button" (click)="nextStep()">Continue</button>
         </div>
 
-        <!-- PHOTOS - STEP 4 -->
-        <div class="form__step" *ngIf="step === 4">
+        <!-- PHOTOS - STEP 6 -->
+        <div class="form__step" *ngIf="step === 6">
           <div class="step-header">
             <button type="button" class="back-button" (click)="prevStep()">
               <mat-icon>chevron_left</mat-icon>
@@ -184,9 +248,7 @@
             </label>
           </div>
 
-          <button type="submit" routerLink="/auth/login">
-            Complete Profile
-          </button>
+          <button type="submit">Complete Profile</button>
         </div>
       </form>
     </div>

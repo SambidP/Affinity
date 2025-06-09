@@ -1,15 +1,41 @@
-@use "../../../../styles/mixins" as *;
-@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins"as *;
+@use "../../../../styles/variables"as *;
+
+.open_new {
+  @include icon-normal($app-primary, $app-light);
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: $app-light;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  z-index: 2;
+  height: 40px;
+  width: 40px;
+
+  mat-icon {
+    height: 20px;
+    width: 20px;
+    font-size: 20px;
+  }
+
+  &:hover {
+    color: $app-light;
+    background-color: $app-primary;
+  }
+
+}
 
 .container {
   display: flex;
-  height: 100vh;
   flex-direction: column;
-  width: 100vh;
+  height: 100vh;
+  width: 100vw;
 
-  @media (min-width: 768px) {
+  @media (min-width: 1200px) {
+    margin-left: 10rem;
     flex-direction: row;
-    gap: 2rem; 
   }
 }
 
@@ -20,18 +46,11 @@
   align-items: center;
 }
 
-.chat__container {
-  display: none;
-  @media (min-width: 768px) {
-    display: block;
-    height: 100%;
-  }
-}
-.suggestions {
-  flex: 1;
 
+.suggestions {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 1.5rem;
 }
 
@@ -40,6 +59,7 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  margin-top: -50px;
 }
 
 .suggestions__header-text {
@@ -61,6 +81,12 @@
   width: 300px;
   height: 500px;
   margin: 20px auto;
+
+
+  @media (min-width:1200px) {
+    width: 350px;
+    height: 550px;
+  }
 }
 
 .card {
@@ -68,7 +94,7 @@
   width: 100%;
   height: 100%;
   background: $app-purple-light;
-  border-radius: 16px;
+  border-radius: 24px;
   box-shadow: 0 6px 12px $app-shadow-light;
 
   font-size: 1.2rem;
@@ -134,4 +160,3 @@ button {
   width: 60px;
   height: 60px;
 }
-
