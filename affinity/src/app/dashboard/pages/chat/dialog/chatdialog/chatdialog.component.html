@@ -1,22 +1,34 @@
 <div class="chat-dialog">
-  <h3>{{ data.name }}</h3>
+  <div class="chat-dialog__header">
+    <img class="avatar" [src]="avatar" alt="avatar" />
+    <h3>{{ data.name }}</h3>
+    <button mat-icon-button class="close-button" (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
   <div class="chat-dialog__body">
     <div *ngIf="messages.length === 0">No messages yet</div>
-    <div *ngFor="let msg of messages">
-      <p>
-        <strong
-          >{{ msg.senderId === currentUserId ? "You" : data.name }}:</strong
-        >
+    <div
+      *ngFor="let msg of messages"
+      class="message"
+      [ngClass]="{ 'message--outgoing': msg.senderId === currentUserId }"
+    >
+      <div class="message__bubble">
         {{ msg.message }}
-      </p>
+        <span class="message__time">{{
+          msg.timestamp | date : "shortTime"
+        }}</span>
+      </div>
     </div>
   </div>
   <div class="chat-dialog__footer">
-    <textarea
+    <input
       [(ngModel)]="newMessage"
       placeholder="Type your reply…"
-    ></textarea>
-    <button mat-raised-button color="primary" (click)="send()">Send</button>
-    <button mat-button (click)="close()">Close</button>
+      (keyup.enter)="send()"
+    />
+    <button mat-icon-button color="primary" (click)="send()">
+      <mat-icon>send</mat-icon>
+    </button>
   </div>
 </div>

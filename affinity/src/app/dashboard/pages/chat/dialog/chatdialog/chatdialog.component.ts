@@ -14,6 +14,8 @@ export class ChatDialogComponent implements OnInit {
   messages: ChatMessage[] = [];
   newMessage = '';
   currentUserId: string | null = null;
+  avatar = '';
+  private hostUrl = 'http://localhost:3000';
 
   constructor(
     public dialogRef: MatDialogRef<ChatDialogComponent>,
@@ -24,6 +26,10 @@ export class ChatDialogComponent implements OnInit {
 
   ngOnInit(): void {
     this.currentUserId = this.auth.getUserId()?.toString() ?? null;
+    this.avatar =
+      this.data.photos && this.data.photos.length > 0
+        ? `${this.hostUrl}${this.data.photos[0]}`
+        : 'assets/images/default-profile.png';
     if (this.currentUserId) {
       this.chatService
         .getMessages(this.currentUserId, this.data.id.toString())
@@ -41,6 +47,7 @@ export class ChatDialogComponent implements OnInit {
     const msg: ChatMessage = {
       senderId: this.currentUserId,
       receiverId: this.data.id.toString(),
+      chatId: [this.currentUserId, this.data.id.toString()].sort().join('_'),
       message: this.newMessage,
       timestamp: Date.now(),
     };

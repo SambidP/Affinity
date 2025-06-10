@@ -18,12 +18,15 @@ import { ChatMessage } from '../../models/chat-message.model';
 export class ChatService {
   constructor(private firestore: Firestore) {}
 
+  private buildChatId(a: string, b: string): string {
+    return [a, b].sort().join('_');
+  }
+
   getMessages(senderId: string, receiverId: string): Observable<ChatMessage[]> {
     const chatRef = collection(this.firestore, 'messages');
     const q = query(
       chatRef,
-      where('senderId', 'in', [senderId, receiverId]),
-      where('receiverId', 'in', [senderId, receiverId]),
+      where('chatId', '==', this.buildChatId(senderId, receiverId)),
       orderBy('timestamp')
     );
 
@@ -32,7 +35,8 @@ export class ChatService {
 
   sendMessage(msg: ChatMessage) {
     const chatRef = collection(this.firestore, 'messages');
-    return addDoc(chatRef, msg);
+    const chatId = this.buildChatId(msg.senderId, msg.receiverId);
+    return addDoc(chatRef, { ...msg, chatId });
   }
 
   getLastMessage(
@@ -42,8 +46,7 @@ export class ChatService {
     const chatRef = collection(this.firestore, 'messages');
     const q = query(
       chatRef,
-      where('senderId', 'in', [senderId, receiverId]),
-      where('receiverId', 'in', [senderId, receiverId]),
+      where('chatId', '==', this.buildChatId(senderId, receiverId)),
       orderBy('timestamp', 'desc'),
       limit(1)
     );
