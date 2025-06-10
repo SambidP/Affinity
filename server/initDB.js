@@ -1,5 +1,6 @@
 import Database from "better-sqlite3";
 import path from "path";
+import bcrypt from "bcrypt";
 
 // Resolve the database file path
 const dbPath = path.resolve(process.cwd(), "users.db");
@@ -25,7 +26,23 @@ db.prepare(
 `
 ).run();
 
-db.prepare(`
+// Table to track user flags
+db.prepare(
+  `
+  CREATE TABLE IF NOT EXISTS flags (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    flagger_id INTEGER NOT NULL,
+    flagged_id INTEGER NOT NULL,
+    timestamp INTEGER DEFAULT (strftime('%s','now')),
+    UNIQUE(flagger_id, flagged_id),
+    FOREIGN KEY (flagger_id) REFERENCES users(id),
+    FOREIGN KEY (flagged_id) REFERENCES users(id)
+  )
+`
+).run();
+
+db.prepare(
+  `
   CREATE TABLE IF NOT EXISTS likes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     liker_id INTEGER NOT NULL,
@@ -34,7 +51,23 @@ db.prepare(`
     FOREIGN KEY (liker_id) REFERENCES users(id),
     FOREIGN KEY (liked_id) REFERENCES users(id)
   )
-`).run();
+`
+).run();
+
+// ensure default admin user exists
+const admin = db
+  .prepare("SELECT id FROM users WHERE email = ?")
+  .get("superuser@super.com");
+if (!admin) {
+  const hashed = bcrypt.hashSync("admin", 10);
+  db.prepare(
+    `
+    INSERT INTO users (name, email, password, age, gender, preference, hobbies, location, photos, role)
+    VALUES ('Admin', 'superuser@super.com', ?, 0, '', '', '[]', '', '[]', 'admin')
+  `
+  ).run(hashed);
+  console.log("✅ Admin user created");
+}
 
 console.log("✅ Users table ensured in", dbPath);
 

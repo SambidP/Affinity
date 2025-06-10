@@ -5,6 +5,7 @@ import { Subscription } from 'rxjs';
 
 import { ChatService } from '../../../../../shared/services/firebase/chat.service';
 import { AuthService } from '../../../../../shared/services/auth/auth.service';
+import { AdminService } from '../../../../../shared/services/admin/admin.service';
 import { ChatMessage } from '../../../../../shared/models/chat-message.model';
 
 @Component({
@@ -24,7 +25,8 @@ export class ChatDialogComponent {
     public dialogRef: MatDialogRef<ChatDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private chatService: ChatService,
-    private auth: AuthService
+    private auth: AuthService,
+    private adminService: AdminService
   ) {}
 
   ngOnInit(): void {
@@ -70,6 +72,10 @@ export class ChatDialogComponent {
 
   close(): void {
     this.dialogRef.close();
+  }
+
+  flag(): void {
+    this.adminService.flagUser(this.data.id).subscribe();
   }
 
   ngOnDestroy(): void {

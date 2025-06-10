@@ -141,7 +141,7 @@ button {
     margin-bottom: 1rem;
     background: $app-light;
     padding: 1rem;
-    border-radius: calc(#{$radius-medium} - 4px);
+    border-radius: $radius-medium;
     cursor: pointer;
     text-align: left;
     font-weight: 500;
@@ -206,7 +206,7 @@ button {
 }
 
 .continue {
-  width: 70%;
+  width: 100%;
   align-self: center;
 }
 

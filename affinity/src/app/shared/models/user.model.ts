@@ -7,4 +7,7 @@ export interface User {
   hobbies: string[];
   location: string;
   photos: string[];
+  description: string;
+  flags?: number;
+  role?: string;
 }

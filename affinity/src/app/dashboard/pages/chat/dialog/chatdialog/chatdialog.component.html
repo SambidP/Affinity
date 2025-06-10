@@ -2,6 +2,9 @@
   <div class="chat-dialog__header">
     <img class="avatar" [src]="avatar" alt="avatar" />
     <h3>{{ data.name }}</h3>
+    <button mat-icon-button class="flag-button" (click)="flag()">
+      <mat-icon>report</mat-icon>
+    </button>
     <button mat-icon-button class="close-button" (click)="close()">
       <mat-icon>close</mat-icon>
     </button>
@@ -27,8 +30,5 @@
       placeholder="Type your reply…"
       (keyup.enter)="send()"
     />
-    <button mat-icon-button color="primary" (click)="send()">
-      <mat-icon>send</mat-icon>
-    </button>
   </div>
 </div>

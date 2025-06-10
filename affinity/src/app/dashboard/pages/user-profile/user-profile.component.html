@@ -24,11 +24,7 @@
 
     <div class="profile__section profile__about">
       <h3>About</h3>
-      <p>
-        Lorem ipsum dolor sit amet let me change this to an about section by
-        adding it into the register form today do this do not forget lorem ipsum
-        ipsum
-      </p>
+      <p>{{ user.description }}</p>
     </div>
 
     <div class="profile__section profile__interests">
@@ -41,9 +37,7 @@
     </div>
 
     <div class="profile__section profile__gallery">
-      <h3>
-        Gallery
-      </h3>
+      <h3>Gallery</h3>
       <div class="gallery-grid">
         <img
           *ngFor="let photo of user.photos; let i = index"

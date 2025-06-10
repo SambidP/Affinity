@@ -21,6 +21,17 @@ const routes: Routes = [
     loadChildren: () => import('./auth/auth.module').then((m) => m.AuthModule),
   },
   {
+    path: 'admin',
+    component: NavbarComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () =>
+          import('./moderator/moderator.module').then((m) => m.ModeratorModule),
+      },
+    ],
+  },
+  {
     path: 'user',
     component: SidebarComponent,
     canActivate: [AuthGuard],

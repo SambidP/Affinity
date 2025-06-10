@@ -32,7 +32,6 @@ import { MyHammerConfig } from './hammer-config';
 import { TokenInterceptor } from './shared/interceptors/token.interceptor';
 
 import { DashboardModule } from './dashboard/dashboard.module';
-import { ModeratorModule } from './moderator/moderator.module';
 
 @NgModule({
   declarations: [
@@ -63,7 +62,6 @@ import { ModeratorModule } from './moderator/moderator.module';
 
     // Feature modules
     DashboardModule,
-    ModeratorModule,
   ],
   providers: [
     provideAnimationsAsync(),

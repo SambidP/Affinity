@@ -7,6 +7,7 @@ export class AuthService {
   private apiUrl = 'http://localhost:3000/api';
   private tokenKey = 'auth_token';
   private userIdKey = 'user_id';
+  private roleKey = 'user_role';
 
   constructor(private http: HttpClient) {}
 
@@ -18,6 +19,9 @@ export class AuthService {
           localStorage.setItem(this.tokenKey, res.token);
           const decoded = this.decodeJwt(res.token);
           localStorage.setItem(this.userIdKey, decoded.id);
+          if (decoded.role) {
+            localStorage.setItem(this.roleKey, decoded.role);
+          }
         })
       );
   }
@@ -25,6 +29,7 @@ export class AuthService {
   logout() {
     localStorage.removeItem(this.tokenKey);
     localStorage.removeItem(this.userIdKey);
+    localStorage.removeItem(this.roleKey);
   }
 
   getToken(): string | null {
@@ -38,6 +43,10 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     return !!this.getToken();
+  }
+
+  getRole(): string | null {
+    return localStorage.getItem(this.roleKey);
   }
 
   private decodeJwt(token: string): any {

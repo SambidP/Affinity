@@ -33,6 +33,7 @@ export class RegisterComponent {
       preference: ['', Validators.required],
       hobbies: [[]],
       location: [''],
+      description: ['', Validators.required],
     });
   }
 
@@ -121,6 +122,7 @@ export class RegisterComponent {
     formData.append('preference', this.registerForm.get('preference')?.value);
     formData.append('location', this.registerForm.get('location')?.value);
     formData.append('hobbies', JSON.stringify(this.selectedInterests));
+    formData.append('description', this.registerForm.get('description')?.value);
 
     this.photoFiles.forEach((file, index) => {
       if (file) {

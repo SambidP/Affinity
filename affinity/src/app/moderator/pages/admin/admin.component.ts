@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { UserService } from '../../../shared/services/user/user.service';
 import { User } from '../../../shared/models/user.model';
+import { AdminService } from '../../../shared/services/admin/admin.service';
 
 @Component({
   selector: 'app-admin',
@@ -8,18 +8,20 @@ import { User } from '../../../shared/models/user.model';
   styleUrl: './admin.component.scss',
 })
 export class AdminComponent {
-  constructor(private user: UserService) {}
+  constructor(private admin: AdminService) {}
 
   users: User[] = [];
 
   ngOnInit(): void {
-    this.user.getUsers().subscribe((res) => {
+    this.admin.getFlaggedUsers().subscribe((res) => {
       this.users = res;
     });
   }
 
-  removeUser() {
-    console.log('Removing');
+  removeUser(id: number) {
+    this.admin.deleteUser(id).subscribe(() => {
+      this.users = this.users.filter((u) => u.id !== id);
+    });
   }
 
   viewUser() {

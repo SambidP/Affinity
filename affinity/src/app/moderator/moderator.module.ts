@@ -3,20 +3,20 @@ import { CommonModule } from '@angular/common';
 
 import { ModeratorRoutingModule } from './moderator-routing.module';
 import { AdminComponent } from './pages/admin/admin.component';
+import { AdminLoginComponent } from './pages/login/login.component';
 import { MatIconModule } from '@angular/material/icon';
-
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
-  declarations: [
-    AdminComponent
-  ],
+  declarations: [AdminComponent, AdminLoginComponent],
   imports: [
     CommonModule,
     ModeratorRoutingModule,
-    MatIconModule
+    MatIconModule,
+    ReactiveFormsModule,
+    MatDialogModule,
   ],
-  exports :[
-    AdminComponent
-  ]
+  exports: [AdminComponent, AdminLoginComponent],
 })
-export class ModeratorModule { }
+export class ModeratorModule {}

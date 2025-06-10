@@ -47,8 +47,17 @@ const upload = multer({ storage });
 
 // Register Route
 app.post("/api/register", upload.array("photos", 5), async (req, res) => {
-  const { name, email, password, age, gender, preference, hobbies, location } =
-    req.body;
+  const {
+    name,
+    email,
+    password,
+    age,
+    gender,
+    preference,
+    hobbies,
+    location,
+    description,
+  } = req.body;
   if (!email || !password) {
     return res.status(400).json({ message: "Email and password required." });
   }
@@ -68,8 +77,8 @@ app.post("/api/register", upload.array("photos", 5), async (req, res) => {
   // Insert user into DB
   const insert = db.prepare(`
     INSERT INTO users
-    (name, email, password, age, gender, preference, hobbies, location, photos)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    (name, email, password, age, gender, preference, hobbies, location, photos, description)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
   const info = insert.run(
     name,
@@ -80,7 +89,8 @@ app.post("/api/register", upload.array("photos", 5), async (req, res) => {
     preference,
     JSON.stringify(hobbies ? JSON.parse(hobbies) : []),
     location,
-    JSON.stringify(photoFilenames)
+    JSON.stringify(photoFilenames),
+    description
   );
 
   // Generate JWT for newly registered user
@@ -114,7 +124,7 @@ app.post("/api/login", (req, res) => {
 app.get("/api/users", authenticateToken, (req, res) => {
   const users = db
     .prepare(
-      `SELECT id, name, age, gender, preference, hobbies, location, photos FROM users`
+      `SELECT id, name, age, gender, preference, hobbies, location, photos, description FROM users`
     )
     .all();
 
@@ -122,6 +132,7 @@ app.get("/api/users", authenticateToken, (req, res) => {
     ...u,
     hobbies: JSON.parse(u.hobbies || "[]"),
     photos: JSON.parse(u.photos || "[]").map((fn) => `/uploads/${fn}`),
+    description: u.description,
   }));
 
   res.json(parsed);
@@ -133,7 +144,7 @@ app.get("/api/users/:id", authenticateToken, (req, res) => {
   const row = db
     .prepare(
       `
-    SELECT id, name, age, gender, preference, hobbies, location, photos
+    SELECT id, name, age, gender, preference, hobbies, location, photos, description
     FROM users
     WHERE id = ?
   `
@@ -148,6 +159,7 @@ app.get("/api/users/:id", authenticateToken, (req, res) => {
     ...row,
     hobbies: JSON.parse(row.hobbies || "[]"),
     photos: JSON.parse(row.photos || "[]").map((fn) => `/uploads/${fn}`),
+    description: row.description,
   };
 
   res.json(user);
@@ -233,6 +245,78 @@ app.get("/api/matches/:userId", authenticateToken, (req, res) => {
 
   const matches = stmt.all(userId).map((row) => row.match_id);
   res.json(matches);
+});
+
+// Flag a user
+app.post("/api/flags", authenticateToken, (req, res) => {
+  const { flaggedId } = req.body;
+  const flaggerId = req.user.id;
+  if (!flaggedId) {
+    return res.status(400).json({ message: "flaggedId is required" });
+  }
+  try {
+    db.prepare(
+      `INSERT OR IGNORE INTO flags (flagger_id, flagged_id) VALUES (?, ?)`
+    ).run(flaggerId, flaggedId);
+    res.status(201).json({ message: "User flagged" });
+  } catch (err) {
+    res
+      .status(500)
+      .json({ message: "Failed to flag user", error: err.message });
+  }
+});
+
+// Get flagged users with count (admin only)
+app.get("/api/flagged-users", authenticateToken, (req, res) => {
+  if (req.user.role !== "admin") {
+    return res.status(403).json({ message: "Forbidden" });
+  }
+  const rows = db
+    .prepare(
+      `SELECT u.*, COUNT(f.id) as flags
+     FROM users u
+     JOIN flags f ON u.id = f.flagged_id
+     GROUP BY u.id`
+    )
+    .all();
+
+  const flagged = rows.map((u) => ({
+    id: u.id,
+    name: u.name,
+    age: u.age,
+    gender: u.gender,
+    preference: u.preference,
+    hobbies: JSON.parse(u.hobbies || "[]"),
+    location: u.location,
+    photos: JSON.parse(u.photos || "[]").map((fn) => `/uploads/${fn}`),
+    flags: u.flags,
+  }));
+
+  res.json(flagged);
+});
+
+// Delete user (admin only)
+app.delete("/api/users/:id", authenticateToken, (req, res) => {
+  if (req.user.role !== "admin") {
+    return res.status(403).json({ message: "Forbidden" });
+  }
+  const id = parseInt(req.params.id, 10);
+  try {
+    db.prepare("DELETE FROM users WHERE id = ?").run(id);
+    db.prepare("DELETE FROM likes WHERE liker_id = ? OR liked_id = ?").run(
+      id,
+      id
+    );
+    db.prepare("DELETE FROM flags WHERE flagger_id = ? OR flagged_id = ?").run(
+      id,
+      id
+    );
+    res.status(204).send();
+  } catch (err) {
+    res
+      .status(500)
+      .json({ message: "Failed to delete user", error: err.message });
+  }
 });
 
 // Start Server

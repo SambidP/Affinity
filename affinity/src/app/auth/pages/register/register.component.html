@@ -130,7 +130,6 @@
             </div>
           </div>
           <div class="step-nav">
-            <button type="button" (click)="prevStep()">Back</button>
             <button
               type="button"
               class="continue"
@@ -248,7 +247,29 @@
             </label>
           </div>
 
-          <button type="submit">Complete Profile</button>
+          <button type="button" (click)="nextStep()">Continue</button>
+        </div>
+
+        <!-- ABOUT - STEP 7 -->
+        <div class="form__step" *ngIf="step === 7">
+          <div class="step-header">
+            <h2 class="register__title">Tell people something about you</h2>
+          </div>
+
+          <div class="register__form-input">
+            <textarea
+              formControlName="description"
+              rows="5"
+              placeholder="Describe yourself"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            [disabled]="registerForm.get('description')?.invalid"
+          >
+            Complete Profile
+          </button>
         </div>
       </form>
     </div>
