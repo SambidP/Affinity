@@ -25,10 +25,7 @@
     }
 
     .avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
+      @include avatar(40px);
     }
 
     .close-button {
@@ -55,16 +52,13 @@
       }
 
       .avatar {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        object-fit: cover;
+        @include avatar(32px);
       }
 
       &__bubble {
         background: $app-card-bg;
         padding: 0.5rem 1rem;
-        border-radius: 16px;
+        border-radius: $radius-medium;
         box-shadow: 0 2px 4px $app-shadow-light;
         position: relative;
         font-size: 0.9rem;
@@ -91,7 +85,7 @@
       flex: 1;
       @include input-style;
       border: 1px solid $app-muted;
-      border-radius: 20px;
+      border-radius: $radius-large;
     }
 
     button {

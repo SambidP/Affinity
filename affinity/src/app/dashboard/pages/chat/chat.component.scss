@@ -1,5 +1,5 @@
-@use "../../../../styles/mixins" as *;
-@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins"as *;
+@use "../../../../styles/variables"as *;
 
 .chat {
   display: flex;
@@ -9,7 +9,7 @@
   width: calc(50vw - 250px);
   background: $app-card-bg;
   padding: 1rem;
-  border-radius: 20px;
+  border-radius: $radius-large;
   box-shadow: 0px 5px 5px $app-shadow-light;
 }
 
@@ -27,6 +27,7 @@
 .chat__search {
   margin-bottom: 1rem;
   @include flex-center;
+
   input {
     width: 100%;
     @include input-style;
@@ -62,10 +63,7 @@
     }
 
     img {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      object-fit: cover;
+      @include avatar(50px);
       margin-right: 1rem;
     }
 
@@ -95,6 +93,7 @@
     }
   }
 }
+
 
 @media (max-width: 768px) {
   .chat {

@@ -1,5 +1,5 @@
 // src/app/dashboard/chat/chat-dialog.component.ts
-import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
 
@@ -12,7 +12,7 @@ import { ChatMessage } from '../../../../../shared/models/chat-message.model';
   templateUrl: './chatdialog.component.html',
   styleUrls: ['./chatdialog.component.scss'],
 })
-export class ChatDialogComponent implements OnInit, OnDestroy {
+export class ChatDialogComponent {
   messages: ChatMessage[] = [];
   newMessage = '';
   currentUserId: string | null = null;

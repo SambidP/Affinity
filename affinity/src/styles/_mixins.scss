@@ -15,7 +15,7 @@
 }
 
 @mixin input-style {
-  border-radius: 8px ;
+  border-radius: 8px;
   padding: 0.6rem;
   font-size: 1rem;
   transition: border-color 0.3s;
@@ -153,8 +153,25 @@
   }
 }
 
-@mixin card-divider{
+@mixin card-divider {
   background-color: $app-background;
   height: 1px;
   margin-top: max(20px, 2vw);
+}
+
+
+@mixin avatar($size) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@mixin circle-button($size) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

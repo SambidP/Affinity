@@ -44,7 +44,7 @@
         height: auto;
         flex-direction: row;
         justify-content: center;
-        border-radius: 16px;
+        border-radius: $radius-medium;
         overflow: hidden;
         @include box-shadow($app-purple-light);
         background: $app-purple-light;
