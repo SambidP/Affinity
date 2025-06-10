@@ -10,7 +10,6 @@
   width: 100%;
   max-width: 400px;
   padding-bottom: 4rem;
-  box-shadow: 2px 2px 10px $app-shadow-dark;
   background: inherit;
 
   &__hero {
@@ -60,13 +59,6 @@
     }
   }
 
-  &__card {
-    background: $app-light;
-    padding: 1rem;
-    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
-    margin-top: -1rem;
-    /* overlap under actions */
-  }
 
   &__header {
     text-align: center;
@@ -190,7 +182,7 @@
     flex: 1;
     max-width: 600px;
     margin: auto 2rem;
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.3);
     backdrop-filter: blur(6px);
     border-radius: 16px;
     padding: 2rem;

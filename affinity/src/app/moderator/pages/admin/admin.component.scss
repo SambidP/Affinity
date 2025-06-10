@@ -1,0 +1,63 @@
+@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins" as *;
+
+.admin {
+  background-image: url(../../../../assets/images/background1.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 1rem;
+  background-color: $app-light;
+  padding-bottom: 3rem;
+  height: 100vh;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h2 {
+      font-size: 2rem;
+      color: $app-purple;
+    }
+  }
+
+  &__info {
+    margin: 0.5rem 0 1rem;
+  }
+
+  &__title {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: $app-purple-dark;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+.admin-card {
+  @include user-card;
+}
+
+.admin__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); // mobile
+
+  gap: 1rem;
+
+  @media (min-width: 1024px) {
+    gap: 2rem;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @media (min-width: 1440px) {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.divider {
+@include card-divider;
+}

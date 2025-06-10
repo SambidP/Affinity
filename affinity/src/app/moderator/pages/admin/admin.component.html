@@ -1,0 +1,28 @@
+<div class="admin">
+  <div class="admin__header">
+    <h2>admin</h2>
+  </div>
+
+  <p class="admin__info">
+    This is a list of flagged users for admin review
+  </p>
+
+  <div class="admin__section">
+    <p class="admin__title">Flagged Users</p>
+    <div class="admin__grid">
+      <div *ngFor="let user of users" class="admin-card">
+        <img [src]= user.photos[0] />
+        <div class="admin-card__footer">
+          <div class="admin-card__info">
+            <h4>{{ user.name }}, {{ user.age }}</h4>
+          </div>
+          <div class="admin-card__actions">
+            <mat-icon (click)="removeUser()">close</mat-icon>
+            <mat-icon (click)="viewUser()">open_in_new</mat-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </div>
+</div>

@@ -8,7 +8,7 @@
         <div class="suggestions__header-text">
           <h2>Discover</h2>
         </div>
-        <a class="card__icon-top">
+        <a class="card__icon-top" (click)="toggleSettings()">
           <mat-icon>tune</mat-icon>
         </a>
       </div>
@@ -27,13 +27,6 @@
             <h3>{{ card.name }}</h3>
             <p>{{ card.location }}</p>
           </div>
-          <a
-            class="open_new"
-            [routerLink]="['/user', 'dashboard', 'profile', card.id]"
-            title="View full profile"
-          >
-            <mat-icon>open_in_new</mat-icon>
-          </a>
         </div>
       </div>
       <div class="card__icons">
@@ -57,3 +50,5 @@
     <app-chat></app-chat>
   </div>
 </div>
+
+<app-settings [isOpen]="showSettings"></app-settings>

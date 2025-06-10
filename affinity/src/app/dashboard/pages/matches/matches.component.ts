@@ -10,7 +10,7 @@ import { AuthService } from '../../../shared/services/auth/auth.service';
   styleUrl: './matches.component.scss',
 })
 export class MatchesComponent implements OnInit {
-  groupedMatches: { date: string; matches: any[] }[] = [];
+  groupedMatches: { type: string; matches: any[] }[] = [];
 
   constructor(
     private likedService: LikedService,
@@ -42,14 +42,14 @@ export class MatchesComponent implements OnInit {
 
       forkJoin([likedReq, likedYouReq, matchReq]).subscribe(
         ([likedUsers, likedYouUsers, matchedUsers]) => {
-          const groups: { date: string; matches: any[] }[] = [];
+          const groups: { type: string; matches: any[] }[] = [];
 
           if (matchedUsers.length) {
             const formatted = matchedUsers.map((u: any) => ({
               ...u,
               image: u.photos?.[0] || 'assets/images/default.png',
             }));
-            groups.push({ date: 'Matches', matches: formatted });
+            groups.push({ type: 'Matches', matches: formatted });
           }
 
           if (likedYouUsers.length) {
@@ -57,7 +57,7 @@ export class MatchesComponent implements OnInit {
               ...u,
               image: u.photos?.[0] || 'assets/images/default.png',
             }));
-            groups.push({ date: 'Liked You', matches: formatted });
+            groups.push({ type: 'Liked You', matches: formatted });
           }
 
           if (likedUsers.length) {
@@ -65,7 +65,7 @@ export class MatchesComponent implements OnInit {
               ...u,
               image: u.photos?.[0] || 'assets/images/default.png',
             }));
-            groups.push({ date: 'Liked', matches: formatted });
+            groups.push({ type: 'Liked', matches: formatted });
           }
 
           this.groupedMatches = groups;

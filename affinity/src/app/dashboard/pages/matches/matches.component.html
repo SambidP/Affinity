@@ -8,7 +8,7 @@
   </p>
 
   <div class="matches__section" *ngFor="let group of groupedMatches">
-    <p class="matches__date">{{ group.date }}</p>
+    <p class="matches__type">{{ group.type }}</p>
     <div class="matches__grid">
       <div class="match-card" *ngFor="let match of group.matches">
         <img [src]="match.image" alt="{{ match.name }}" />
@@ -17,8 +17,14 @@
             <h4>{{ match.name }}, {{ match.age }}</h4>
           </div>
           <div class="match-card__actions">
-            <mat-icon (click)="removeLikeFromMatches(match.id)">close</mat-icon>
-            <mat-icon>favorite</mat-icon>
+            <mat-icon *ngIf="group.type !== 'Liked You'" (click)="removeLikeFromMatches(match.id)">close</mat-icon>
+            <a
+              class="open_new"
+              [routerLink]="['/user', 'dashboard', 'profile', match.id]"
+              title="View full profile"
+            >
+              <mat-icon>open_in_new</mat-icon>
+            </a>
           </div>
         </div>
       </div>

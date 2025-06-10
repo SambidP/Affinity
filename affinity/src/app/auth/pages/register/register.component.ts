@@ -1,4 +1,3 @@
-// register.component.ts
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -99,7 +98,7 @@ export class RegisterComponent {
     if (file) {
       this.photoFiles[index] = file;
 
-      // Optional: preview image
+      //preview image
       const reader = new FileReader();
       reader.onload = () => {
         this.uploadedPhotos[index] = reader.result as string;
@@ -125,7 +124,7 @@ export class RegisterComponent {
 
     this.photoFiles.forEach((file, index) => {
       if (file) {
-        formData.append('photos', file); // backend expects: 'photos'
+        formData.append('photos', file);
       }
     });
 

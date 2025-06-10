@@ -28,6 +28,8 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { provideFirestore, getFirestore } from '@angular/fire/firestore';
 import { environment } from '../../src/environments/environment';
+import { DashboardModule } from './dashboard/dashboard.module';
+import { ModeratorModule } from './moderator/moderator.module';
 
 @NgModule({
   declarations: [
@@ -49,6 +51,8 @@ import { environment } from '../../src/environments/environment';
     MatListModule,
     HammerModule,
     MatDialogModule,
+    DashboardModule,
+    ModeratorModule
   ],
   providers: [
     provideAnimationsAsync(),

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { trigger, transition, animate, keyframes } from '@angular/animations';
-import * as kf from './keyframes'
+import * as kf from './keyframes';
 import { UserService } from '../../../shared/services/user/user.service';
 import { LikedService } from '../../../shared/services/user/liked.service';
 import { AuthService } from '../../../shared/services/auth/auth.service';
@@ -19,13 +19,22 @@ interface Card {
   animations: [
     trigger('cardAnimator', [
       transition('* => slideOutLeft', animate(600, keyframes(kf.slideOutLeft))),
-      transition('* => slideOutRight', animate(600, keyframes(kf.slideOutRight))),
+      transition(
+        '* => slideOutRight',
+        animate(600, keyframes(kf.slideOutRight))
+      ),
       transition('* => slideOutUp', animate(600, keyframes(kf.slideOutUp))),
       transition('* => slideInDown', animate(600, keyframes(kf.slideInDown))),
     ]),
   ],
 })
 export class SuggestionsComponent implements OnInit {
+  showSettings: boolean = false;
+
+  toggleSettings(): void {
+    this.showSettings = !this.showSettings;
+  }
+
   cards: Card[] = [];
   previousCards: Card[] = [];
   animationState = '';
@@ -41,15 +50,15 @@ export class SuggestionsComponent implements OnInit {
     this.currentUserId = this.authService.getUserId();
     this.userService.getUsers().subscribe((users) => {
       this.cards = users
-      .filter((u)=> u.id !== this.currentUserId)
-      .map((u) => ({
-        id: u.id,
-        name: u.name,
-        location: u.location,
-        image: u.photos.length
-          ? `http://localhost:3000${u.photos[0]}`
-          : 'assets/images/avatar-placeholder.png',
-      }));
+        .filter((u) => u.id !== this.currentUserId)
+        .map((u) => ({
+          id: u.id,
+          name: u.name,
+          location: u.location,
+          image: u.photos.length
+            ? `http://localhost:3000${u.photos[0]}`
+            : 'assets/images/avatar-placeholder.png',
+        }));
     });
   }
 
@@ -59,7 +68,6 @@ export class SuggestionsComponent implements OnInit {
 
       if (liked !== null && this.currentUserId !== null) {
         if (liked) {
-          // add to liked array via API
           this.likedService.addLike(this.cards[0].id).subscribe();
         }
       }

@@ -16,7 +16,7 @@
   height: 100%;
   overflow: hidden;
 
-  @media (min-width: 1200px) {
+  @media (min-width: 1024px) {
     justify-content: space-around;
     flex-direction: row;
   }
@@ -31,7 +31,7 @@
   align-self: center;
   padding: 2.5rem;
 
-  @media (min-width: 1200px) {
+  @media (min-width: 1024px) {
     display: block;
   }
 }
@@ -41,9 +41,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: calc(250px + 10vw);
+  width: calc(100px + 60vw);
 
-  @media (min-width: 1200px) {
+  @media (min-width: 1024px) {
     width: 450px;
     height: 900px;
     border-radius: 20px;

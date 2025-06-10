@@ -1,16 +1,15 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router, UrlTree } from '@angular/router';
+import { Router, UrlTree } from '@angular/router';
 import { AuthService } from '../services/auth/auth.service';
 
 @Injectable({ providedIn: 'root' })
-export class AuthGuard implements CanActivate {
+export class AuthGuard {
   constructor(private auth: AuthService, private router: Router) {}
 
   canActivate(): boolean | UrlTree {
     if (this.auth.isLoggedIn()) {
       return true;
     }
-    // not logged in → redirect to login
     return this.router.createUrlTree(['/auth/login']);
   }
 }

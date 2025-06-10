@@ -1,5 +1,5 @@
-@use "../../../../styles/variables"as *;
-@use "../../../../styles/mixins"as *;
+@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins" as *;
 
 .matches {
   background-image: url(../../../../assets/images/background2.png);
@@ -8,7 +8,6 @@
   padding: 1rem;
   background-color: $app-light;
   padding-bottom: 3rem;
-  height: 100%;
 
   &__header {
     display: flex;
@@ -25,7 +24,7 @@
     margin: 0.5rem 0 1rem;
   }
 
-  &__date {
+  &__type {
     font-weight: bold;
     margin-bottom: 0.5rem;
     color: $app-primary;
@@ -39,64 +38,7 @@
 }
 
 .match-card {
-  position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  &__footer {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-
-    background-color: $app-glass;
-    backdrop-filter: blur(10px);
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-
-  &__info {
-    text-align: center;
-    padding: 0.5rem 0 0 0.5rem;
-
-    h4 {
-      color: $app-light;
-      font-weight: 500;
-      margin: 0;
-    }
-  }
-
-  &__actions {
-    display: flex;
-    padding-bottom: 0.5rem;
-    width: 100%;
-    justify-content: space-around;
-
-    mat-icon {
-      color: $app-highlight;
-      height: 30px;
-      width: 30px;
-      font-size: 30px;
-      transition: color 0.3s ease, transform 0.3s ease;
-
-      &:hover {
-        color: $app-yellow;
-        transform: scale(1.2);
-      }
-    }
-  }
-
-  transition: transform ease 0.3s;
-
-  &:hover {
-    transform: scale(1.05);
-  }
+  @include user-card;
 }
 
 .matches__grid {
@@ -116,7 +58,5 @@
 }
 
 .divider {
-  background-color: $app-background;
-  height: 1px;
-  margin-top: max(20px, 2vw);
+@include card-divider;
 }

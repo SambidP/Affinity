@@ -5,13 +5,15 @@ import { UserService } from '../../../shared/services/user/user.service';
 import { User } from '../../../shared/models/user.model';
 import { AuthService } from '../../../shared/services/auth/auth.service';
 import { ChatService } from '../../../shared/services/firebase/chat.service';
+import { Router } from '@angular/router';
+import { BreakpointObserver } from '@angular/cdk/layout';
 
 @Component({
   selector: 'app-chat',
   templateUrl: './chat.component.html',
   styleUrls: ['./chat.component.scss'],
 })
-export class ChatComponent implements OnInit {
+export class ChatComponent{
   messages: any[] = [];
   currentUserId: number | null = null;
   private hostUrl = 'http://localhost:3000';
@@ -20,8 +22,18 @@ export class ChatComponent implements OnInit {
     private dialog: MatDialog,
     private userService: UserService,
     private auth: AuthService,
-    private chatService: ChatService
+    private chatService: ChatService,
+    private router: Router,
+    private breakpoint: BreakpointObserver
   ) {}
+
+  ngAfterViewInit(): void {
+    this.breakpoint.observe(['(min-width: 1024px)']).subscribe((result) => {
+      if (result.matches) {
+        this.router.navigate(['user/dashboard/suggestions']);
+      }
+    });
+  }
 
   ngOnInit(): void {
     this.currentUserId = this.auth.getUserId();

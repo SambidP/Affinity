@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { MatDialogModule } from '@angular/material/dialog';
 import { ChatDialogComponent } from './pages/chat/dialog/chatdialog/chatdialog.component';
 import { UserProfileComponent } from './pages/user-profile/user-profile.component';
+import { MatSidenavModule } from '@angular/material/sidenav';
 
 @NgModule({
   declarations: [
@@ -27,7 +28,9 @@ import { UserProfileComponent } from './pages/user-profile/user-profile.componen
     DashboardRoutingModule,
     FormsModule,
     MatDialogModule,
+    MatSidenavModule,
+    MatIconModule,
   ],
-  exports: [ChatComponent, UserProfileComponent],
+  exports: [ChatComponent, UserProfileComponent, SettingsComponent],
 })
 export class DashboardModule {}

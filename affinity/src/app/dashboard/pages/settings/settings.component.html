@@ -1,1 +1,61 @@
-<p>settings works!</p>
+<div [@slideUpDown]="isOpen ? 'open' : 'closed'" class="settings-container">
+  <div class="settings__container">
+    <div class="settings__header">
+      <h2>Filters</h2>
+      <a>Clear</a>
+    </div>
+
+    <div class="settings__filters">
+      <div class="section">
+        <label>Interested in</label>
+        <div class="section-buttons">
+          <button
+            [class.active]="interest === 'girls'"
+            (click)="interest = 'girls'"
+          >
+            Girls
+          </button>
+          <button
+            [class.active]="interest === 'boys'"
+            (click)="interest = 'boys'"
+          >
+            Boys
+          </button>
+          <button
+            [class.active]="interest === 'both'"
+            (click)="interest = 'both'"
+          >
+            Both
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <label>Location</label>
+        <select [(ngModel)]="location">
+          <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+        </select>
+      </div>
+
+      <div class="section">
+        <label>Matching Hobbies?</label>
+        <div class="section-buttons">
+          <button
+            [class.active]="matchHobbies === true"
+            (click)="matchHobbies = true"
+          >
+            Yes
+          </button>
+          <button
+            [class.active]="matchHobbies === false"
+            (click)="matchHobbies = false"
+          >
+            No
+          </button>
+        </div>
+      </div>
+
+      <button class="continue-btn">Continue</button>
+    </div>
+  </div>
+</div>
