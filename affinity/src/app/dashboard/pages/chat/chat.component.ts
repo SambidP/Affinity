@@ -1,78 +1,94 @@
-import { Component, OnInit } from '@angular/core';
-import { ChatDialogComponent } from './dialog/chatdialog/chatdialog.component';
+// src/app/dashboard/chat/chat.component.ts
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
+
 import { UserService } from '../../../shared/services/user/user.service';
-import { User } from '../../../shared/models/user.model';
 import { AuthService } from '../../../shared/services/auth/auth.service';
 import { ChatService } from '../../../shared/services/firebase/chat.service';
-import { Router } from '@angular/router';
-import { BreakpointObserver } from '@angular/cdk/layout';
+import { ChatDialogComponent } from './dialog/chatdialog/chatdialog.component';
+import { User } from '../../../shared/models/user.model';
+import { ChatMessage } from '../../../shared/models/chat-message.model';
+
+interface ConversationView {
+  userData: User;
+  name: string;
+  image: string;
+  preview: string;
+  time: string;
+}
 
 @Component({
   selector: 'app-chat',
   templateUrl: './chat.component.html',
   styleUrls: ['./chat.component.scss'],
 })
-export class ChatComponent{
-  messages: any[] = [];
-  currentUserId: number | null = null;
+export class ChatComponent implements OnInit, OnDestroy {
+  conversations: ConversationView[] = [];
+  currentUserId: string | null = null;
   private hostUrl = 'http://localhost:3000';
+  private subs: Subscription[] = [];
 
   constructor(
     private dialog: MatDialog,
     private userService: UserService,
     private auth: AuthService,
-    private chatService: ChatService,
-    private router: Router,
-    private breakpoint: BreakpointObserver
+    private chatService: ChatService
   ) {}
 
-  ngAfterViewInit(): void {
-    this.breakpoint.observe(['(min-width: 1024px)']).subscribe((result) => {
-      if (result.matches) {
-        this.router.navigate(['user/dashboard/suggestions']);
-      }
-    });
-  }
-
   ngOnInit(): void {
-    this.currentUserId = this.auth.getUserId();
+    this.currentUserId = this.auth.getUserId()?.toString() ?? null;
+    if (!this.currentUserId) {
+      return;
+    }
 
-    this.userService.getUsers().subscribe((users: User[]) => {
-      const otherUsers = users.filter((user) => user.id !== this.currentUserId);
-      this.messages = otherUsers.map((user) => ({
-        name: user.name,
+    // Load all other users once
+    const usersSub = this.userService.getUsers().subscribe((users) => {
+      const others = users.filter(
+        (u) => u.id.toString() !== this.currentUserId
+      );
+
+      // Initialize conversation views
+      this.conversations = others.map((u) => ({
+        userData: u,
+        name: u.name,
         image:
-          user.photos.length > 0
-            ? `${this.hostUrl}${user.photos[0]}`
+          u.photos && u.photos.length
+            ? `${this.hostUrl}${u.photos[0]}`
             : 'assets/images/default-profile.png',
         preview: 'No messages yet',
         time: '',
-        userData: user,
       }));
 
-      otherUsers.forEach((user, index) => {
-        this.chatService
-          .getLastMessage(this.currentUserId!.toString(), user.id.toString())
-          .subscribe((last) => {
-            if (last) {
-              this.messages[index].preview = last.message;
-              this.messages[index].time = new Date(
-                last.timestamp
-              ).toLocaleTimeString();
+      // For each conversation, subscribe to the full message stream
+      this.conversations.forEach((conv) => {
+        const msgsSub = this.chatService
+          .getMessages(this.currentUserId!, conv.userData.id.toString())
+          .subscribe((msgs: ChatMessage[]) => {
+            if (msgs.length) {
+              const last = msgs[msgs.length - 1];
+              conv.preview = last.message;
+              conv.time = new Date(last.timestamp).toLocaleTimeString();
             } else {
-              this.messages[index].preview = 'No messages yet';
-              this.messages[index].time = '';
+              conv.preview = 'No messages yet';
+              conv.time = '';
             }
           });
+        this.subs.push(msgsSub);
       });
+    });
+
+    this.subs.push(usersSub);
+  }
+
+  openChat(conv: ConversationView) {
+    this.dialog.open(ChatDialogComponent, {
+      data: conv.userData,
+      panelClass: 'chat-popup-dialog',
     });
   }
 
-  openChat(msg: any) {
-    this.dialog.open(ChatDialogComponent, {
-      data: msg.userData,
-      panelClass: 'chat-popup-dialog',
-    });
+  ngOnDestroy(): void {
+    this.subs.forEach((s) => s.unsubscribe());
   }
 }

@@ -1,4 +1,10 @@
-<div [@slideUpDown]="isOpen ? 'open' : 'closed'" class="settings-container">
+<div
+  [@slideInOut]="{
+    value: isOpen ? 'open' : 'closed',
+    params: { openTransform: openTransform, closedTransform: closedTransform }
+  }"
+  class="settings-container"
+>
   <div class="settings__container">
     <div class="settings__header">
       <h2>Filters</h2>

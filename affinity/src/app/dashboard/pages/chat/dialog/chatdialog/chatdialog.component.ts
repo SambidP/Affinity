@@ -1,6 +1,8 @@
 // src/app/dashboard/chat/chat-dialog.component.ts
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { Subscription } from 'rxjs';
+
 import { ChatService } from '../../../../../shared/services/firebase/chat.service';
 import { AuthService } from '../../../../../shared/services/auth/auth.service';
 import { ChatMessage } from '../../../../../shared/models/chat-message.model';
@@ -10,12 +12,13 @@ import { ChatMessage } from '../../../../../shared/models/chat-message.model';
   templateUrl: './chatdialog.component.html',
   styleUrls: ['./chatdialog.component.scss'],
 })
-export class ChatDialogComponent implements OnInit {
+export class ChatDialogComponent implements OnInit, OnDestroy {
   messages: ChatMessage[] = [];
   newMessage = '';
   currentUserId: string | null = null;
   avatar = '';
   private hostUrl = 'http://localhost:3000';
+  private sub?: Subscription;
 
   constructor(
     public dialogRef: MatDialogRef<ChatDialogComponent>,
@@ -25,16 +28,20 @@ export class ChatDialogComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    // grab the logged-in user id
     this.currentUserId = this.auth.getUserId()?.toString() ?? null;
-    this.avatar =
-      this.data.photos && this.data.photos.length > 0
-        ? `${this.hostUrl}${this.data.photos[0]}`
-        : 'assets/images/default-profile.png';
+
+    // build the avatar URL
+    this.avatar = this.data.photos?.length
+      ? `${this.hostUrl}${this.data.photos[0]}`
+      : 'assets/images/default-profile.png';
+
+    // subscribe to the full chat stream
     if (this.currentUserId) {
-      this.chatService
+      this.sub = this.chatService
         .getMessages(this.currentUserId, this.data.id.toString())
         .subscribe((msgs) => {
-          this.messages = msgs.sort((a, b) => a.timestamp - b.timestamp);
+          this.messages = msgs; // already sorted ascending by timestamp
         });
     }
   }
@@ -44,22 +51,28 @@ export class ChatDialogComponent implements OnInit {
       return;
     }
 
-    const msg: ChatMessage = {
+    // build a partial msg; service will recompute chatId for us
+    const msg: Partial<ChatMessage> = {
       senderId: this.currentUserId,
       receiverId: this.data.id.toString(),
-      chatId: [this.currentUserId, this.data.id.toString()].sort().join('_'),
-      message: this.newMessage,
+      message: this.newMessage.trim(),
       timestamp: Date.now(),
     };
 
-    // Optimistically add the message so it appears immediately
-    this.messages.push(msg);
-    this.chatService.sendMessage(msg);
+    // optimistic UI
+    this.messages.push(msg as ChatMessage);
+
+    // write to Firestore; our getMessages() listener will merge it back in
+    this.chatService.sendMessage(msg as ChatMessage);
 
     this.newMessage = '';
   }
 
-  close() {
+  close(): void {
     this.dialogRef.close();
+  }
+
+  ngOnDestroy(): void {
+    this.sub?.unsubscribe();
   }
 }

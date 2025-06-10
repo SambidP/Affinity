@@ -1,5 +1,5 @@
-@use "../../../../styles/mixins" as *;
-@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins"as *;
+@use "../../../../styles/variables"as *;
 
 :host {
   position: absolute;
@@ -11,7 +11,18 @@
   max-width: 400px;
   background-color: inherit;
   overflow-y: hidden;
+  z-index: 10;
+
+  @media (min-width: 1024px) {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    transform: none;
+    width: 400px;
+  }
 }
+
 
 .settings__container {
   height: 70vh;
@@ -20,6 +31,11 @@
   border-radius: 20px;
   background-color: rgba(255, 255, 255, 0.9);
   flex-direction: column;
+
+  @media (min-width: 1024px) {
+    height: 100vh;
+    border-radius: unset;
+  }
 }
 
 .settings__header {
