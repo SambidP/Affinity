@@ -19,4 +19,12 @@ export class LikedService {
   removeLike(likedId: number) {
     return this.http.delete(`${this.apiUrl}/likes/${likedId}`);
   }
+
+  getMatches(userId: number): Observable<number[]> {
+    return this.http.get<number[]>(`${this.apiUrl}/matches/${userId}`);
+  }
+
+  getLikedYou(userId: number): Observable<number[]> {
+    return this.http.get<number[]>(`${this.apiUrl}/liked-you/${userId}`);
+  }
 }

@@ -1,11 +1,14 @@
-@use "../../../../styles/variables" as *;
-@use "../../../../styles/mixins" as *;
+@use "../../../../styles/variables"as *;
+@use "../../../../styles/mixins"as *;
 
 .matches {
+  background-image: url(../../../../assets/images/background2.png);
+  background-repeat: no-repeat;
+  background-size: cover;
   padding: 1rem;
   background-color: $app-light;
   padding-bottom: 3rem;
-  height: auto;
+  height: 100%;
 
   &__header {
     display: flex;
@@ -88,7 +91,9 @@
       }
     }
   }
+
   transition: transform ease 0.3s;
+
   &:hover {
     transform: scale(1.05);
   }

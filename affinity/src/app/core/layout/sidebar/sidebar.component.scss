@@ -30,9 +30,10 @@
 
 }
 
-.app__nav-item--active{
-  
-  mat-icon, span{
+.app__nav-item--active {
+
+  mat-icon,
+  span {
     color: $app-yellow;
   }
 }
@@ -58,7 +59,10 @@
 }
 
 .app__content {
-  background-color: $app-light;
+  // background-color: $app-light;
+  background-image: url(../../../../assets/images/background2.png);
+  background-repeat: no-repeat;
+  background-size: cover;
   display: flex;
   justify-content: center;
   color: $app-dark;

@@ -1,23 +1,104 @@
-@use "../../../../../../styles/mixins" as *;
-@use "../../../../../../styles/variables" as *;
-      .chat-dialog {
-        width: 900px;
-        background-color: $app-light;
-        padding: 1rem;
-        display: flex;
-        flex-direction: column;
+@use "../../../../../../styles/mixins"as *;
+@use "../../../../../../styles/variables"as *;
+
+.chat-dialog {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  background: $app-light;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px $app-shadow-light;
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: $app-purple-light;
+    color: $app-light;
+
+    h3 {
+      flex: 1;
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .close-button {
+      color: inherit;
+    }
+  }
+
+  &__body {
+    padding: 1rem;
+    flex: 1;
+    overflow-y: auto;
+
+    .message {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+
+      &--outgoing {
+        flex-direction: row-reverse;
       }
-      .chat-dialog__body {
-        flex: 1;
-        overflow-y: auto;
-        margin: 1rem 0;
+
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
       }
-      .chat-dialog__footer {
-        display: flex;
-        gap: 0.5rem;
+
+      &__bubble {
+        background: $app-card-bg;
+        padding: 0.5rem 1rem;
+        border-radius: 16px;
+        box-shadow: 0 2px 4px $app-shadow-light;
+        position: relative;
+        font-size: 0.9rem;
       }
-      textarea {
-        flex: 1;
-        resize: none;
-        padding: 0.5rem;
+
+      &__time {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.7rem;
+        color: $app-muted;
+        text-align: right;
       }
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-top: 1px solid $app-muted;
+
+    input {
+      flex: 1;
+      @include input-style;
+      border: 1px solid $app-muted;
+      border-radius: 20px;
+    }
+
+    button {
+      @include icon-normal($app-light, $app-primary);
+      width: 48px;
+      height: 48px;
+
+      mat-icon {
+        font-size: 24px;
+      }
+    }
+  }
+}

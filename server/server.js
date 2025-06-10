@@ -169,7 +169,9 @@ app.post("/api/likes", authenticateToken, (req, res) => {
     insert.run(likerId, likedId);
     res.status(201).json({ message: "User liked successfully" });
   } catch (err) {
-    res.status(500).json({ message: "Failed to like user", error: err.message });
+    res
+      .status(500)
+      .json({ message: "Failed to like user", error: err.message });
   }
 });
 
@@ -178,26 +180,59 @@ app.get("/api/likes/:userId", authenticateToken, (req, res) => {
   const userId = parseInt(req.params.userId, 10);
 
   const likedUsers = db
-    .prepare(
-      `SELECT liked_id FROM likes WHERE liker_id = ?`
-    )
+    .prepare(`SELECT liked_id FROM likes WHERE liker_id = ?`)
     .all(userId)
-    .map(row => row.liked_id);
+    .map((row) => row.liked_id);
 
   res.json(likedUsers);
 });
 
-app.delete('/api/likes/:likedId', (req, res) => {
-  const likedId = parseInt(req.params.likedId);
-  const userId = req.user.id; // assuming you get current user ID from auth middleware
+// Get users who liked current user but not liked back
+app.get("/api/liked-you/:userId", authenticateToken, (req, res) => {
+  const userId = parseInt(req.params.userId, 10);
 
-  if (!userId) {
-    return res.status(401).json({ message: 'Unauthorized' });
+  const stmt = db.prepare(`
+    SELECT l.liker_id FROM likes l
+    WHERE l.liked_id = ?
+      AND NOT EXISTS (
+        SELECT 1 FROM likes WHERE liker_id = ? AND liked_id = l.liker_id
+      )
+  `);
+
+  const likers = stmt.all(userId, userId).map((row) => row.liker_id);
+  res.json(likers);
+});
+
+app.delete("/api/likes/:likedId", authenticateToken, (req, res) => {
+  const likedId = parseInt(req.params.likedId, 10);
+  const userId = req.user.id;
+
+  try {
+    db.prepare("DELETE FROM likes WHERE liker_id = ? AND liked_id = ?").run(
+      userId,
+      likedId
+    );
+    res.status(204).send();
+  } catch (err) {
+    res
+      .status(500)
+      .json({ message: "Failed to remove like", error: err.message });
   }
+});
 
-  removeLike(userId, likedId)
-    .then(() => res.status(204).send())
-    .catch((err) => res.status(500).json({ message: 'Failed to remove like', error: err }));
+// Get all matches (mutual likes) for a user
+app.get("/api/matches/:userId", authenticateToken, (req, res) => {
+  const userId = parseInt(req.params.userId, 10);
+
+  const stmt = db.prepare(
+    `SELECT l1.liked_id AS match_id
+     FROM likes l1
+     JOIN likes l2 ON l1.liked_id = l2.liker_id AND l2.liked_id = l1.liker_id
+     WHERE l1.liker_id = ?`
+  );
+
+  const matches = stmt.all(userId).map((row) => row.match_id);
+  res.json(matches);
 });
 
 // Start Server

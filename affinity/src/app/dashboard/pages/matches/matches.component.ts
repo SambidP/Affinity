@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { forkJoin } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
 import { LikedService } from '../../../shared/services/user/liked.service';
 import { UserService } from '../../../shared/services/user/user.service';
 import { AuthService } from '../../../shared/services/auth/auth.service';
@@ -22,29 +22,55 @@ export class MatchesComponent implements OnInit {
     const userId = this.authService.getUserId();
     if (!userId) return;
 
-    this.likedService.getLikedUsers(userId).subscribe((likedUserIds) => {
-      if (!likedUserIds.length) {
-        this.groupedMatches = [];
-        return;
-      }
+    forkJoin({
+      liked: this.likedService.getLikedUsers(userId),
+      likedYou: this.likedService.getLikedYou(userId),
+      matches: this.likedService.getMatches(userId),
+    }).subscribe(({ liked, likedYou, matches }) => {
+      const likedOnly = liked.filter((id) => !matches.includes(id));
+      const likedYouOnly = likedYou.filter((id) => !matches.includes(id));
 
-      const userRequests = likedUserIds.map((id) =>
-        this.userService.getUserById(id)
+      const likedReq = likedOnly.length
+        ? forkJoin(likedOnly.map((id) => this.userService.getUserById(id)))
+        : of([]);
+      const likedYouReq = likedYouOnly.length
+        ? forkJoin(likedYouOnly.map((id) => this.userService.getUserById(id)))
+        : of([]);
+      const matchReq = matches.length
+        ? forkJoin(matches.map((id) => this.userService.getUserById(id)))
+        : of([]);
+
+      forkJoin([likedReq, likedYouReq, matchReq]).subscribe(
+        ([likedUsers, likedYouUsers, matchedUsers]) => {
+          const groups: { date: string; matches: any[] }[] = [];
+
+          if (matchedUsers.length) {
+            const formatted = matchedUsers.map((u: any) => ({
+              ...u,
+              image: u.photos?.[0] || 'assets/images/default.png',
+            }));
+            groups.push({ date: 'Matches', matches: formatted });
+          }
+
+          if (likedYouUsers.length) {
+            const formatted = likedYouUsers.map((u: any) => ({
+              ...u,
+              image: u.photos?.[0] || 'assets/images/default.png',
+            }));
+            groups.push({ date: 'Liked You', matches: formatted });
+          }
+
+          if (likedUsers.length) {
+            const formatted = likedUsers.map((u: any) => ({
+              ...u,
+              image: u.photos?.[0] || 'assets/images/default.png',
+            }));
+            groups.push({ date: 'Liked', matches: formatted });
+          }
+
+          this.groupedMatches = groups;
+        }
       );
-
-      forkJoin(userRequests).subscribe((users) => {
-        const matches = users.map((user) => ({
-          ...user,
-          image: user.photos?.[0] || 'assets/images/default.png',
-        }));
-
-        this.groupedMatches = [
-          {
-            date: 'Matches',
-            matches,
-          },
-        ];
-      });
     });
   }
 

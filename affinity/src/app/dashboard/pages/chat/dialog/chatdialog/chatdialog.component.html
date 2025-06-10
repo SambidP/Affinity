@@ -1,14 +1,22 @@
-    <div class="chat-dialog">
-      <h3>{{ data.name }}</h3>
-      <div class="chat-dialog__body">
-        <p>
-          <strong>{{ data.name }}:</strong> {{ data.preview }}
-        </p>
-      </div>
-      <div class="chat-dialog__footer">
-        <textarea placeholder="Type your reply…"></textarea>
-        <button mat-raised-button color="primary" (click)="close()">
-          Send
-        </button>
-      </div>
+<div class="chat-dialog">
+  <h3>{{ data.name }}</h3>
+  <div class="chat-dialog__body">
+    <div *ngIf="messages.length === 0">No messages yet</div>
+    <div *ngFor="let msg of messages">
+      <p>
+        <strong
+          >{{ msg.senderId === currentUserId ? "You" : data.name }}:</strong
+        >
+        {{ msg.message }}
+      </p>
     </div>
+  </div>
+  <div class="chat-dialog__footer">
+    <textarea
+      [(ngModel)]="newMessage"
+      placeholder="Type your reply…"
+    ></textarea>
+    <button mat-raised-button color="primary" (click)="send()">Send</button>
+    <button mat-button (click)="close()">Close</button>
+  </div>
+</div>
