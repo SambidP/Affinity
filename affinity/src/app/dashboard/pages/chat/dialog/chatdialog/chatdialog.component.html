@@ -1,3 +1,4 @@
+<!-- src/app/dashboard/chat/chatdialog.component.html -->
 <div class="chat-dialog">
   <div class="chat-dialog__header">
     <img class="avatar" [src]="avatar" alt="avatar" />
@@ -15,9 +16,9 @@
     >
       <div class="message__bubble">
         {{ msg.message }}
-        <span class="message__time">{{
-          msg.timestamp | date : "shortTime"
-        }}</span>
+        <span class="message__time">
+          {{ msg.timestamp | date : "shortTime" }}
+        </span>
       </div>
     </div>
   </div>

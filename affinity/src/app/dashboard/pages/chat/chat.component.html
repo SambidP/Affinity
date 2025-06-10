@@ -1,4 +1,3 @@
-<!-- chat.component.html -->
 <div class="chat">
   <div class="chat__header">
     <h2>Messages</h2>
@@ -9,14 +8,18 @@
   </div>
 
   <div class="chat__messages">
-    <div class="message" *ngFor="let msg of messages" (click)="openChat(msg)">
-      <img [src]="msg.image" alt="profile" />
+    <div
+      class="message"
+      *ngFor="let conv of conversations"
+      (click)="openChat(conv)"
+    >
+      <img [src]="conv.image" alt="profile" />
       <div class="details">
         <div class="top-row">
-          <span class="name">{{ msg.name }}</span>
-          <span class="time">{{ msg.time }}</span>
+          <span class="name">{{ conv.name }}</span>
+          <span class="time">{{ conv.time }}</span>
         </div>
-        <p class="preview">{{ msg.preview }}</p>
+        <p class="preview">{{ conv.preview }}</p>
       </div>
     </div>
   </div>

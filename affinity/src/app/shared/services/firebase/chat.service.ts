@@ -7,11 +7,9 @@ import {
   query,
   orderBy,
   where,
-  limit,
 } from '@angular/fire/firestore';
 import { Firestore } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 import { ChatMessage } from '../../models/chat-message.model';
 
 @Injectable({ providedIn: 'root' })
@@ -22,37 +20,35 @@ export class ChatService {
     return [a, b].sort().join('_');
   }
 
+  /**
+   * Returns a live, ordered stream of *all* messages
+   * in the chat between senderId and receiverId.
+   */
   getMessages(senderId: string, receiverId: string): Observable<ChatMessage[]> {
-    const chatRef = collection(this.firestore, 'messages');
-    const q = query(
-      chatRef,
-      where('chatId', '==', this.buildChatId(senderId, receiverId)),
-      orderBy('timestamp')
+    const chatId = this.buildChatId(senderId, receiverId);
+    const messagesRef = collection(this.firestore, 'messages');
+    const messagesQuery = query(
+      messagesRef,
+      where('chatId', '==', chatId),
+      orderBy('timestamp', 'asc')
     );
 
-    return collectionData(q, { idField: 'id' }) as Observable<ChatMessage[]>;
+    // valueChanges() will immediately emit the full history,
+    // and then emit again whenever you add a new message.
+    return collectionData(messagesQuery, { idField: 'id' }) as Observable<
+      ChatMessage[]
+    >;
   }
 
-  sendMessage(msg: ChatMessage) {
+  /**
+   * Adds a new message to Firestore.
+   * The real-time listener above will pick it up
+   * and push it back into your component’s `getMessages` stream.
+   */
+  sendMessage(msg: ChatMessage): Promise<void> {
     const chatRef = collection(this.firestore, 'messages');
+    // re-compute chatId server-side in case you forgot it on the client
     const chatId = this.buildChatId(msg.senderId, msg.receiverId);
-    return addDoc(chatRef, { ...msg, chatId });
-  }
-
-  getLastMessage(
-    senderId: string,
-    receiverId: string
-  ): Observable<ChatMessage | undefined> {
-    const chatRef = collection(this.firestore, 'messages');
-    const q = query(
-      chatRef,
-      where('chatId', '==', this.buildChatId(senderId, receiverId)),
-      orderBy('timestamp', 'desc'),
-      limit(1)
-    );
-
-    return collectionData(q).pipe(
-      map((msgs) => msgs[0] as ChatMessage | undefined)
-    );
+    return addDoc(chatRef, { ...msg, chatId }).then(() => {});
   }
 }

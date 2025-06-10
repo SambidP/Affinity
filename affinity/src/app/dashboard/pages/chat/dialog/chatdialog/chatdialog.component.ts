@@ -1,21 +1,23 @@
 // src/app/dashboard/chat/chat-dialog.component.ts
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { Subscription } from 'rxjs';
+import { ChatMessage } from '../../../../../shared/models/chat-message.model';
 import { ChatService } from '../../../../../shared/services/firebase/chat.service';
 import { AuthService } from '../../../../../shared/services/auth/auth.service';
-import { ChatMessage } from '../../../../../shared/models/chat-message.model';
 
 @Component({
   selector: 'app-chat-dialog',
   templateUrl: './chatdialog.component.html',
   styleUrls: ['./chatdialog.component.scss'],
 })
-export class ChatDialogComponent implements OnInit {
+export class ChatDialogComponent implements OnInit, OnDestroy {
   messages: ChatMessage[] = [];
   newMessage = '';
   currentUserId: string | null = null;
   avatar = '';
   private hostUrl = 'http://localhost:3000';
+  private sub?: Subscription;
 
   constructor(
     public dialogRef: MatDialogRef<ChatDialogComponent>,
@@ -27,14 +29,15 @@ export class ChatDialogComponent implements OnInit {
   ngOnInit(): void {
     this.currentUserId = this.auth.getUserId()?.toString() ?? null;
     this.avatar =
-      this.data.photos && this.data.photos.length > 0
+      this.data.photos && this.data.photos.length
         ? `${this.hostUrl}${this.data.photos[0]}`
         : 'assets/images/default-profile.png';
+
     if (this.currentUserId) {
-      this.chatService
+      this.sub = this.chatService
         .getMessages(this.currentUserId, this.data.id.toString())
         .subscribe((msgs) => {
-          this.messages = msgs.sort((a, b) => a.timestamp - b.timestamp);
+          this.messages = msgs;
         });
     }
   }
@@ -44,22 +47,25 @@ export class ChatDialogComponent implements OnInit {
       return;
     }
 
-    const msg: ChatMessage = {
+    const msg: Partial<ChatMessage> = {
       senderId: this.currentUserId,
       receiverId: this.data.id.toString(),
-      chatId: [this.currentUserId, this.data.id.toString()].sort().join('_'),
-      message: this.newMessage,
+      message: this.newMessage.trim(),
       timestamp: Date.now(),
     };
 
-    // Optimistically add the message so it appears immediately
-    this.messages.push(msg);
-    this.chatService.sendMessage(msg);
+    this.messages.push(msg as ChatMessage);
+
+    this.chatService.sendMessage(msg as ChatMessage);
 
     this.newMessage = '';
   }
 
   close() {
     this.dialogRef.close();
+  }
+
+  ngOnDestroy() {
+    this.sub?.unsubscribe();
   }
 }
