@@ -1,10 +1,14 @@
-@use "../../../../styles/variables" as *;
-@use "../../../../styles/mixins" as *;
+@use "../../../../styles/variables"as *;
+@use "../../../../styles/mixins"as *;
 
-.matches {
+:host {
   background-image: url(../../../../assets/images/background2.png);
   background-repeat: no-repeat;
   background-size: cover;
+}
+
+.matches {
+  background: inherit;
   padding: 1rem;
   background-color: $app-light;
   padding-bottom: 3rem;
@@ -58,5 +62,5 @@
 }
 
 .divider {
-@include card-divider;
+  @include card-divider;
 }

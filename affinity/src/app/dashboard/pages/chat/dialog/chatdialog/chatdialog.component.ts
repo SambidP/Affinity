@@ -17,6 +17,8 @@ import { UserService } from '../../../../../shared/services/user/user.service';
 export class ChatDialogComponent {
   messages: ChatMessage[] = [];
   newMessage = '';
+  isTyping = false;
+  private typingTimeout?: ReturnType<typeof setTimeout>;
   currentUserId: string | null = null;
   receiverAvatar = '';
   currentUserAvatar = '';
@@ -32,33 +34,33 @@ export class ChatDialogComponent {
     private userService: UserService
   ) {}
 
-ngOnInit(): void {
-  const id = this.auth.getUserId();
-  this.currentUserId = id?.toString() ?? null;
+  ngOnInit(): void {
+    const id = this.auth.getUserId();
+    this.currentUserId = id?.toString() ?? null;
 
-  // Fetch current user's avatar
-  if (id !== null) {
-    this.userService.getUserById(id).subscribe((user) => {
-      this.currentUserAvatar = user.photos?.length
-        ? user.photos[0]
-        : 'assets/images/default-profile.png';
-    });
-  }
-
-  // Set receiver's avatar
-  this.receiverAvatar = this.data.photos?.length
-    ? `${this.hostUrl}${this.data.photos[0]}`
-    : 'assets/images/default-profile.png';
-
-  // Subscribe to chat stream
-  if (this.currentUserId) {
-    this.sub = this.chatService
-      .getMessages(this.currentUserId, this.data.id.toString())
-      .subscribe((msgs) => {
-        this.messages = msgs;
+    // Fetch current user's avatar
+    if (id !== null) {
+      this.userService.getUserById(id).subscribe((user) => {
+        this.currentUserAvatar = user.photos?.length
+          ? user.photos[0]
+          : 'assets/images/default-profile.png';
       });
+    }
+
+    // Set receiver's avatar
+    this.receiverAvatar = this.data.photos?.length
+      ? `${this.hostUrl}${this.data.photos[0]}`
+      : 'assets/images/default-profile.png';
+
+    // Subscribe to chat stream
+    if (this.currentUserId) {
+      this.sub = this.chatService
+        .getMessages(this.currentUserId, this.data.id.toString())
+        .subscribe((msgs) => {
+          this.messages = msgs;
+        });
+    }
   }
-}
 
   send(): void {
     if (!this.currentUserId || !this.newMessage.trim()) {
@@ -77,6 +79,14 @@ ngOnInit(): void {
     this.chatService.sendMessage(msg as ChatMessage);
 
     this.newMessage = '';
+  }
+
+  onTyping(): void {
+    this.isTyping = true;
+    clearTimeout(this.typingTimeout);
+    this.typingTimeout = setTimeout(() => {
+      this.isTyping = false;
+    }, 1000);
   }
 
   close(): void {

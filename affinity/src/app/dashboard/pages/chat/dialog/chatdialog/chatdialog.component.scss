@@ -11,8 +11,8 @@
   box-shadow: 0 5px 15px $app-shadow-light;
   overflow: hidden;
 
-  @media (min-width: 1024px){
-  min-width: 600px;
+  @media (min-width: 1024px) {
+    min-width: 600px;
   }
 
   &__header {
@@ -40,7 +40,7 @@
       box-shadow: unset;
       border: none;
 
-      &:hover{
+      &:hover {
         color: $app-purple;
       }
     }
@@ -81,6 +81,30 @@
         text-align: right;
       }
     }
+
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding-left: 40px;
+      margin-bottom: 0.5rem;
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        background: $app-muted;
+        border-radius: 50%;
+        animation: blink 1.4s infinite both;
+      }
+
+      .dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    }
+
   }
 
   &__footer {
@@ -102,4 +126,17 @@
 mat-icon {
   @include flex-center;
   font-size: 20px;
+}
+
+@keyframes blink {
+
+  0%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
 }

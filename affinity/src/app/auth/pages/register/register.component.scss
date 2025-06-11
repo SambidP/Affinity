@@ -4,9 +4,8 @@
 .register {
   @include flex-center;
   min-height: 100vh;
-  background-image: url("../../../../assets/images/background.png");
+  background-image: url("../../../../assets/images/background1.png");
   background-size: cover;
-  background-position: center 10%;
 
   &__title {
     color: $app-light;
@@ -47,7 +46,7 @@
     overflow: hidden;
     @include box-shadow($app-purple-light);
     padding: min(2em, 8%);
-    background: $app-purple-light;
+    background-color: rgba($app-purple, 0.8);
   }
 
   &__form {
@@ -118,14 +117,11 @@ button {
   }
 
   .register__image {
-    background-color: $app-purple-dark;
-    width: 80%;
-
-    img {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    width: 50%;
+    background: url('../../../../assets/images/loginimage.png');
+    background-size: cover;
+    background-position: center 30%;
+    border-radius: $radius-medium;
   }
 }
 
@@ -204,10 +200,11 @@ button {
 }
 
 
-.register__location{
+.register__location {
   max-width: 400px;
   margin: 1rem auto;
 }
+
 //for image upload
 
 .photo-grid {
@@ -258,7 +255,6 @@ button {
   }
 }
 
-//location
 
 .register__form-input {
   select {
@@ -279,6 +275,6 @@ button {
   }
 }
 
-mat-input{
+mat-input {
   color: white;
 }
