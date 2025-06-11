@@ -8,7 +8,8 @@
   padding: 1rem;
   background-color: $app-light;
   padding-bottom: 3rem;
-  width: calc(200px + 40vw);
+  width: 80vw;
+  color: $app-dark;
 
   &__header {
     display: flex;
@@ -17,18 +18,18 @@
 
     h2 {
       font-size: 2rem;
-      color: $app-purple;
+      color: $app-dark;
     }
   }
 
   &__info {
-    margin: 0.5rem 0 1rem;
+    margin: 0.5rem 0 2rem;
   }
 
   &__title {
+    color: $app-dark;
     font-weight: bold;
-    margin-bottom: 0.5rem;
-    color: $app-purple-dark;
+    margin-bottom: 2rem;
   }
 
   &__grid {
@@ -40,11 +41,13 @@
 
 .admin-card {
   @include user-card;
-  height: 250px;
+  height: 300px;
 
-  .flags {
-    font-size: 0.75rem;
-    color: darken($app-primary, 20%);
+}
+
+.admin-card__info {
+  h4 {
+    color: $app-purple-dark;
   }
 }
 

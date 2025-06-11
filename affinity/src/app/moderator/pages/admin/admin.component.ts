@@ -20,6 +20,9 @@ export class AdminComponent {
   }
 
   removeUser(id: number) {
+    if (!confirm('Are you sure you want to delete this user?')) {
+      return;
+    }
     this.admin.deleteUser(id).subscribe(() => {
       this.users = this.users.filter((u) => u.id !== id);
     });

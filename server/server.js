@@ -351,7 +351,7 @@ app.delete("/api/users/:id", authenticateToken, (req, res) => {
   }
   const id = parseInt(req.params.id, 10);
   try {
-    db.prepare("DELETE FROM users WHERE id = ?").run(id);
+    // Remove all references to the user first to satisfy foreign key constraints
     db.prepare("DELETE FROM likes WHERE liker_id = ? OR liked_id = ?").run(
       id,
       id
@@ -360,6 +360,8 @@ app.delete("/api/users/:id", authenticateToken, (req, res) => {
       id,
       id
     );
+    db.prepare("DELETE FROM users WHERE id = ?").run(id);
+
     res.status(204).send();
   } catch (err) {
     res

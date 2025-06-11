@@ -131,11 +131,11 @@ button {
 
 
 .card__icon-bottom {
-  @include icon-normal($app-purple-light, $app-light);
+  @include icon-normal($app-primary, $app-light);
 }
 
 .card__icon-top {
-  @include icon-normal($app-accent, $app-light);
+  @include icon-normal($app-primary, $app-light);
   border-radius: $radius-medium;
   width: 60px;
   height: 60px;

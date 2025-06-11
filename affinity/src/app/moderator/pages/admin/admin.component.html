@@ -1,6 +1,6 @@
 <div class="admin">
   <div class="admin__header">
-    <h2>admin</h2>
+    <h2>Admin controls</h2>
   </div>
 
   <p class="admin__info">This is a list of flagged users for admin review</p>
@@ -13,7 +13,6 @@
         <div class="admin-card__footer">
           <div class="admin-card__info">
             <h4>{{ user.name }}, {{ user.age }}</h4>
-            <span class="flags">{{ user.flags }} flags</span>
           </div>
           <div class="admin-card__actions">
             <button mat-button color="warn" (click)="removeUser(user.id)">
