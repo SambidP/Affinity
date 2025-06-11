@@ -16,7 +16,6 @@ export class AdminComponent {
   ngOnInit(): void {
     this.admin.getFlaggedUsers().subscribe((res) => {
       this.users = res;
-      console.log(res);
     });
   }
 

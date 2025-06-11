@@ -2,7 +2,6 @@ import Database from "better-sqlite3";
 import path from "path";
 import bcrypt from "bcrypt";
 
-// Resolve the database file path
 const dbPath = path.resolve(process.cwd(), "users.db");
 const db = new Database(dbPath);
 

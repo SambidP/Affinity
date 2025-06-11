@@ -8,7 +8,7 @@
   padding: 1rem;
   background-color: $app-light;
   padding-bottom: 3rem;
-  height: 100vh;
+  width: calc(200px + 40vw);
 
   &__header {
     display: flex;
@@ -40,11 +40,11 @@
 
 .admin-card {
   @include user-card;
-  height: 400px;
+  height: 250px;
 
   .flags {
     font-size: 0.75rem;
-    color: red;
+    color: darken($app-primary, 20%);
   }
 }
 

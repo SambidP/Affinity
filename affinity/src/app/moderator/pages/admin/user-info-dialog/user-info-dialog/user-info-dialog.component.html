@@ -3,9 +3,6 @@
   <p class="location"><mat-icon>place</mat-icon>{{ data.user.location }}</p>
   <p class="flags">Flags: {{ data.user.flags }}</p>
   <p class="description">{{ data.user.description }}</p>
-  <div class="hobbies">
-    <span *ngFor="let h of data.user.hobbies" class="tag">{{ h }}</span>
-  </div>
   <div class="actions">
     <button mat-button (click)="close()">Close</button>
   </div>

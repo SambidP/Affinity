@@ -16,7 +16,9 @@
             <span class="flags">{{ user.flags }} flags</span>
           </div>
           <div class="admin-card__actions">
-            <mat-icon (click)="removeUser(user.id)">close</mat-icon>
+            <button mat-button color="warn" (click)="removeUser(user.id)">
+              Delete
+            </button>
             <mat-icon (click)="viewUser(user)">open_in_new</mat-icon>
           </div>
         </div>
