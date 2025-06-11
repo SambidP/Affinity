@@ -7,12 +7,16 @@ import { MatchesComponent } from './pages/matches/matches.component';
 import { SettingsComponent } from './pages/settings/settings.component';
 import { ChatComponent } from './pages/chat/chat.component';
 import { MatIconModule } from '@angular/material/icon';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
 import { ChatDialogComponent } from './pages/chat/dialog/chatdialog/chatdialog.component';
 import { UserProfileComponent } from './pages/user-profile/user-profile.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { ManageComponent } from './pages/manage/manage.component';
+import { EditDialogComponent } from './pages/manage/edit-dialog/edit-dialog/edit-dialog.component';
 
 @NgModule({
   declarations: [
@@ -23,15 +27,20 @@ import { ManageComponent } from './pages/manage/manage.component';
     ChatDialogComponent,
     UserProfileComponent,
     ManageComponent,
+    EditDialogComponent,
   ],
   imports: [
     MatIconModule,
     CommonModule,
     DashboardRoutingModule,
     FormsModule,
+    ReactiveFormsModule,
     MatDialogModule,
     MatSidenavModule,
     MatIconModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
   ],
   exports: [ChatComponent, UserProfileComponent, SettingsComponent],
 })

@@ -1,6 +1,9 @@
 <div class="profile" *ngIf="user">
   <div class="profile__hero">
     <img class="profile__image" [src]="user.photos[0]" alt="{{ user.name }}" />
+    <button class="edit-btn" mat-fab color="primary" (click)="openEdit()">
+      <mat-icon>edit</mat-icon>
+    </button>
   </div>
 
   <div class="profile__card">
@@ -39,5 +42,3 @@
     </div>
   </div>
 </div>
-
-<div class="profile__form">HELLo</div>

@@ -1,6 +1,6 @@
 /* user-profile.component.scss */
-@use "../../../../styles/mixins" as *;
-@use "../../../../styles/variables" as *;
+@use "../../../../styles/mixins"as *;
+@use "../../../../styles/variables"as *;
 
 .profile {
   display: flex;
@@ -138,6 +138,7 @@
   :host {
     overflow: hidden;
   }
+
   .profile {
     box-shadow: none;
     flex-direction: row;
@@ -217,7 +218,7 @@
     .profile__gallery .gallery-grid {
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
-    margin-bottom: 0;
+      margin-bottom: 0;
 
     }
 
@@ -225,5 +226,11 @@
       font-size: 1rem;
       line-height: 1.6;
     }
+  }
+
+  .edit-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
   }
 }

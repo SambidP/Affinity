@@ -165,6 +165,49 @@ app.get("/api/users/:id", authenticateToken, (req, res) => {
   res.json(user);
 });
 
+// Update user profile
+app.put("/api/users/:id", authenticateToken, (req, res) => {
+  const userId = parseInt(req.params.id, 10);
+
+  if (req.user.id !== userId && req.user.role !== "admin") {
+    return res.status(403).json({ message: "Forbidden" });
+  }
+
+  const { name, age, location, description, hobbies } = req.body;
+
+  try {
+    db.prepare(
+      `UPDATE users SET name = ?, age = ?, location = ?, description = ?, hobbies = ? WHERE id = ?`
+    ).run(
+      name,
+      age,
+      location,
+      description,
+      JSON.stringify(hobbies ?? []),
+      userId
+    );
+
+    const row = db
+      .prepare(
+        `SELECT id, name, age, gender, preference, hobbies, location, photos, description FROM users WHERE id = ?`
+      )
+      .get(userId);
+
+    const user = {
+      ...row,
+      hobbies: JSON.parse(row.hobbies || "[]"),
+      photos: JSON.parse(row.photos || "[]").map((fn) => `/uploads/${fn}`),
+      description: row.description,
+    };
+
+    res.json(user);
+  } catch (err) {
+    res
+      .status(500)
+      .json({ message: "Failed to update user", error: err.message });
+  }
+});
+
 // Add a like (liker likes liked)
 app.post("/api/likes", authenticateToken, (req, res) => {
   const { likedId } = req.body;

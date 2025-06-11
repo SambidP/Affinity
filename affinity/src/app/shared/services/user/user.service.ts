@@ -25,4 +25,13 @@ export class UserService {
       }))
     );
   }
+
+  updateUser(user: Partial<User>): Observable<User> {
+    return this.http.put<User>(`${this.apiUrl}/users/${user.id}`, user).pipe(
+      map((u) => ({
+        ...u,
+        photos: u.photos.map((p) => `${this.hostUrl}${p}`),
+      }))
+    );
+  }
 }
