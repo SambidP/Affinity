@@ -18,7 +18,7 @@
           *ngFor="let card of cards; let i = index"
           [@cardAnimator]="i === 0 ? animationState : ''"
           (swipeleft)="i === 0 && startAnimation('slideOutLeft')"
-          (swiperight)="i === 0 && startAnimation('slideOutRight')"
+          (swiperight)="i === 0 && startAnimation('slideOutRight', true)"
           (swipeup)="i === 0 && startAnimation('slideOutUp')"
           [style.zIndex]="cards.length - i"
         >

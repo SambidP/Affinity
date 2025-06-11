@@ -1,9 +1,10 @@
 // src/app/dashboard/chat/chat.component.ts
 import { Component } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Subscription, forkJoin } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 
 import { UserService } from '../../../shared/services/user/user.service';
+import { LikedService } from '../../../shared/services/user/liked.service';
 import { AuthService } from '../../../shared/services/auth/auth.service';
 import { ChatService } from '../../../shared/services/firebase/chat.service';
 import { ChatDialogComponent } from './dialog/chatdialog/chatdialog.component';
@@ -43,6 +44,7 @@ export class ChatComponent {
   constructor(
     private dialog: MatDialog,
     private userService: UserService,
+    private likedService: LikedService,
     private auth: AuthService,
     private chatService: ChatService,
     private router: Router,
@@ -55,10 +57,15 @@ export class ChatComponent {
       return;
     }
 
-    // Load all other users once
-    const usersSub = this.userService.getUsers().subscribe((users) => {
+    const uidNum = parseInt(this.currentUserId, 10);
+
+    // Load matched users only
+    const initSub = forkJoin({
+      matches: this.likedService.getMatches(uidNum),
+      users: this.userService.getUsers(),
+    }).subscribe(({ matches, users }) => {
       const others = users.filter(
-        (u) => u.id.toString() !== this.currentUserId
+        (u) => u.id !== uidNum && matches.includes(u.id)
       );
 
       // Initialize conversation views
@@ -90,7 +97,7 @@ export class ChatComponent {
       });
     });
 
-    this.subs.push(usersSub);
+    this.subs.push(initSub);
 
     //route to suggestions on breakpoint
     this.breakpoint

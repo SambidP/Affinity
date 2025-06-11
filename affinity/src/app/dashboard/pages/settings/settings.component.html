@@ -16,20 +16,20 @@
         <label>Interested in</label>
         <div class="section-buttons">
           <button
-            [class.active]="interest === 'girls'"
-            (click)="interest = 'girls'"
+            [class.active]="preference === 'women'"
+            (click)="preference = 'women'"
           >
-            Girls
+            Women
           </button>
           <button
-            [class.active]="interest === 'boys'"
-            (click)="interest = 'boys'"
+            [class.active]="preference === 'men'"
+            (click)="preference = 'men'"
           >
-            Boys
+            Men
           </button>
           <button
-            [class.active]="interest === 'both'"
-            (click)="interest = 'both'"
+            [class.active]="preference === 'both'"
+            (click)="preference = 'both'"
           >
             Both
           </button>

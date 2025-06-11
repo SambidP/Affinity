@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { LOCATIONS } from '../../../shared/constants/locations.constants';
+import { INTERESTS } from '../../../shared/constants/interests.constants';
 
 @Component({
   selector: 'app-register',
@@ -26,11 +28,9 @@ export class RegisterComponent {
     private http: HttpClient,
     private router: Router
   ) {
-
     this.maxDate = new Date();
 
-    this.registerForm = this.fb.group
-    ({
+    this.registerForm = this.fb.group({
       name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
@@ -44,33 +44,9 @@ export class RegisterComponent {
     });
   }
 
-  locations: string[] = [
-    'Jhamsikhel',
-    'Baneshwor',
-    'Pokhara',
-    'Patan',
-    'Satdobato',
-    'Budhanilkantha',
-    'Bhaktapur',
-  ];
+  locations = LOCATIONS;
 
-  interests: string[] = [
-    'Photography',
-    'Reading',
-    'Writing',
-    'Yoga',
-    'Cooking',
-    'Fitness',
-    'Hiking',
-    'Swimming',
-    'Art',
-    'Traveling',
-    'Shopping',
-    'Music',
-    'Gaming',
-    'Volunteering',
-  ];
-
+  interests = INTERESTS;
 
   nextStep() {
     if (this.step === 4) {
@@ -84,7 +60,7 @@ export class RegisterComponent {
     this.step++;
   }
 
-    calculateAge(dob: Date): number {
+  calculateAge(dob: Date): number {
     const today = new Date();
     let age = today.getFullYear() - dob.getFullYear();
     const m = today.getMonth() - dob.getMonth();

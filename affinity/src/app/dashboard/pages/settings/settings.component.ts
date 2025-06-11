@@ -6,6 +6,7 @@ import {
   trigger,
 } from '@angular/animations';
 import { Component, Input, HostBinding } from '@angular/core';
+import { LOCATIONS } from '../../../shared/constants/locations.constants';
 import { BreakpointObserver } from '@angular/cdk/layout';
 
 @Component({
@@ -42,15 +43,15 @@ export class SettingsComponent {
   get pointerEvents() {
     return this.isOpen ? 'auto' : 'none';
   }
-
+  age = 18;
   isMobile = false;
   openTransform = 'translateY(0%)';
   closedTransform = 'translateY(100%)';
 
-  locations = ['Chicago, USA', 'New York, USA', 'San Francisco, USA'];
-  location = 'Chicago, USA';
+  locations = LOCATIONS;
+  location = LOCATIONS[0];
 
-  interest: 'girls' | 'boys' | 'both' = 'girls';
+  preference: 'women' | 'men' | 'both' = 'women';
   matchHobbies: boolean = true;
 
   constructor(private breakpoint: BreakpointObserver) {
@@ -69,4 +70,12 @@ export class SettingsComponent {
       this.closedTransform = 'translateX(-100%)';
     }
   }
+
+  // double‐slider bounds:
+  minLimit = 18;
+  maxLimit = 60;
+
+  // current values:
+  minAge = this.minLimit;
+  maxAge = this.maxLimit;
 }

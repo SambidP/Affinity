@@ -28,8 +28,8 @@ interface Card {
     ]),
   ],
 })
-export class SuggestionsComponent implements OnInit {
-  showSettings: boolean = false;
+export class SuggestionsComponent {
+  showSettings: boolean = true;
 
   toggleSettings(): void {
     this.showSettings = !this.showSettings;
