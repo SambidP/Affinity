@@ -7,7 +7,6 @@ import {
 } from '@angular/animations';
 import { Component, Input, HostBinding } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-settings',
@@ -54,7 +53,7 @@ export class SettingsComponent {
   interest: 'girls' | 'boys' | 'both' = 'girls';
   matchHobbies: boolean = true;
 
-  constructor(private breakpoint: BreakpointObserver, private router: Router) {
+  constructor(private breakpoint: BreakpointObserver) {
     this.breakpoint.observe(['(max-width: 1000px)']).subscribe((res) => {
       this.isMobile = res.matches;
       this.updateTransforms();
@@ -68,7 +67,6 @@ export class SettingsComponent {
     } else {
       this.openTransform = 'translateX(0%)';
       this.closedTransform = 'translateX(-100%)';
-      this.router.navigate(['user/dashboard/suggestions']);
     }
   }
 }

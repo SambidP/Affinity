@@ -32,6 +32,8 @@ import { MyHammerConfig } from './hammer-config';
 import { TokenInterceptor } from './shared/interceptors/token.interceptor';
 
 import { DashboardModule } from './dashboard/dashboard.module';
+import { ModeratorModule } from './moderator/moderator.module';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -46,6 +48,7 @@ import { DashboardModule } from './dashboard/dashboard.module';
     BrowserAnimationsModule,
     HttpClientModule,
     AppRoutingModule,
+    RouterModule,
 
     // Material
     MatSidenavModule,
@@ -62,6 +65,7 @@ import { DashboardModule } from './dashboard/dashboard.module';
 
     // Feature modules
     DashboardModule,
+    ModeratorModule
   ],
   providers: [
     provideAnimationsAsync(),

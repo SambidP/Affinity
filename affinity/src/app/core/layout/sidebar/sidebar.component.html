@@ -12,7 +12,7 @@
     <mat-nav-list class="app__nav-list">
       <a
         mat-list-item
-        routerLink="dashboard/matches"
+        routerLink="/user/dashboard/matches"
         routerLinkActive="app__nav-item--active"
         class="app__nav-item"
       >
@@ -21,13 +21,24 @@
       </a>
       <a
         mat-list-item
-        routerLink="dashboard/suggestions"
+        routerLink="/user/dashboard/suggestions"
         routerLinkActive="app__nav-item--active"
         class="app__nav-item"
       >
         <mat-icon class="app__nav-icon">favorite</mat-icon>
         <span class="app__nav-label">Suggestions</span>
       </a>
+
+      <a
+        mat-list-item
+        routerLink="/user/dashboard/manage"
+        routerLinkActive="app__nav-item--active"
+        class="app__nav-item"
+      >
+        <mat-icon class="app__nav-icon">manage_accounts</mat-icon>
+        <span class="app__nav-label">My profile</span>
+      </a>
+
       <a mat-list-item class="app__nav-item" (click)="logout()">
         <mat-icon class="app__nav-icon">logout</mat-icon>
         <span class="app__nav-label">Logout</span>
@@ -48,11 +59,18 @@
         ><mat-icon>whatshot</mat-icon></a
       >
       <a
-        routerLink="dashboard/suggestions"
+        routerLink="/user/dashboard/suggestions"
         routerLinkActive="app__bottom-nav--active"
         ><mat-icon>favorite</mat-icon></a
       >
-      <a routerLink="dashboard/chat" routerLinkActive="app__bottom-nav--active"
+      <a
+        routerLink="/user/dashboard/manage"
+        routerLinkActive="app__bottom-nav--active"
+        ><mat-icon>manage_accounts</mat-icon></a
+      >
+      <a 
+        routerLink="/user/dashboard/chat" 
+        routerLinkActive="app__bottom-nav--active"
         ><mat-icon>chat</mat-icon></a
       >
       <a (click)="logout()"><mat-icon>logout</mat-icon></a>

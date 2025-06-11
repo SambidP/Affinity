@@ -1,5 +1,5 @@
 // src/app/dashboard/chat/chat.component.ts
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -9,6 +9,10 @@ import { ChatService } from '../../../shared/services/firebase/chat.service';
 import { ChatDialogComponent } from './dialog/chatdialog/chatdialog.component';
 import { User } from '../../../shared/models/user.model';
 import { ChatMessage } from '../../../shared/models/chat-message.model';
+
+//to route to suggestions
+import { Router } from '@angular/router';
+import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 
 interface ConversationView {
   userData: User;
@@ -23,7 +27,7 @@ interface ConversationView {
   templateUrl: './chat.component.html',
   styleUrls: ['./chat.component.scss'],
 })
-export class ChatComponent implements OnInit, OnDestroy {
+export class ChatComponent {
   conversations: ConversationView[] = [];
   currentUserId: string | null = null;
   private hostUrl = 'http://localhost:3000';
@@ -33,7 +37,9 @@ export class ChatComponent implements OnInit, OnDestroy {
     private dialog: MatDialog,
     private userService: UserService,
     private auth: AuthService,
-    private chatService: ChatService
+    private chatService: ChatService,
+    private router: Router,
+    private breakpoint: BreakpointObserver
   ) {}
 
   ngOnInit(): void {
@@ -52,10 +58,7 @@ export class ChatComponent implements OnInit, OnDestroy {
       this.conversations = others.map((u) => ({
         userData: u,
         name: u.name,
-        image:
-          u.photos && u.photos.length
-            ? `${this.hostUrl}${u.photos[0]}`
-            : 'assets/images/default-profile.png',
+        image: `${this.hostUrl}${u.photos[0]}`,
         preview: 'No messages yet',
         time: '',
       }));
@@ -79,6 +82,15 @@ export class ChatComponent implements OnInit, OnDestroy {
     });
 
     this.subs.push(usersSub);
+
+    //route to suggestions on breakpoint
+    this.breakpoint
+      .observe([`(min-width: 1024px)`])
+      .subscribe((state: BreakpointState) => {
+        if (state.matches) {
+          this.router.navigate(['/user/dashboard/suggestions']);
+        }
+      });
   }
 
   openChat(conv: ConversationView) {

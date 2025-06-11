@@ -30,10 +30,8 @@ export class ChatDialogComponent {
   ) {}
 
   ngOnInit(): void {
-    // grab the logged-in user id
     this.currentUserId = this.auth.getUserId()?.toString() ?? null;
 
-    // build the avatar URL
     this.avatar = this.data.photos?.length
       ? `${this.hostUrl}${this.data.photos[0]}`
       : 'assets/images/default-profile.png';
@@ -43,7 +41,7 @@ export class ChatDialogComponent {
       this.sub = this.chatService
         .getMessages(this.currentUserId, this.data.id.toString())
         .subscribe((msgs) => {
-          this.messages = msgs; // already sorted ascending by timestamp
+          this.messages = msgs;
         });
     }
   }
@@ -53,7 +51,6 @@ export class ChatDialogComponent {
       return;
     }
 
-    // build a partial msg; service will recompute chatId for us
     const msg: Partial<ChatMessage> = {
       senderId: this.currentUserId,
       receiverId: this.data.id.toString(),
@@ -61,10 +58,8 @@ export class ChatDialogComponent {
       timestamp: Date.now(),
     };
 
-    // optimistic UI
     this.messages.push(msg as ChatMessage);
 
-    // write to Firestore; our getMessages() listener will merge it back in
     this.chatService.sendMessage(msg as ChatMessage);
 
     this.newMessage = '';

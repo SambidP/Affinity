@@ -55,9 +55,7 @@ export class SuggestionsComponent implements OnInit {
           id: u.id,
           name: u.name,
           location: u.location,
-          image: u.photos.length
-            ? `http://localhost:3000${u.photos[0]}`
-            : 'assets/images/avatar-placeholder.png',
+          image: `http://localhost:3000${u.photos[0]}`,
         }));
     });
   }
