@@ -1,0 +1,43 @@
+<div class="profile" *ngIf="user">
+  <div class="profile__hero">
+    <img class="profile__image" [src]="user.photos[0]" alt="{{ user.name }}" />
+  </div>
+
+  <div class="profile__card">
+    <div class="profile__header">
+      <h2 class="profile__name">{{ user.name }}, {{ user.age }}</h2>
+    </div>
+
+    <div class="profile__location">
+      <mat-icon>place</mat-icon>
+      <span>{{ user.location }}</span>
+    </div>
+
+    <div class="profile__section profile__about">
+      <h3>About</h3>
+      <p>{{ user.description }}</p>
+    </div>
+
+    <div class="profile__section profile__interests">
+      <h3>Interests</h3>
+      <div class="tags">
+        <span *ngFor="let h of user.hobbies" class="tag">
+          {{ h }}
+        </span>
+      </div>
+    </div>
+
+    <div class="profile__section profile__gallery">
+      <h3>Gallery</h3>
+      <div class="gallery-grid">
+        <img
+          *ngFor="let photo of user.photos.slice(1); let i = index"
+          [src]="photo"
+          alt="Photo {{ i + 2 }}"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="profile__form">HELLo</div>

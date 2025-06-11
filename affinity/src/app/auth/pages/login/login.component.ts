@@ -12,6 +12,7 @@ import { ErrorDialogComponent } from '../../../shared/components/error-dialog/er
 })
 export class LoginComponent {
   public loginForm: FormGroup;
+  public hidePassword = true;
 
   constructor(
     private fb: FormBuilder,
@@ -23,6 +24,10 @@ export class LoginComponent {
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
     });
+  }
+
+  togglePasswordVisibility() {
+    this.hidePassword = !this.hidePassword;
   }
 
   onSubmit() {

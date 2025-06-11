@@ -29,8 +29,15 @@ interface ConversationView {
 })
 export class ChatComponent {
   conversations: ConversationView[] = [];
+
+  filteredConversations: ConversationView[] = [];
+
+  searchTerm = '';
+
   currentUserId: string | null = null;
+
   private hostUrl = 'http://localhost:3000';
+
   private subs: Subscription[] = [];
 
   constructor(
@@ -62,6 +69,8 @@ export class ChatComponent {
         preview: 'No messages yet',
         time: '',
       }));
+
+      this.filterConversations();
 
       // For each conversation, subscribe to the full message stream
       this.conversations.forEach((conv) => {
@@ -98,6 +107,13 @@ export class ChatComponent {
       data: conv.userData,
       panelClass: 'chat-popup-dialog',
     });
+  }
+
+  filterConversations(): void {
+    const term = this.searchTerm.toLowerCase();
+    this.filteredConversations = this.conversations.filter((c) =>
+      c.name.toLowerCase().includes(term)
+    );
   }
 
   ngOnDestroy(): void {

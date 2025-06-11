@@ -4,13 +4,18 @@
     <h2>Messages</h2>
   </div>
   <div class="chat__search">
-    <input type="text" placeholder="Search" />
+    <input
+      type="text"
+      placeholder="Search"
+      [(ngModel)]="searchTerm"
+      (input)="filterConversations()"
+    />
   </div>
 
   <div class="chat__messages">
     <div
       class="message"
-      *ngFor="let conv of conversations"
+      *ngFor="let conv of filteredConversations"
       (click)="openChat(conv)"
     >
       <img [src]="conv.image" alt="profile" />

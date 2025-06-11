@@ -65,9 +65,16 @@
               Already have an account? <a routerLink="/auth/login">Log in</a>
             </p>
           </div>
-          <button (click)="nextStep()"
-          [disabled]="registerForm.get('name')?.invalid || registerForm.get('email')?.invalid || registerForm.get('password')?.invalid"
-          >Sign up</button>
+          <button
+            (click)="nextStep()"
+            [disabled]="
+              registerForm.get('name')?.invalid ||
+              registerForm.get('email')?.invalid ||
+              registerForm.get('password')?.invalid
+            "
+          >
+            Sign up
+          </button>
         </div>
 
         <!-- GENDER - STEP 2 -->
@@ -104,7 +111,6 @@
                 type="button"
                 class="continue"
                 (click)="onGenderSelected()"
-                [disabled]="registerForm.get('preference')?.invalid"
               >
                 Continue
               </button>
