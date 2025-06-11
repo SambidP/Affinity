@@ -19,15 +19,22 @@ export class RegisterComponent {
 
   selectedPreference = '';
 
+  maxDate: Date;
+
   constructor(
     private fb: FormBuilder,
     private http: HttpClient,
     private router: Router
   ) {
-    this.registerForm = this.fb.group({
+
+    this.maxDate = new Date();
+
+    this.registerForm = this.fb.group
+    ({
       name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
+      dob: [null, Validators.required], // Angular Material Datepicker
       age: [18, Validators.required],
       gender: ['', Validators.required],
       preference: ['', Validators.required],
@@ -64,16 +71,30 @@ export class RegisterComponent {
     'Volunteering',
   ];
 
+
   nextStep() {
+    if (this.step === 4) {
+      const dob = this.registerForm.get('dob')?.value;
+      if (dob) {
+        const age = this.calculateAge(dob);
+        this.registerForm.patchValue({ age });
+      }
+    }
+
     this.step++;
   }
 
-  prevStep() {
-    if (this.step > 1) this.step--;
+    calculateAge(dob: Date): number {
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+      age--;
+    }
+    return age;
   }
 
   onGenderSelected() {
-    // patch the form control, then advance
     this.registerForm.patchValue({ gender: this.selectedGender });
     this.nextStep();
   }

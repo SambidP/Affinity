@@ -7,9 +7,7 @@
   </div>
 
   <div class="profile__actions">
-    <button class="action action--dislike"><mat-icon>close</mat-icon></button>
     <button class="action action--chat"><mat-icon>chat</mat-icon></button>
-    <button class="action action--super"><mat-icon>star</mat-icon></button>
   </div>
 
   <div class="profile__card">
@@ -40,9 +38,9 @@
       <h3>Gallery</h3>
       <div class="gallery-grid">
         <img
-          *ngFor="let photo of user.photos; let i = index"
+          *ngFor="let photo of user.photos.slice(1); let i = index"
           [src]="photo"
-          alt="Photo {{ i + 1 }}"
+          alt="Photo {{ i + 2 }}"
         />
       </div>
     </div>

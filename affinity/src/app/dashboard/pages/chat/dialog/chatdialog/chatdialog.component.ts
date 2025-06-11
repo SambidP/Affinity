@@ -7,6 +7,7 @@ import { ChatService } from '../../../../../shared/services/firebase/chat.servic
 import { AuthService } from '../../../../../shared/services/auth/auth.service';
 import { AdminService } from '../../../../../shared/services/admin/admin.service';
 import { ChatMessage } from '../../../../../shared/models/chat-message.model';
+import { UserService } from '../../../../../shared/services/user/user.service';
 
 @Component({
   selector: 'app-chat-dialog',
@@ -17,7 +18,8 @@ export class ChatDialogComponent {
   messages: ChatMessage[] = [];
   newMessage = '';
   currentUserId: string | null = null;
-  avatar = '';
+  receiverAvatar = '';
+  currentUserAvatar = '';
   private hostUrl = 'http://localhost:3000';
   private sub?: Subscription;
 
@@ -26,25 +28,37 @@ export class ChatDialogComponent {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private chatService: ChatService,
     private auth: AuthService,
-    private adminService: AdminService
+    private adminService: AdminService,
+    private userService: UserService
   ) {}
 
-  ngOnInit(): void {
-    this.currentUserId = this.auth.getUserId()?.toString() ?? null;
+ngOnInit(): void {
+  const id = this.auth.getUserId();
+  this.currentUserId = id?.toString() ?? null;
 
-    this.avatar = this.data.photos?.length
-      ? `${this.hostUrl}${this.data.photos[0]}`
-      : 'assets/images/default-profile.png';
-
-    // subscribe to the full chat stream
-    if (this.currentUserId) {
-      this.sub = this.chatService
-        .getMessages(this.currentUserId, this.data.id.toString())
-        .subscribe((msgs) => {
-          this.messages = msgs;
-        });
-    }
+  // Fetch current user's avatar
+  if (id !== null) {
+    this.userService.getUserById(id).subscribe((user) => {
+      this.currentUserAvatar = user.photos?.length
+        ? user.photos[0]
+        : 'assets/images/default-profile.png';
+    });
   }
+
+  // Set receiver's avatar
+  this.receiverAvatar = this.data.photos?.length
+    ? `${this.hostUrl}${this.data.photos[0]}`
+    : 'assets/images/default-profile.png';
+
+  // Subscribe to chat stream
+  if (this.currentUserId) {
+    this.sub = this.chatService
+      .getMessages(this.currentUserId, this.data.id.toString())
+      .subscribe((msgs) => {
+        this.messages = msgs;
+      });
+  }
+}
 
   send(): void {
     if (!this.currentUserId || !this.newMessage.trim()) {

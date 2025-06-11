@@ -36,7 +36,7 @@
         class="app__nav-item"
       >
         <mat-icon class="app__nav-icon">manage_accounts</mat-icon>
-        <span class="app__nav-label">My profile</span>
+        <span class="app__nav-label">Profile</span>
       </a>
 
       <a mat-list-item class="app__nav-item" (click)="logout()">
@@ -56,21 +56,25 @@
       <a
         routerLink="dashboard/matches"
         routerLinkActive="app__bottom-nav--active"
+        title="matches"
         ><mat-icon>whatshot</mat-icon></a
       >
       <a
         routerLink="/user/dashboard/suggestions"
         routerLinkActive="app__bottom-nav--active"
+        title="suggestions"
         ><mat-icon>favorite</mat-icon></a
       >
       <a
         routerLink="/user/dashboard/manage"
         routerLinkActive="app__bottom-nav--active"
+        title="profile"
         ><mat-icon>manage_accounts</mat-icon></a
       >
       <a 
         routerLink="/user/dashboard/chat" 
         routerLinkActive="app__bottom-nav--active"
+        title="chat"
         ><mat-icon>chat</mat-icon></a
       >
       <a (click)="logout()"><mat-icon>logout</mat-icon></a>

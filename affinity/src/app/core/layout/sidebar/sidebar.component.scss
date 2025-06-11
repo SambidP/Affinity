@@ -57,12 +57,12 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-
-.app__content {
   background-image: url(../../../../assets/images/background2.png);
   background-repeat: no-repeat;
   background-size: cover;
+}
+
+.app__content {
   display: flex;
   justify-content: center;
   color: $app-dark;

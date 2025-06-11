@@ -1,8 +1,9 @@
 @use "../../../../../../styles/mixins"as *;
 @use "../../../../../../styles/variables"as *;
 
+
 .chat-dialog {
-  width: 100%;
+  min-width: 320px;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -10,12 +11,16 @@
   box-shadow: 0 5px 15px $app-shadow-light;
   overflow: hidden;
 
+  @media (min-width: 1024px){
+  min-width: 600px;
+  }
+
   &__header {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1rem;
-    background: $app-purple-light;
+    background: url(../../../../../../assets/images/background1.png);
     color: $app-light;
 
     h3 {
@@ -28,18 +33,16 @@
       @include avatar(40px);
     }
 
-    .close-button {
+    .header-button {
       @include icon-normal($app-light, transparent);
-      box-shadow: none;
       width: 50px;
       height: 50px;
-    }
+      box-shadow: unset;
+      border: none;
 
-    .flag-button {
-      @include icon-normal($app-light, transparent);
-      box-shadow: none;
-      width: 50px;
-      height: 50px;
+      &:hover{
+        color: $app-purple;
+      }
     }
   }
 
@@ -92,16 +95,6 @@
       @include input-style;
       border: 1px solid $app-muted;
       border-radius: $radius-large;
-    }
-
-    button {
-      @include icon-normal($app-light, $app-primary);
-      width: 48px;
-      height: 48px;
-
-      mat-icon {
-        font-size: 24px;
-      }
     }
   }
 }

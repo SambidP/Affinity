@@ -12,6 +12,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { ChatDialogComponent } from './pages/chat/dialog/chatdialog/chatdialog.component';
 import { UserProfileComponent } from './pages/user-profile/user-profile.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
+import { ManageComponent } from './pages/manage/manage.component';
 
 @NgModule({
   declarations: [
@@ -21,6 +22,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
     ChatComponent,
     ChatDialogComponent,
     UserProfileComponent,
+    ManageComponent,
   ],
   imports: [
     MatIconModule,

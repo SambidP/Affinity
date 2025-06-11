@@ -5,12 +5,14 @@ import { MatchesComponent } from './pages/matches/matches.component';
 import { SettingsComponent } from './pages/settings/settings.component';
 import { UserProfileComponent } from './pages/user-profile/user-profile.component';
 import { ChatComponent } from './pages/chat/chat.component';
+import { ManageComponent } from './pages/manage/manage.component';
 
 const routes: Routes = [
   { path: 'suggestions', component: SuggestionsComponent },
   { path: 'matches', component: MatchesComponent },
   { path: 'settings', component: SettingsComponent },
   { path: 'chat', component: ChatComponent },
+  { path: 'manage', component: ManageComponent },
   { path: 'profile/:id', component: UserProfileComponent },
 ];
 
