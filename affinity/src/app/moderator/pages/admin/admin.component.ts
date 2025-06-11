@@ -1,20 +1,22 @@
 import { Component } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { User } from '../../../shared/models/user.model';
 import { AdminService } from '../../../shared/services/admin/admin.service';
-
+import { UserInfoDialogComponent } from './user-info-dialog/user-info-dialog/user-info-dialog.component';
 @Component({
   selector: 'app-admin',
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.scss',
 })
 export class AdminComponent {
-  constructor(private admin: AdminService) {}
+  constructor(private admin: AdminService, private dialog: MatDialog) {}
 
   users: User[] = [];
 
   ngOnInit(): void {
     this.admin.getFlaggedUsers().subscribe((res) => {
       this.users = res;
+      console.log(res);
     });
   }
 
@@ -24,7 +26,9 @@ export class AdminComponent {
     });
   }
 
-  viewUser() {
-    console.log('Viewing');
+  viewUser(user: User) {
+    this.dialog.open(UserInfoDialogComponent, {
+      data: { user },
+    });
   }
 }

@@ -22,14 +22,8 @@ const routes: Routes = [
   },
   {
     path: 'admin',
-    component: NavbarComponent,
-    children: [
-      {
-        path: '',
-        loadChildren: () =>
-          import('./moderator/moderator.module').then((m) => m.ModeratorModule),
-      },
-    ],
+    loadChildren: () =>
+      import('./moderator/moderator.module').then((m) => m.ModeratorModule),
   },
   {
     path: 'user',

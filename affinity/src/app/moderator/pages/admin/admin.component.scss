@@ -40,6 +40,7 @@
 
 .admin-card {
   @include user-card;
+  height: 400px;
 
   .flags {
     font-size: 0.75rem;
