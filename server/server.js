@@ -94,9 +94,13 @@ app.post("/api/register", upload.array("photos", 5), async (req, res) => {
   );
 
   // Generate JWT for newly registered user
-  const token = jwt.sign({ id: info.lastInsertRowid, email }, SECRET_KEY, {
-    expiresIn: "2h",
-  });
+  const token = jwt.sign(
+    { id: info.lastInsertRowid, email, role: "user" },
+    SECRET_KEY,
+    {
+      expiresIn: "1h",
+    }
+  );
 
   res.status(201).json({ token });
 });
@@ -113,9 +117,11 @@ app.post("/api/login", (req, res) => {
     }
 
     // Issue JWT
-    const token = jwt.sign({ id: user.id, email: user.email }, SECRET_KEY, {
-      expiresIn: "2h",
-    });
+    const token = jwt.sign(
+      { id: user.id, email: user.email, role: user.role },
+      SECRET_KEY,
+      { expiresIn: "1h" }
+    );
     res.json({ token });
   });
 });

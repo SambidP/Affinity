@@ -21,7 +21,8 @@ db.prepare(
     location TEXT,
     photos TEXT,
     role TEXT DEFAULT 'user',
-    isActive INTEGER DEFAULT 1
+    isActive INTEGER DEFAULT 1,
+    description TEXT
   )
 `
 ).run();
@@ -57,13 +58,13 @@ db.prepare(
 // ensure default admin user exists
 const admin = db
   .prepare("SELECT id FROM users WHERE email = ?")
-  .get("superuser@superuser.com");
+  .get("admin@admin.com");
 if (!admin) {
-  const hashed = bcrypt.hashSync("adminpassword", 10);
+  const hashed = bcrypt.hashSync("superpassword", 10);
   db.prepare(
     `
-    INSERT INTO users (name, email, password, age, gender, preference, hobbies, location, photos, role)
-    VALUES ('Admin', 'superuser@superuser.com', ?, 0, '', '', '[]', '', '[]', 'admin')
+    INSERT INTO users (name, email, password, age, gender, preference, hobbies, location, photos, role, description)
+    VALUES ('Admin', 'admin@admin.com', ?, 0, '', '', '[]', '', '[]', 'admin', '')
   `
   ).run(hashed);
   console.log("✅ Admin user created");
