@@ -5,9 +5,16 @@ import {
   transition,
   trigger,
 } from '@angular/animations';
-import { Component, Input, HostBinding } from '@angular/core';
+import {
+  Component,
+  Input,
+  HostBinding,
+  EventEmitter,
+  Output,
+} from '@angular/core';
 import { LOCATIONS } from '../../../shared/constants/locations.constants';
 import { BreakpointObserver } from '@angular/cdk/layout';
+import { FilterSettings } from '../../../shared/models/filter-settings.model';
 
 @Component({
   selector: 'app-settings',
@@ -38,6 +45,7 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 })
 export class SettingsComponent {
   @Input() isOpen = false;
+  @Output() filtersChange = new EventEmitter<FilterSettings>();
 
   @HostBinding('style.pointer-events')
   get pointerEvents() {
@@ -78,4 +86,13 @@ export class SettingsComponent {
   // current values:
   minAge = this.minLimit;
   maxAge = this.maxLimit;
+
+  applyFilters() {
+    const filters: FilterSettings = {
+      preference: this.preference,
+      matchHobbies: this.matchHobbies,
+      location: this.location,
+    };
+    this.filtersChange.emit(filters);
+  }
 }

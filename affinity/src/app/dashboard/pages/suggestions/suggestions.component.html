@@ -51,4 +51,7 @@
   </div>
 </div>
 
-<app-settings [isOpen]="showSettings"></app-settings>
+<app-settings
+  [isOpen]="showSettings"
+  (filtersChange)="onFiltersChange($event)"
+></app-settings>

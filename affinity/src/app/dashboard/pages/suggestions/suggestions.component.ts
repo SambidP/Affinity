@@ -4,6 +4,9 @@ import * as kf from './keyframes';
 import { UserService } from '../../../shared/services/user/user.service';
 import { LikedService } from '../../../shared/services/user/liked.service';
 import { AuthService } from '../../../shared/services/auth/auth.service';
+import { User } from '../../../shared/models/user.model';
+import { FilterSettings } from '../../../shared/models/filter-settings.model';
+import { forkJoin } from 'rxjs';
 
 interface Card {
   id: number;
@@ -31,6 +34,14 @@ interface Card {
 export class SuggestionsComponent {
   showSettings: boolean = true;
 
+  allUsers: User[] = [];
+  currentUser: User | null = null;
+  filters: FilterSettings = {
+    preference: 'women',
+    matchHobbies: false,
+    location: '',
+  };
+
   toggleSettings(): void {
     this.showSettings = !this.showSettings;
   }
@@ -48,15 +59,21 @@ export class SuggestionsComponent {
 
   ngOnInit() {
     this.currentUserId = this.authService.getUserId();
-    this.userService.getUsers().subscribe((users) => {
-      this.cards = users
-        .filter((u) => u.id !== this.currentUserId)
-        .map((u) => ({
-          id: u.id,
-          name: u.name,
-          location: u.location,
-          image: `http://localhost:3000${u.photos[0]}`,
-        }));
+    if (this.currentUserId === null) {
+      return;
+    }
+
+    forkJoin({
+      users: this.userService.getUsers(),
+      current: this.userService.getUserById(this.currentUserId),
+    }).subscribe(({ users, current }) => {
+      this.allUsers = users.filter((u) => u.id !== this.currentUserId);
+      this.currentUser = current;
+
+      this.filters.preference = current.preference as 'women' | 'men' | 'both';
+      this.filters.location = current.location;
+
+      this.applyFilters();
     });
   }
 
@@ -84,5 +101,41 @@ export class SuggestionsComponent {
       this.cards = [last, ...this.cards];
       setTimeout(() => (this.animationState = ''), 600);
     }
+  }
+
+  onFiltersChange(filters: FilterSettings): void {
+    this.filters = filters;
+    this.showSettings = false;
+    this.applyFilters();
+  }
+
+  applyFilters(): void {
+    if (!this.currentUser) {
+      return;
+    }
+
+    let filtered = [...this.allUsers];
+
+    if (this.filters.preference !== 'both') {
+      const gender = this.filters.preference === 'women' ? 'woman' : 'man';
+      filtered = filtered.filter((u) => u.gender === gender);
+    }
+
+    if (this.filters.location) {
+      filtered = filtered.filter((u) => u.location === this.filters.location);
+    }
+
+    if (this.filters.matchHobbies) {
+      filtered = filtered.filter((u) =>
+        u.hobbies.some((h) => this.currentUser!.hobbies.includes(h))
+      );
+    }
+
+    this.cards = filtered.map((u) => ({
+      id: u.id,
+      name: u.name,
+      location: u.location,
+      image: `http://localhost:3000${u.photos[0]}`,
+    }));
   }
 }
