@@ -52,11 +52,13 @@
             Don't have an account? <a routerLink="/auth/register">Sign up</a>
           </p>
         </div>
-        <button type="submit" routerLink="/user/dashboard/suggestions">
+        <button
+          type="submit"
+          routerLink="/user/dashboard/suggestions"
+          [disabled]="loginForm.invalid"
+        >
           Login
         </button>
-
-        <!-- [disabled]="loginForm.invalid" -->
       </form>
     </div>
     <div class="login__image"></div>

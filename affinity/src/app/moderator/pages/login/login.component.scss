@@ -4,9 +4,8 @@
 .login {
     @include flex-center;
     min-height: 100vh;
-    background-image: url("../../../../assets/images/background.png");
+    background-image: url("../../../../assets/images/background1.png");
     background-size: cover;
-    background-position: center 10%;
 
     &__title {
         color: $app-light;
@@ -47,7 +46,7 @@
         border-radius: $radius-medium;
         overflow: hidden;
         @include box-shadow($app-purple-light);
-        background: $app-purple-light;
+        background-color: rgba($app-purple-light, 0.8);
         padding: min(2em, 8%);
     }
 
@@ -63,13 +62,24 @@
             flex-direction: column;
             gap: 0.5rem;
             width: max(20vw, 90%);
+            position: relative;
+
+            .password-toggle {
+                mat-icon {
+
+                    &:hover {
+                        transition: 0.3s ease;
+                        transform: translateY(-2px);
+                    }
+                }
+            }
         }
 
         form {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1.5rem;
+            gap: 2rem;
 
             label {
                 @include form-label;
@@ -86,6 +96,7 @@
 
             button {
                 @include button-style;
+                margin-top: 2rem;
             }
         }
     }
@@ -107,6 +118,7 @@
 
 @media (min-width: 1024px) {
     .login__contents {
+        height: 500px;
         width: max(900px, 65vw);
         display: flex;
         flex-direction: row;
@@ -118,13 +130,10 @@
     }
 
     .login__image {
-        background-color: $app-purple-dark;
-        width: 80%;
-
-        img {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
+        width: 50%;
+        background: url('../../../../assets/images/adminpage.png');
+        background-size: cover;
+        background-position: center 30%;
+        border-radius: $radius-medium;
     }
 }
