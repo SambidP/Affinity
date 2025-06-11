@@ -1,6 +1,9 @@
+// edit-dialog.component.ts
 import { Component, Inject } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, FormArray } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { LOCATIONS } from '../../../../../shared/constants/locations.constants';
+import { INTERESTS } from '../../../../../shared/constants/interests.constants';
 import { User } from '../../../../../shared/models/user.model';
 
 @Component({
@@ -10,6 +13,8 @@ import { User } from '../../../../../shared/models/user.model';
 })
 export class EditDialogComponent {
   form: FormGroup;
+  locations = LOCATIONS;
+  hobbiesList = INTERESTS;
 
   constructor(
     private fb: FormBuilder,
@@ -18,25 +23,34 @@ export class EditDialogComponent {
   ) {
     this.form = this.fb.group({
       name: [data.name, Validators.required],
-      age: [data.age, Validators.required],
       location: [data.location],
-      hobbies: [data.hobbies.join(', ')],
+      hobbies: this.buildHobbiesArray(data.hobbies),
       description: [data.description],
     });
   }
 
+  private buildHobbiesArray(userHobbies: string[]): FormArray {
+    return this.fb.array(
+      this.hobbiesList.map((h) => this.fb.control(userHobbies.includes(h)))
+    );
+  }
+
   save(): void {
-    if (this.form.invalid) {
-      return;
-    }
-    const value = this.form.value;
+    if (this.form.invalid) return;
+
+    const { name, location, description, hobbies } = this.form.value;
+    const selectedHobbies = (hobbies as boolean[])
+      .map((checked, i) => (checked ? this.hobbiesList[i] : null))
+      .filter((h) => h) as string[];
+
     const updated: Partial<User> = {
       id: this.data.id,
-      ...value,
-      hobbies: value.hobbies
-        ? value.hobbies.split(',').map((h: string) => h.trim())
-        : [],
+      name,
+      location,
+      hobbies: selectedHobbies,
+      description,
     };
+
     this.dialogRef.close(updated);
   }
 

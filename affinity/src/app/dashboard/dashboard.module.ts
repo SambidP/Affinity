@@ -17,6 +17,8 @@ import { UserProfileComponent } from './pages/user-profile/user-profile.componen
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { ManageComponent } from './pages/manage/manage.component';
 import { EditDialogComponent } from './pages/manage/edit-dialog/edit-dialog/edit-dialog.component';
+import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @NgModule({
   declarations: [
@@ -41,6 +43,8 @@ import { EditDialogComponent } from './pages/manage/edit-dialog/edit-dialog/edit
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
+    MatSelectModule,
+    MatCheckboxModule,
   ],
   exports: [ChatComponent, UserProfileComponent, SettingsComponent],
 })

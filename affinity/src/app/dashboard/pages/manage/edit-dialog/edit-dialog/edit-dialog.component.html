@@ -1,26 +1,39 @@
+<!-- edit-dialog.component.html -->
 <h2 mat-dialog-title>Edit Profile</h2>
+
 <mat-dialog-content [formGroup]="form" class="dialog-content">
   <mat-form-field appearance="fill">
     <mat-label>Name</mat-label>
     <input matInput formControlName="name" />
   </mat-form-field>
-  <mat-form-field appearance="fill">
-    <mat-label>Age</mat-label>
-    <input matInput type="number" formControlName="age" />
-  </mat-form-field>
+
   <mat-form-field appearance="fill">
     <mat-label>Location</mat-label>
-    <input matInput formControlName="location" />
+    <mat-select formControlName="location">
+      <mat-option *ngFor="let loc of locations" [value]="loc">
+        {{ loc }}
+      </mat-option>
+    </mat-select>
   </mat-form-field>
-  <mat-form-field appearance="fill">
-    <mat-label>Hobbies (comma separated)</mat-label>
-    <input matInput formControlName="hobbies" />
-  </mat-form-field>
+
+  <div formArrayName="hobbies" class="hobbies-group">
+    <label class="mat-body-1">Hobbies</label>
+    <div
+      class="hobby-checkbox"
+      *ngFor="let hobby of hobbiesList; let i = index"
+    >
+      <mat-checkbox [formControlName]="i">
+        {{ hobby }}
+      </mat-checkbox>
+    </div>
+  </div>
+
   <mat-form-field appearance="fill">
     <mat-label>Description</mat-label>
     <textarea matInput formControlName="description" rows="3"></textarea>
   </mat-form-field>
 </mat-dialog-content>
+
 <mat-dialog-actions align="end">
   <button mat-button (click)="cancel()">Cancel</button>
   <button mat-flat-button color="primary" (click)="save()">Save</button>

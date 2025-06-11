@@ -51,7 +51,6 @@ export class SettingsComponent {
   get pointerEvents() {
     return this.isOpen ? 'auto' : 'none';
   }
-  age = 18;
   isMobile = false;
   openTransform = 'translateY(0%)';
   closedTransform = 'translateY(100%)';
@@ -80,14 +79,6 @@ export class SettingsComponent {
       this.closedTransform = 'translateX(-100%)';
     }
   }
-
-  // double‐slider bounds:
-  minLimit = 18;
-  maxLimit = 60;
-
-  // current values:
-  minAge = this.minLimit;
-  maxAge = this.maxLimit;
 
   applyFilters() {
     const filters: FilterSettings = {
