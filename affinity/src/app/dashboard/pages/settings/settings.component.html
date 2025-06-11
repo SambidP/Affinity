@@ -8,7 +8,7 @@
   <div class="settings__container">
     <div class="settings__header">
       <h2>Filters</h2>
-      <a>Clear</a>
+      <a (click)="clearFilters()">Clear</a>
     </div>
 
     <div class="settings__filters">
@@ -16,20 +16,20 @@
         <label>Interested in</label>
         <div class="section-buttons">
           <button
-            [class.active]="preference === 'women'"
-            (click)="preference = 'women'"
+            [class.active]="preferenceSelected && preference === 'women'"
+            (click)="setPreference('women')"
           >
             Women
           </button>
           <button
-            [class.active]="preference === 'men'"
-            (click)="preference = 'men'"
+            [class.active]="preferenceSelected && preference === 'men'"
+            (click)="setPreference('men')"
           >
             Men
           </button>
           <button
-            [class.active]="preference === 'both'"
-            (click)="preference = 'both'"
+            [class.active]="preferenceSelected && preference === 'both'"
+            (click)="setPreference('both')"
           >
             Both
           </button>
@@ -39,6 +39,9 @@
       <div class="section">
         <label>Location</label>
         <select [(ngModel)]="location">
+          <option [ngValue]="''" disabled>
+            Choose your preferred location
+          </option>
           <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
         </select>
       </div>
@@ -47,14 +50,14 @@
         <label>Matching Hobbies?</label>
         <div class="section-buttons">
           <button
-            [class.active]="matchHobbies === true"
-            (click)="matchHobbies = true"
+            [class.active]="matchHobbiesSelected && matchHobbies === true"
+            (click)="setMatchHobbies(true)"
           >
             Yes
           </button>
           <button
-            [class.active]="matchHobbies === false"
-            (click)="matchHobbies = false"
+            [class.active]="matchHobbiesSelected && matchHobbies === false"
+            (click)="setMatchHobbies(false)"
           >
             No
           </button>

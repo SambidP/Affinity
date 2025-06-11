@@ -74,20 +74,26 @@
     }
   }
 
-  &__location {
+  &__info-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  &__location,
+  &__gender {
     display: flex;
     align-items: center;
     gap: 0.25rem;
     font-size: 0.9rem;
     color: $app-muted;
-    margin-bottom: 1rem;
   }
 
   &__section {
     margin-bottom: 1rem;
 
     h3 {
-      margin: 0 0 0.5rem;
       font-size: 1rem;
       font-weight: 500;
     }

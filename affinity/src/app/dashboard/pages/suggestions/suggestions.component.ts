@@ -13,6 +13,7 @@ interface Card {
   name: string;
   location: string;
   image: string;
+  gender: string;
 }
 
 @Component({
@@ -32,12 +33,12 @@ interface Card {
   ],
 })
 export class SuggestionsComponent {
-  showSettings: boolean = true;
+  showSettings: boolean = false;
 
   allUsers: User[] = [];
   currentUser: User | null = null;
   filters: FilterSettings = {
-    preference: 'women',
+    preference: 'both',
     matchHobbies: false,
     location: '',
   };
@@ -69,9 +70,6 @@ export class SuggestionsComponent {
     }).subscribe(({ users, current }) => {
       this.allUsers = users.filter((u) => u.id !== this.currentUserId);
       this.currentUser = current;
-
-      this.filters.preference = current.preference as 'women' | 'men' | 'both';
-      this.filters.location = current.location;
 
       this.applyFilters();
     });
@@ -136,6 +134,7 @@ export class SuggestionsComponent {
       name: u.name,
       location: u.location,
       image: `http://localhost:3000${u.photos[0]}`,
+      gender: u.gender,
     }));
   }
 }

@@ -26,6 +26,11 @@
           <div class="card__text">
             <h3>{{ card.name }}</h3>
             <p>{{ card.location }}</p>
+            <mat-icon
+              [ngClass]="card.gender === 'man' ? 'icon-male' : 'icon-female'"
+            >
+              {{ card.gender === "man" ? "male" : "female" }}
+            </mat-icon>
           </div>
         </div>
       </div>

@@ -57,10 +57,12 @@ export class SettingsComponent {
   closedTransform = 'translateY(100%)';
 
   locations = LOCATIONS;
-  location = LOCATIONS[0];
+  location = '';
 
-  preference: 'women' | 'men' | 'both' = 'women';
-  matchHobbies: boolean = true;
+  preference: 'women' | 'men' | 'both' = 'both';
+  preferenceSelected = false;
+  matchHobbies: boolean = false;
+  matchHobbiesSelected = false;
 
   constructor(private breakpoint: BreakpointObserver) {
     this.breakpoint.observe(['(max-width: 1000px)']).subscribe((res) => {
@@ -88,6 +90,30 @@ export class SettingsComponent {
   maxAge = this.maxLimit;
 
   applyFilters() {
+    const filters: FilterSettings = {
+      preference: this.preference,
+      matchHobbies: this.matchHobbies,
+      location: this.location,
+    };
+    this.filtersChange.emit(filters);
+  }
+
+  setPreference(pref: 'women' | 'men' | 'both'): void {
+    this.preference = pref;
+    this.preferenceSelected = true;
+  }
+
+  setMatchHobbies(value: boolean): void {
+    this.matchHobbies = value;
+    this.matchHobbiesSelected = true;
+  }
+
+  clearFilters() {
+    this.preference = 'both';
+    this.preferenceSelected = false;
+    this.location = '';
+    this.matchHobbies = false;
+    this.matchHobbiesSelected = false;
     const filters: FilterSettings = {
       preference: this.preference,
       matchHobbies: this.matchHobbies,

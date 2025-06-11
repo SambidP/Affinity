@@ -11,9 +11,18 @@
       <h2 class="profile__name">{{ user.name }}, {{ user.age }}</h2>
     </div>
 
-    <div class="profile__location">
-      <mat-icon>place</mat-icon>
-      <span>{{ user.location }}</span>
+    <div class="profile__info-row">
+      <div class="profile__location">
+        <mat-icon>place</mat-icon>
+        <span>{{ user.location }}</span>
+        <div
+          class="profile__gender"
+          *ngIf="user.gender === 'man' || user.gender === 'woman'"
+        >
+          <mat-icon>{{ user.gender === "man" ? "male" : "female" }}</mat-icon>
+          <span>{{ user.gender === "man" ? "Male" : "Female" }}</span>
+        </div>
+      </div>
     </div>
 
     <div class="profile__section profile__about">
