@@ -1,0 +1,48 @@
+<div class="login">
+  <div class="login__contents">
+    <div class="login__form">
+      <div class="login__logo">
+        <img src="../../../../assets/images/logosmal.png" alt="" />
+      </div>
+      <h2 class="login__title">Admin Login</h2>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="login__form-input">
+          <label for="email">Email</label>
+          <input type="email" id="email" formControlName="email" />
+          <div
+            *ngIf="
+              loginForm.get('email')?.invalid && loginForm.get('email')?.touched
+            "
+          >
+            <small *ngIf="loginForm.get('email')?.errors?.['required']"
+              >Email is required</small
+            >
+            <small *ngIf="loginForm.get('email')?.errors?.['email']"
+              >Please enter a valid email</small
+            >
+          </div>
+        </div>
+
+        <div class="login__form-input">
+          <label for="password">Password</label>
+          <input type="password" id="password" formControlName="password" />
+          <div
+            *ngIf="
+              loginForm.get('password')?.invalid &&
+              loginForm.get('password')?.touched
+            "
+          >
+            <small *ngIf="loginForm.get('password')?.errors?.['required']"
+              >Password is required</small
+            >
+            <small *ngIf="loginForm.get('password')?.errors?.['minlength']"
+              >Password must be at least 4 characters</small
+            >
+          </div>
+        </div>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+    <div class="login__image"></div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<div class="info-dialog">
+  <h2>{{ data.user.name }}, {{ data.user.age }}</h2>
+  <p class="location"><mat-icon>place</mat-icon>{{ data.user.location }}</p>
+  <p class="flags">Flags: {{ data.user.flags }}</p>
+  <p class="description">{{ data.user.description }}</p>
+  <div class="actions">
+    <button mat-button (click)="close()">Close</button>
+  </div>
+</div>

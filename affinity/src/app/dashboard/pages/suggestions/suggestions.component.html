@@ -1,0 +1,71 @@
+<div class="container">
+  <div class="suggestions__container">
+    <div class="suggestions">
+      <div class="suggestions__header">
+        <a class="card__icon-top" (click)="goBack()">
+          <mat-icon>chevron_left</mat-icon>
+        </a>
+        <div class="suggestions__header-text">
+          <h2>Discover</h2>
+        </div>
+        <a class="card__icon-top" (click)="toggleSettings()">
+          <mat-icon>tune</mat-icon>
+        </a>
+      </div>
+      <ng-container *ngIf="cards.length > 0; else noCardsTemplate">
+        <div class="card-stack">
+          <div
+            class="card"
+            *ngFor="let card of cards; let i = index"
+            [@cardAnimator]="i === 0 ? animationState : ''"
+            (swipeleft)="i === 0 && startAnimation('slideOutLeft')"
+            (swiperight)="i === 0 && startAnimation('slideOutRight', true)"
+            (swipeup)="i === 0 && startAnimation('slideOutUp')"
+            [style.zIndex]="cards.length - i"
+          >
+            <img [src]="card.image" alt="card image" />
+            <div class="card__text">
+              <h3>{{ card.name }}</h3>
+              <p>{{ card.location }}</p>
+              <mat-icon
+                [ngClass]="card.gender === 'man' ? 'icon-male' : 'icon-female'"
+              >
+                {{ card.gender === "man" ? "male" : "female" }}
+              </mat-icon>
+            </div>
+          </div>
+        </div>
+
+        <div class="card__icons">
+          <a
+            class="card__icon-bottom"
+            (click)="startAnimation('slideOutLeft', false)"
+          >
+            <mat-icon>close</mat-icon>
+          </a>
+          <a
+            class="card__icon-bottom"
+            (click)="startAnimation('slideOutRight', true)"
+          >
+            <mat-icon>favorite</mat-icon>
+          </a>
+        </div>
+      </ng-container>
+
+      <!-- FALLBACK WHEN NO CARDS -->
+      <ng-template #noCardsTemplate>
+        <div class="no-cards-message">
+          No matches found—but new people join all the time!
+        </div>
+      </ng-template>
+    </div>
+  </div>
+  <div class="chat__container">
+    <app-chat></app-chat>
+  </div>
+</div>
+
+<app-settings
+  [isOpen]="showSettings"
+  (filtersChange)="onFiltersChange($event)"
+></app-settings>

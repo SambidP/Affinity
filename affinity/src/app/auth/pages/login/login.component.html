@@ -1,0 +1,66 @@
+<!-- login.component.html -->
+<div class="login">
+  <div class="login__contents">
+    <div class="login__form">
+      <div class="login__logo">
+        <img src="../../../../assets/images/logosmal.png" alt="" />
+      </div>
+      <h2 class="login__title">Login</h2>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="login__form-input">
+          <label for="email">Email</label>
+          <input type="email" id="email" formControlName="email" />
+          <small class="error-message">
+            {{
+        loginForm.get('email')?.errors?.['required'] && loginForm.get('email')?.touched
+          ? 'Email is required'
+          : loginForm.get('email')?.errors?.['email'] && loginForm.get('email')?.touched
+            ? 'Please enter a valid email'
+            : '\u00A0'
+            }}
+          </small>
+        </div>
+
+        <div class="login__form-input">
+          <label for="password">Password</label>
+          <input
+            [type]="hidePassword ? 'password' : 'text'"
+            id="password"
+            formControlName="password"
+          />
+          <a
+            class="password-toggle"
+            mat-icon-button
+            (click)="togglePasswordVisibility()"
+          >
+            <mat-icon>
+              {{ hidePassword ? "visibility" : "visibility_off" }}
+            </mat-icon>
+          </a>
+          <small class="error-message">
+            {{
+        loginForm.get('password')?.errors?.['required'] && loginForm.get('password')?.touched
+          ? 'Password is required'
+          : loginForm.get('password')?.errors?.['minlength'] && loginForm.get('password')?.touched
+            ? 'Password must be at least 4 characters'
+            : '\u00A0'
+            }}
+          </small>
+        </div>
+        <div class="login__footer">
+          <p>
+            Don't have an account? <a routerLink="/auth/register">Sign up</a>
+          </p>
+        </div>
+        <button
+          type="submit"
+          routerLink="/user/dashboard/suggestions"
+          [disabled]="loginForm.invalid"
+        >
+          Login
+        </button>
+      </form>
+    </div>
+    <div class="login__image"></div>
+  </div>
+</div>

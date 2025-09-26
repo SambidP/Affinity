@@ -1,0 +1,40 @@
+@use "../../../../styles/variables"as *;
+
+.navbar {
+    align-items: center;
+    background-color: $app-purple-light;
+    display: flex;
+    height: 64px;
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        height: 100%;
+
+        img {
+            display: block;
+            height: auto;
+            width: 100px;
+        }
+    }
+
+    &__spacer {
+        flex: 1 1 auto;
+    }
+
+    &__links {
+        display: flex;
+        gap: calc(10px + 1rem);
+
+        &-button{
+            transition: 0.3s ease;
+        }
+        &-button:hover{
+            background-color: $app-highlight;
+            transform: translateY(-3px);
+            mat-icon{
+                color: $app-purple;
+            }
+        }
+    }
+}

@@ -1,0 +1,95 @@
+@use "../../../../styles/variables"as *;
+
+.app__sidenav-container {
+  height: 100vh;
+}
+
+.app__sidenav {
+  border: none;
+  background-color: $app-purple-light;
+  padding: 10px;
+  width: 250px;
+  height: 100%;
+}
+
+.app__sidenav-header {
+  background-color: transparent;
+  margin-bottom: 1.5rem;
+  img {
+    height: 150px;
+  }
+}
+
+.app__nav-list {
+  height: 85%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 6px;
+
+  a:last-child {
+    margin-top: auto;
+  }
+}
+
+.app__nav-item--active {
+  mat-icon,
+  span {
+    color: $app-yellow;
+  }
+}
+
+.app__nav-icon {
+  color: $app-light;
+  font-size: 1.5rem;
+  margin-right: 1rem;
+  vertical-align: middle;
+}
+
+.app__nav-label {
+  color: $app-light;
+  font-size: 16px;
+}
+
+.app__navbar-content {
+  align-items: center;
+  background-color: $app-light;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-image: url(../../../../assets/images/background2.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.app__content {
+  display: flex;
+  justify-content: center;
+  color: $app-dark;
+  height: 100%;
+  width: 100%;
+}
+
+.app__bottom-nav {
+  position: fixed;
+  bottom: 0;
+  gap: 10vw;
+  width: 100%;
+  height: 60px;
+  background-color: $app-purple-light;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 1000;
+
+  a {
+    color: $app-light;
+    font-size: 24px;
+
+    &.app__bottom-nav--active mat-icon {
+      transition: color 0.3s ease;
+      color: $app-yellow;
+    }
+  }
+}

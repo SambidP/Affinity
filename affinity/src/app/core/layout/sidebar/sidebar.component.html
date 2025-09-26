@@ -1,0 +1,83 @@
+<mat-sidenav-container class="app__sidenav-container">
+  <mat-sidenav
+    class="app__sidenav"
+    [mode]="isMobile ? 'over' : 'side'"
+    [opened]="!isMobile"
+    [disableClose]="!isMobile"
+  >
+    <mat-toolbar class="app__sidenav-header">
+      <img src="../../../../assets/images/logo.png" alt="" />
+    </mat-toolbar>
+
+    <mat-nav-list class="app__nav-list">
+      <a
+        mat-list-item
+        routerLink="/user/dashboard/matches"
+        routerLinkActive="app__nav-item--active"
+        class="app__nav-item"
+      >
+        <mat-icon class="app__nav-icon">whatshot</mat-icon>
+        <span class="app__nav-label">Matches</span>
+      </a>
+      <a
+        mat-list-item
+        routerLink="/user/dashboard/suggestions"
+        routerLinkActive="app__nav-item--active"
+        class="app__nav-item"
+      >
+        <mat-icon class="app__nav-icon">favorite</mat-icon>
+        <span class="app__nav-label">Suggestions</span>
+      </a>
+
+      <a
+        mat-list-item
+        routerLink="/user/dashboard/manage"
+        routerLinkActive="app__nav-item--active"
+        class="app__nav-item"
+      >
+        <mat-icon class="app__nav-icon">manage_accounts</mat-icon>
+        <span class="app__nav-label">Profile</span>
+      </a>
+
+      <a mat-list-item class="app__nav-item" (click)="logout()">
+        <mat-icon class="app__nav-icon">logout</mat-icon>
+        <span class="app__nav-label">Logout</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="app__navbar-content">
+    <div class="app__content">
+      <router-outlet></router-outlet>
+    </div>
+
+    <!-- Bottom Navigation (mobile only) -->
+    <nav class="app__bottom-nav" *ngIf="isMobile">
+      <a
+        routerLink="dashboard/matches"
+        routerLinkActive="app__bottom-nav--active"
+        title="matches"
+        ><mat-icon>whatshot</mat-icon></a
+      >
+      <a
+        routerLink="/user/dashboard/suggestions"
+        routerLinkActive="app__bottom-nav--active"
+        title="suggestions"
+        ><mat-icon>favorite</mat-icon></a
+      >
+      <a
+        routerLink="/user/dashboard/manage"
+        routerLinkActive="app__bottom-nav--active"
+        title="profile"
+        ><mat-icon>manage_accounts</mat-icon></a
+      >
+      <a 
+        routerLink="/user/dashboard/chat" 
+        routerLinkActive="app__bottom-nav--active"
+        title="chat"
+        ><mat-icon>chat</mat-icon></a
+      >
+      <a (click)="logout()"><mat-icon>logout</mat-icon></a>
+    </nav>
+  </mat-sidenav-content>
+</mat-sidenav-container>

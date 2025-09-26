@@ -1,0 +1,70 @@
+<div
+  [@slideInOut]="{
+    value: isOpen ? 'open' : 'closed',
+    params: { openTransform: openTransform, closedTransform: closedTransform }
+  }"
+  class="settings-container"
+>
+  <div class="settings__container">
+    <div class="settings__header">
+      <h2>Filters</h2>
+      <a (click)="clearFilters()">Clear</a>
+    </div>
+
+    <div class="settings__filters">
+      <div class="section">
+        <label>Interested in</label>
+        <div class="section-buttons">
+          <button
+            [class.active]="preferenceSelected && preference === 'women'"
+            (click)="setPreference('women')"
+          >
+            Women
+          </button>
+          <button
+            [class.active]="preferenceSelected && preference === 'men'"
+            (click)="setPreference('men')"
+          >
+            Men
+          </button>
+          <button
+            [class.active]="preferenceSelected && preference === 'both'"
+            (click)="setPreference('both')"
+          >
+            Both
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <label>Location</label>
+        <select [(ngModel)]="location">
+          <option [ngValue]="''" disabled>
+            Choose your preferred location
+          </option>
+          <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+        </select>
+      </div>
+
+      <div class="section">
+        <label>Matching Hobbies?</label>
+        <div class="section-buttons">
+          <button
+            [class.active]="matchHobbiesSelected && matchHobbies === true"
+            (click)="setMatchHobbies(true)"
+          >
+            Yes
+          </button>
+          <button
+            [class.active]="matchHobbiesSelected && matchHobbies === false"
+            (click)="setMatchHobbies(false)"
+          >
+            No
+          </button>
+        </div>
+      </div>
+
+      <button class="continue-btn" (click)="applyFilters()">Continue</button>
+    </div>
+  </div>
+</div>

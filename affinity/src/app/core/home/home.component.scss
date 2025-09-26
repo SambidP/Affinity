@@ -1,0 +1,209 @@
+@use "../../../styles/variables"as *;
+@use "../../../styles/mixins"as *;
+
+
+:host {
+    font-family: "Roboto", sans-serif;
+}
+
+.hero {
+    background-image: url(../../../assets/images/background-mobile.png);
+    background-position: center;
+    background-size: cover;
+    box-shadow: 0 8px 28px $app-shadow-light;
+    height: 100vh;
+    position: relative;
+
+    &__content {
+        height: 100%;
+        padding: 2.2rem 1rem 0 1rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    &__title {
+        text-align: center;
+
+        h2 {
+            color: $app-success;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .hero__highlight {
+            color: $app-purple-dark;
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+    }
+
+    &__elements {
+        height: 50vh;
+        position: relative;
+    }
+
+    &__card {
+        align-items: center;
+        background: $app-card-bg;
+        border-radius: $radius-medium;
+        box-shadow: 0 8px 28px $app-shadow-dark;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        justify-content: center;
+        padding: 1rem;
+        padding: 1vw;
+        position: absolute;
+        top: 5vh;
+        z-index: 2;
+
+        &-avatar {
+            @include avatar(calc(50px + 1.5vw));
+        }
+
+        &-details {
+            display: flex;
+            flex-direction: column;
+            font-size: clamp(0.6rem, 2vw, 1.2rem);
+            gap: calc(5px + 0.5vw);
+            text-align: center;
+        }
+
+        &-distance,
+        &-location {
+            color: $app-secondary;
+        }
+
+        &-name--highlight {
+            color: $app-primary;
+            font-weight: 700;
+        }
+    }
+
+    &__emoji {
+        position: absolute;
+        right: 1vw;
+        top: 0;
+        transform: rotate(-10deg);
+        width: 15vw;
+    }
+
+    &__preview-card {
+        align-items: center;
+        background: $app-card-bg;
+        border-radius: 1.2rem;
+        bottom: 20vh;
+        box-shadow: 0 8px 28px $app-shadow-dark;
+        display: flex;
+        padding: 10px 1rem;
+        position: absolute;
+        right: calc(10px - 1.5vw);
+        width: calc(150px + 5vw);
+        z-index: 2;
+
+        .hero__preview-avatar {
+            @include avatar(calc(50px + 1.5vw));
+            margin-right: calc(5px + 1rem);
+        }
+
+        .hero__preview-info {
+            display: flex;
+            flex-direction: column;
+            gap: calc(5px + 0.5vw);
+        }
+
+        .hero__preview-name {
+            background: $app-muted;
+            border-radius: 4px;
+            height: 10px;
+            width: calc(80px + 1.4rem);
+        }
+
+        .hero__preview-desc {
+            background: $app-muted;
+            border-radius: 1vw;
+            height: 0.8vh;
+            width: calc(40px + 2rem);
+        }
+    }
+
+    &__girl {
+        bottom: 0;
+        left: 50%;
+        position: absolute;
+        transform: translateX(-50%);
+
+        img {
+            width: calc(400px + 10vw);
+        }
+    }
+}
+
+// Media Queries 
+@media (min-width: 768px) {
+    .navbar__links {
+        display: flex;
+    }
+
+    .hero {
+        background-position: 50% 80%;
+    }
+
+    .hero__card {
+        left: 10vw;
+    }
+
+    .hero__preview-card {
+        bottom: 10vw;
+    }
+
+    .hero__emoji {
+        right: 2vw;
+        width: 100px;
+    }
+}
+
+@media (min-width: 1024px) {
+
+    .hero {
+        background-position: 50% 20%;
+        background-image: url(../../../assets/images/background-large.png);
+        width: 100%;
+    }
+
+    .hero__content {
+        padding: 2.2rem 4rem 0 4rem;
+    }
+
+    .hero__elements {
+        position: relative;
+    }
+
+    .hero__card {
+        height: 200px;
+        left: 10vw;
+        position: absolute;
+        width: calc(120px + 2vw);
+    }
+
+    .hero__preview-card {
+        bottom: 10vh;
+        position: absolute;
+        right: -2vw;
+        width: 20vw;
+    }
+
+    .hero__emoji {
+        position: absolute;
+        right: 2vw;
+        top: 0;
+    }
+
+    .hero__girl {
+        img {
+            width: 600px;
+        }
+    }
+}

@@ -1,0 +1,16 @@
+export const INTERESTS: string[] = [
+  'Photography',
+  'Reading',
+  'Writing',
+  'Yoga',
+  'Cooking',
+  'Fitness',
+  'Hiking',
+  'Swimming',
+  'Art',
+  'Traveling',
+  'Shopping',
+  'Music',
+  'Gaming',
+  'Volunteering',
+];

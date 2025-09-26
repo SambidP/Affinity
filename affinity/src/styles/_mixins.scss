@@ -1,0 +1,177 @@
+@use "./variables"as *;
+
+//mixins for authentication
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin form-label {
+  font-weight: 600;
+  color: $app-light;
+  text-shadow: 2px 4px 4px $app-purple-dark;
+}
+
+@mixin input-style {
+  border-radius: 8px;
+  padding: 0.6rem;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+  color: $app-dark;
+
+  &:focus {
+    border-color: $app-primary;
+    outline: none;
+  }
+}
+
+@mixin button-style {
+  background-color: $app-primary;
+  color: $app-light;
+  padding: 0.75rem;
+  border: none;
+  font-size: 1rem;
+  width: 90%;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  border-radius: 8px;
+
+  &:hover {
+    background-color: darken($app-primary, 5%);
+    transform: translateY(-5px);
+  }
+}
+
+@mixin link-hover {
+  color: $app-primary;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    color: lighten($app-primary, 15%);
+  }
+}
+
+@mixin box-shadow($color) {
+  box-shadow: 5px 5px 15px $color;
+}
+
+//suggestion page
+
+@mixin icon-normal($color, $background) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  background-color: $background;
+  color: $color;
+  box-shadow: 0px 5px 15px $app-shadow-light;
+  cursor: pointer;
+  transition: transform ease 0.3s;
+
+  &:hover {
+    transform: translateY(-5px)
+  }
+
+  mat-icon {
+    height: 40px;
+    width: 40px;
+    font-size: 40px;
+  }
+}
+
+@mixin icon-top {
+  border-radius: 16px;
+  width: 60px;
+  height: 60px;
+}
+
+//for matches and admin dashboard
+@mixin user-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+
+    background-color: $app-glass;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  &__info {
+    text-align: center;
+    padding: 0.5rem 0 0 0.5rem;
+
+    h4 {
+      color: $app-light;
+      font-weight: 500;
+      margin: 0;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    padding-bottom: 0.5rem;
+    width: 100%;
+    justify-content: space-around;
+
+    mat-icon {
+      color: $app-highlight;
+      height: 30px;
+      width: 30px;
+      font-size: 30px;
+      transition: color 0.3s ease, transform 0.3s ease;
+
+      &:hover {
+        color: $app-yellow;
+        transform: scale(1.2);
+      }
+    }
+  }
+
+  transition: transform ease 0.3s;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+@mixin card-divider {
+  background-color: $app-background;
+  height: 1px;
+  margin-top: max(20px, 2vw);
+}
+
+
+@mixin avatar($size) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@mixin circle-button($size) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,20 @@
+      @use '../../../../styles/variables' as *;
+      
+      :host {
+        display: block;
+        text-align: center;
+        background-color: $app-purple;
+        color: $app-light;
+      }
+      h2 {
+        margin-bottom: 1.5rem;
+      }
+      mat-dialog-content {
+        margin: 1.5rem 0;
+      }
+      mat-dialog-actions {
+        margin-top: 1.5rem;
+      }
+      button {
+        min-width: 80px;
+      }

@@ -1,0 +1,293 @@
+<div class="register">
+  <div class="register__contents">
+    <div class="register__form">
+      <div class="register__logo">
+        <img src="../../../../assets/images/logosmal.png" alt="" />
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <!-- REGISTER - STEP 1 -->
+        <div class="form__step" *ngIf="step === 1">
+          <h2 class="register__title">Sign Up</h2>
+          <div class="register__form-input">
+            <label for="email">Name</label>
+            <input type="text" id="name" formControlName="name" />
+            <div
+              *ngIf="
+                registerForm.get('name')?.invalid &&
+                registerForm.get('name')?.touched
+              "
+            >
+              <small *ngIf="registerForm.get('name')?.errors?.['required']"
+                >Name is required</small
+              >
+            </div>
+          </div>
+          <div class="register__form-input">
+            <label for="email">Email</label>
+            <input type="email" id="email" formControlName="email" />
+            <div
+              *ngIf="
+                registerForm.get('email')?.invalid &&
+                registerForm.get('email')?.touched
+              "
+            >
+              <small *ngIf="registerForm.get('email')?.errors?.['required']"
+                >Email is required</small
+              >
+              <small *ngIf="registerForm.get('email')?.errors?.['email']"
+                >Please enter a valid email</small
+              >
+            </div>
+          </div>
+
+          <div class="register__form-input">
+            <label for="password">Password</label>
+            <input type="password" id="password" formControlName="password" />
+            <div
+              *ngIf="
+                registerForm.get('password')?.invalid &&
+                registerForm.get('password')?.touched
+              "
+            >
+              <small *ngIf="registerForm.get('password')?.errors?.['required']"
+                >Password is required</small
+              >
+              <small
+                *ngIf="registerForm.get('password')?.errors?.['minlength']"
+              >
+                Password must be at least 6 characters
+              </small>
+            </div>
+          </div>
+          <div class="register__footer">
+            <p>
+              Already have an account? <a routerLink="/auth/login">Log in</a>
+            </p>
+          </div>
+          <button
+            (click)="nextStep()"
+            [disabled]="
+              registerForm.get('name')?.invalid ||
+              registerForm.get('email')?.invalid ||
+              registerForm.get('password')?.invalid
+            "
+          >
+            Sign up
+          </button>
+        </div>
+
+        <!-- GENDER - STEP 2 -->
+        <div class="form__step" *ngIf="step === 2">
+          <h2 class="register__title">I am a</h2>
+
+          <div class="select-options">
+            <div
+              class="select-option"
+              [class.selected]="selectedGender === 'woman'"
+              (click)="selectedGender = 'woman'"
+            >
+              Woman
+              <span *ngIf="selectedGender === 'woman'">&#10003;</span>
+            </div>
+            <div
+              class="select-option"
+              [class.selected]="selectedGender === 'man'"
+              (click)="selectedGender = 'man'"
+            >
+              Man
+              <span *ngIf="selectedGender === 'man'">&#10003;</span>
+            </div>
+            <div
+              class="select-option"
+              [class.selected]="selectedGender === 'other'"
+              (click)="selectedGender = 'other'"
+            >
+              Prefer not to say
+              <span *ngIf="selectedGender === 'other'">&#10003;</span>
+            </div>
+            <div class="step-nav">
+              <button
+                type="button"
+                class="continue"
+                (click)="onGenderSelected()"
+              >
+                Continue
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- PREFERENCE – STEP 3 -->
+        <div class="form__step" *ngIf="step === 3">
+          <h2 class="register__title">Who are you looking for?</h2>
+          <div class="select-options">
+            <div
+              class="select-option"
+              [class.selected]="selectedPreference === 'women'"
+              (click)="selectedPreference = 'women'"
+            >
+              Women <span *ngIf="selectedPreference === 'women'">&#10003;</span>
+            </div>
+            <div
+              class="select-option"
+              [class.selected]="selectedPreference === 'men'"
+              (click)="selectedPreference = 'men'"
+            >
+              Men <span *ngIf="selectedPreference === 'men'">&#10003;</span>
+            </div>
+            <div
+              class="select-option"
+              [class.selected]="selectedPreference === 'both'"
+              (click)="selectedPreference = 'both'"
+            >
+              Both <span *ngIf="selectedPreference === 'both'">&#10003;</span>
+            </div>
+            <div class="step-nav">
+              <button
+                type="button"
+                class="continue"
+                (click)="onPreferenceSelected()"
+              >
+                Continue
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- DOB – STEP 7 -->
+        <div class="form__step" *ngIf="step === 4">
+          <h2 class="register__title">What is your date of birth?</h2>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Date of Birth</mat-label>
+            <input
+              matInput
+              [matDatepicker]="picker"
+              formControlName="dob"
+              [max]="maxDate"
+              required
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="registerForm.get('dob')?.hasError('required')">
+              Date of birth is required
+            </mat-error>
+          </mat-form-field>
+
+          <button
+            type="button"
+            (click)="nextStep()"
+            [disabled]="registerForm.get('dob')?.invalid"
+          >
+            Continue
+          </button>
+        </div>
+
+        <!-- HOBBIES - STEP 5 -->
+        <div class="form__step" *ngIf="step === 5">
+          <div class="step-header">
+            <h2 class="register__title">Your interests</h2>
+          </div>
+
+          <p class="subtext">
+            Select a few of your interests and let everyone know what you're
+            passionate about.
+          </p>
+
+          <div class="interests-grid">
+            <div
+              class="interest-item"
+              *ngFor="let interest of interests"
+              [class.selected]="selectedInterests.includes(interest)"
+              (click)="toggleInterest(interest)"
+            >
+              {{ interest }}
+            </div>
+          </div>
+
+          <button type="button" (click)="nextStep()">Continue</button>
+        </div>
+
+        <!-- PHOTOS - STEP 6 -->
+
+        <!-- Location dropdown -->
+
+        <div class="form__step" *ngIf="step === 6">
+          <div class="register__form-input">
+            <div class="step-header">
+              <h2 class="register__title">Where do you live?</h2>
+            </div>
+            <select id="location" formControlName="location">
+              <option value="" disabled selected>Select a location</option>
+              <option *ngFor="let location of locations" [value]="location">
+                {{ location }}
+              </option>
+            </select>
+          </div>
+          <div class="step-header">
+            <h2 class="register__title">Upload Photos</h2>
+          </div>
+
+          <p class="subtext">
+            Add at least 5 photos to help others get to know you.
+          </p>
+
+          <!-- Photo Upload -->
+          <div class="photo-grid">
+            <label
+              class="photo-slot"
+              *ngFor="let photo of uploadedPhotos; let i = index"
+            >
+              <input
+                type="file"
+                accept="image/*"
+                (change)="onPhotoSelected($event, i)"
+                hidden
+              />
+
+              <!-- show preview -->
+              <ng-container *ngIf="photo; else placeholder">
+                <img [src]="photo" alt="Uploaded photo {{ i + 1 }}" />
+              </ng-container>
+
+              <!-- Placeholder card -->
+              <ng-template #placeholder>
+                <div class="photo-placeholder">
+                  <span>+</span>
+                  <p>Photo {{ i + 1 }}</p>
+                </div>
+              </ng-template>
+            </label>
+          </div>
+
+          <button type="button" (click)="nextStep()">Continue</button>
+        </div>
+
+        <!-- ABOUT - STEP 7 -->
+        <div class="form__step" *ngIf="step === 7">
+          <div class="step-header">
+            <h2 class="register__title">Tell people something about you</h2>
+          </div>
+
+          <div class="register__form-input">
+            <textarea
+              formControlName="description"
+              rows="5"
+              placeholder="Describe yourself"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            [disabled]="registerForm.get('description')?.invalid"
+          >
+            Complete Profile
+          </button>
+        </div>
+      </form>
+    </div>
+    <div class="register__image"></div>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="chat-dialog">
+  <div class="chat-dialog__header">
+    <img class="avatar" [src]="receiverAvatar" alt="avatar" />
+    <h3>{{ data.name }}</h3>
+    <button mat-icon-button class="header-button" (click)="flag()">
+      <mat-icon>report</mat-icon>
+    </button>
+    <button mat-icon-button class="header-button" (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  <div class="chat-dialog__body">
+    <div *ngIf="messages.length === 0">No messages yet</div>
+    <div
+      *ngFor="let msg of messages"
+      class="message"
+      [ngClass]="{ 'message--outgoing': msg.senderId === currentUserId }"
+    >
+      <img
+        class="avatar"
+        [src]="
+          msg.senderId === currentUserId ? currentUserAvatar : receiverAvatar
+        "
+        alt="User Avatar"
+      />
+      <div class="message__bubble">
+        {{ msg.message }}
+        <span class="message__time">{{
+          msg.timestamp | date : "shortTime"
+        }}</span>
+      </div>
+    </div>
+    <div class="typing-indicator" *ngIf="isTyping">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+  <div class="chat-dialog__footer">
+    <div class="input">
+      <input
+        [(ngModel)]="newMessage"
+        placeholder="Type your reply…"
+        (keyup.enter)="send()"
+        (input)="onTyping()"
+      />
+    <button mat-icon-button class="header-button" (click)="close()">
+      <mat-icon>send</mat-icon>
+    </button>
+    </div>
+  </div>
+</div>

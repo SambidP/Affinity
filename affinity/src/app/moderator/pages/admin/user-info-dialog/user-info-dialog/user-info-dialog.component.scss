@@ -1,0 +1,28 @@
+@use '../../../../../../styles/variables' as *;
+
+.info-dialog {
+    padding: 2rem;
+    text-align: center;
+    width: calc(200px + 20vw);
+    background-color: $app-background;
+    display: flex;
+    flex-direction: column;
+}
+
+.location mat-icon {
+    vertical-align: middle;
+    margin-right: 0.25rem;
+}
+
+
+.tag {
+    margin-right: 0.25rem;
+    background: #eee;
+    border-radius: 4px;
+    font-size: 0.75rem;
+}
+
+.flags {
+    color: red;
+    font-weight: bold;
+}

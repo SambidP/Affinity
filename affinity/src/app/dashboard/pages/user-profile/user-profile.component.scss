@@ -1,0 +1,242 @@
+/* user-profile.component.scss */
+@use "../../../../styles/mixins"as *;
+@use "../../../../styles/variables"as *;
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  background: $app-light;
+  color: $app-dark;
+  width: 100%;
+  max-width: 400px;
+  background: inherit;
+
+  &__hero {
+    position: relative;
+
+    .profile__back {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: $app-primary;
+      border: none;
+      color: $app-light;
+      border-radius: 50%;
+      padding: 0.5rem;
+      cursor: pointer;
+    }
+
+    .profile__image {
+      max-height: 600px;
+      object-fit: cover;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: space-around;
+    margin-top: -2rem;
+    z-index: 1;
+
+    .action {
+      border-radius: 50%;
+      height: 50px;
+      width: 50px;
+      border: none;
+      background-color: $app-light;
+      color: $app-primary;
+      box-shadow: 0px 3px 3px $app-shadow-light;
+
+      mat-icon {
+        height: 30px;
+        width: 30px;
+        font-size: 30px;
+      }
+    }
+  }
+
+  &__header {
+    text-align: center;
+
+    .profile__name {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .profile__tagline {
+      margin: 0.25rem 0 1rem;
+      color: $app-muted;
+      font-size: 0.9rem;
+    }
+  }
+
+  &__info-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  &__location,
+  &__gender {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+    color: $app-muted;
+  }
+
+  &__section {
+    margin-bottom: 1rem;
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+  }
+
+  &__about p {
+    line-height: 1.4;
+    font-size: 0.9rem;
+
+    a {
+      color: $app-primary;
+      text-decoration: none;
+      margin-left: 0.25rem;
+    }
+  }
+
+  &__interests .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    .tag {
+      padding: 0.5rem;
+      border: 1px solid $app-muted;
+      border-radius: $radius-small;
+      font-size: 0.85rem;
+    }
+  }
+
+  &__gallery .gallery-grid {
+    max-width: 400px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 5rem;
+
+    img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: $radius-small;
+      object-fit: cover;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  :host {
+    overflow: hidden;
+  }
+
+  .profile {
+    box-shadow: none;
+    flex-direction: row;
+    max-width: 90vw;
+    background: inherit;
+  }
+
+  .profile__actions {
+    display: none;
+  }
+
+  .profile__hero {
+    margin-top: 1rem;
+    flex: 1;
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+
+    .profile__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: $radius-large;
+      box-shadow: none;
+    }
+
+    .profile__back {
+      background: rgba($app-light, 0.7);
+      backdrop-filter: blur(4px);
+      transition: 0.3s ease;
+      color: $app-dark;
+      font-size: 20px;
+      height: 40px;
+      width: 40px;
+
+      &:hover {
+        transform: translateY(-3px);
+        color: $app-light;
+        background: $app-primary;
+      }
+    }
+  }
+
+  .profile__card {
+    flex: 1;
+    max-width: 600px;
+    margin: auto 2rem;
+    max-height: 800px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(6px);
+    border-radius: $radius-medium;
+    padding: 2rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+
+    .profile__header .profile__name {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile__location {
+      margin: 0 0 1.5rem;
+    }
+
+    .profile__interests .tag {
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: $app-primary;
+        color: $app-light;
+        border-color: $app-primary;
+      }
+    }
+
+    .profile__gallery .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 0;
+
+    }
+
+    .profile__about p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+  }
+
+  .edit-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+}

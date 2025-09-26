@@ -1,0 +1,34 @@
+<div class="matches">
+  <div class="matches__header">
+    <h2>Matches</h2>
+  </div>
+
+  <p class="matches__info">
+    This is a list of your matches, users you like, and users who like you.
+  </p>
+
+  <div class="matches__section" *ngFor="let group of groupedMatches">
+    <p class="matches__type">{{ group.type }}</p>
+    <div class="matches__grid">
+      <div class="match-card" *ngFor="let match of group.matches">
+        <img [src]="match.image" alt="{{ match.name }}" />
+        <div class="match-card__footer">
+          <div class="match-card__info">
+            <h4>{{ match.name }}, {{ match.age }}</h4>
+          </div>
+          <div class="match-card__actions">
+            <mat-icon *ngIf="group.type !== 'Liked You'" (click)="removeLikeFromMatches(match.id)">close</mat-icon>
+            <a
+              class="open_new"
+              [routerLink]="['/user', 'dashboard', 'profile', match.id]"
+              title="View full profile"
+            >
+              <mat-icon>open_in_new</mat-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </div>
+</div>

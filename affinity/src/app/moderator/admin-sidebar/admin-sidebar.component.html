@@ -1,0 +1,25 @@
+<mat-sidenav-container class="app__sidenav-container">
+  <mat-sidenav
+    class="app__sidenav"
+    [mode]="isMobile ? 'over' : 'side'"
+    [opened]="!isMobile"
+    [disableClose]="!isMobile"
+  >
+    <mat-toolbar class="app__sidenav-header">
+      <img src="../../../../assets/images/logo.png" alt="" />
+    </mat-toolbar>
+
+    <mat-nav-list class="app__nav-list">
+      <a mat-list-item class="app__nav-item" (click)="logout()">
+        <mat-icon class="app__nav-icon">logout</mat-icon>
+        <span class="app__nav-label">Logout</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="app__navbar-content">
+    <div class="app__content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
